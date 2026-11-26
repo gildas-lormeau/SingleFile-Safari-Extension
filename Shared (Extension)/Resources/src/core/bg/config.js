@@ -48,7 +48,6 @@ const BACKGROUND_SAVE_SUPPORTED = !(IS_MOBILE_FIREFOX || /Safari/.test(navigator
 const AUTOCLOSE_SUPPORTED = !IS_MOBILE_FIREFOX;
 const BADGE_COLOR_SUPPORTED = IS_NOT_SAFARI;
 const AUTO_SAVE_SUPPORTED = IS_NOT_SAFARI;
-const SELECTABLE_TABS_SUPPORTED = IS_NOT_SAFARI;
 const AUTO_OPEN_EDITOR_SUPPORTED = IS_NOT_SAFARI;
 const INFOBAR_SUPPORTED = IS_NOT_SAFARI;
 const BOOKMARKS_API_SUPPORTED = IS_NOT_SAFARI;
@@ -167,6 +166,10 @@ const DEFAULT_CONFIG = {
 	displayInfobarInEditor: false,
 	compressContent: false,
 	createRootDirectory: false,
+	archiveDedupPages: false,
+	archiveTableOfContents: true,
+	archiveMarkUnarchivedLinks: false,
+	archivePageTransitions: "auto",
 	selfExtractingArchive: false,
 	disableCompression: false,
 	extractDataFromPage: false,
@@ -201,6 +204,7 @@ const DEFAULT_CONFIG = {
 	networkTimeout: 0,
 	woleetKey: "",
 	blockImages: false,
+	linkBlockedImages: false,
 	blockStylesheets: false,
 	blockFonts: false,
 	blockScripts: true,
@@ -277,7 +281,6 @@ export {
 	AUTOCLOSE_SUPPORTED,
 	BADGE_COLOR_SUPPORTED,
 	AUTO_SAVE_SUPPORTED,
-	SELECTABLE_TABS_SUPPORTED,
 	AUTO_OPEN_EDITOR_SUPPORTED,
 	INFOBAR_SUPPORTED,
 	BOOKMARKS_API_SUPPORTED,
@@ -569,7 +572,6 @@ async function onMessage(message) {
 			AUTOCLOSE_SUPPORTED,
 			BADGE_COLOR_SUPPORTED,
 			AUTO_SAVE_SUPPORTED,
-			SELECTABLE_TABS_SUPPORTED,
 			AUTO_OPEN_EDITOR_SUPPORTED,
 			INFOBAR_SUPPORTED,
 			BOOKMARKS_API_SUPPORTED,

@@ -16,7 +16,7 @@
             <h2>SingleFile</h2>
             <h4>将整个页面保存到单个HTML文件中</h4>
         </div><span id="index"><a href="#getting-started">开始使用</a>-<a href="#general-notes">附加说明</a>-<a
-                href="#options">选项说明</a>-<a href="#annotation-editor">注释编辑器</a>-<a href="#notes">技术说明</a>-<a
+                href="#options">选项说明</a>-<a href="#multi-page-archives">多页存档</a>-<a href="#annotation-editor">注释编辑器</a>-<a href="#notes">技术说明</a>-<a
                 href="#template-variables">模板变量</a>-<a href="#template-functions">模板函数</a>-<a
                 href="#external-messages">与其他扩展集成</a>-<a href="#known-issues">已知问题</a>-<a
                 href="#unknown-issues">排除未知问题</a>-<a href="#contributors">贡献者</a></span>
@@ -44,6 +44,7 @@
                             <li>或所有选项卡。</li>
                         </ul>
                     </li>
+                    <li>您还可以将多个选项卡保存到一个文件中，或分步创建这样的文件，请参阅<a href="#multi-page-archives">多页存档</a>。</li>
                     <li id="autoSaveMenu">上下文菜单还允许您激活以下内容的自动保存：<ul>
                             <li>当前标签，</li>
                             <li>或未缝合的标签，</li>
@@ -52,7 +53,7 @@
                     </li>
                     <li>在使用保存页面之前，您可以突出显示文本、添加注释、格式化和删除内容<a href="#annotation-editor">注释编辑器</a>通过在上下文菜单中选择“注释并保存页面…”
                     </li>
-                    <li id="autoSaveHint">当自动保存功能处于活动状态时，页面每次加载后（如果没有，则在卸载前）都会自动保存。</li>
+                    <li id="autoSaveHint">当自动保存功能处于活动状态时，页面每次加载后（如果没有，则在卸载前）都会自动保存。页面在滚动时加载的内容，只有在您滚动到该处后才会被保存。</li>
                     <li>从上下文菜单中选择“保存选择”，而不首先选择任何内容，以显示一个选择器，该选择器将通过用鼠标悬停在内容上来帮助您选择内容。</li>
                     <li>您可以在选项页面的“菜单”部分自定义菜单中显示的条目及其顺序。</li>
                     <li>右键单击SingleFile按钮，选择“选项”打开选项页面。</li>
@@ -170,6 +171,24 @@
                     <li data-options-label="createRootDirectoryLabel"><span class="option">选项：创建根目录</span>
                         <p>选中此选项可在ZIP文件中创建根目录。目录名由时间戳和显示已保存页面的选项卡的标识符组成。</p>
                     </li>
+                    <li data-options-label="archiveDedupPagesLabel"><span class="option">选项：多页存档中各页面共用的文件只存储一次</span>
+                        <p>选中此选项后，<a href="#multi-page-archives">多页存档</a>中多个页面共用的文件（例如图像、字体、样式表）只存储一次。当页面来自同一网站时，存档会更小。在ZIP文件中，每个重复文件都会被替换为指向已存储文件的符号链接。请注意，不支持ZIP文件中符号链接的工具（例如Windows的文件资源管理器）会解压出一个小的文本文件，而不是重复的文件。</p>
+                    </li>
+                    <li data-options-label="archiveTableOfContentsLabel"><span class="option">选项：为多页存档添加目录</span>
+                        <p>取消选中此选项可保存不带目录的<a href="#multi-page-archives">多页存档</a>。此时存档会打开第一个页面，其他页面只能通过已保存页面中的链接访问。</p>
+                    </li>
+                    <li data-options-label="archiveMarkUnarchivedLinksLabel"><span class="option">选项：标记指向不在多页存档中的页面的链接</span>
+                        <p>选中此选项后，指向未保存在<a href="#multi-page-archives">多页存档</a>中的页面的每个链接后面都会显示一个小箭头。这样的链接会打开原始网站。箭头是在显示存档时添加的，已保存的页面不会被修改。</p>
+                    </li>
+                    <li data-options-label="archivePageTransitionsLabel"><span class="option">选项：多页存档中的页面过渡效果</span>
+                        <p>选择在<a href="#multi-page-archives">多页存档</a>的页面之间切换时显示的过渡效果：</p>
+                        <ul>
+                            <li><code>“when the saved pages ask for it”</code>：仅当离开的页面在其样式表中要求过渡效果时才显示（默认）。</li>
+                            <li><code>“fade”</code>：始终显示淡入淡出效果。</li>
+                            <li><code>“none”</code>：不显示过渡效果。</li>
+                        </ul>
+                        <p>当系统设置为减少动态效果时，不显示任何过渡效果。</p>
+                    </li>
                     <li data-options-label="disableCompressionLabel"><span class="option">选项：禁用压缩</span>
                         <p>选中此选项可禁用ZIP文件的压缩。这有助于减少CPU消耗和保存页面所需的时间，但会增加生成的文件的大小。</p>
                     </li>
@@ -277,6 +296,8 @@
                     </li>
                     <li data-options-label="loadDeferredContentLabel"><span class="option">选项：保存滚动时加载的内容</span>
                         <p>选中此选项可保存所有尚未显示的延迟内容（图像、帧，以及页面在滚动时卸载的消息）。这可能有助于在不滚动页面的情况下保存所有图像。此功能已尽最大努力，并不能保证在所有网站上都能正常工作。这也会增加保存页面所需的时间。
+                        </p>
+                        <p>此选项对自动保存无效，自动保存会按页面当前显示的内容进行保存。如需自动保存包含全部内容的页面，请在保存前滚动浏览整个页面。
                         </p>
                         <p class="notice">建议<u>选中</u>此选项</p>
                     </li>
@@ -460,6 +481,9 @@
                     <li data-options-label="blockResourcesLabel"><span class="option">选项：被阻止的资源</span>
                         <p>选中以下选项以阻止下载相应的资源类型。</p>
                     </li>
+                    <li data-options-label="linkBlockedImagesLabel"><span class="option">选项：从原始网站加载被阻止的图像</span>
+                        <p>此选项需要先阻止图像。选中此选项可在保存的页面中保留图像的地址，而不是将图像删除。保存的页面会小得多，并从原始网站显示图像。这意味着保存的页面不是自包含的：打开页面时，浏览器会连接原始网站，该网站可以得知页面被阅读；在离线时、网站删除图像时或网站拒绝向保存的页面发送图像时，图像不会显示。</p>
+                    </li>
                     <li data-options-label="blockMixedContentLabel"><span class="option">选项：阻止混合内容</span>
                         <p>选中此选项可在以HTTPS查看页面时阻止从HTTP提供的活动内容。您可以找到有关混合内容页面的更多信息<a
                                 href="https://developer.mozilla.org/docs/Web/Security/Mixed_content"
@@ -590,9 +614,11 @@
                             <li><strong>什么是存在证明（数据锚定）？</strong><br>数据锚定包括通过将数据链接到防篡改和带时间戳的区块链来为数据构建带时间戳存在证明。数据锚定实施依赖于比特币区块链的弹性和不变性，以提供最佳的安全级别
                             </li>
                             <li><strong>这如何保护我的数据？</strong><br>锚定机制仅处理数据展示。您的数据将保留在您计算指纹的地方，即浏览器中。他们的机密性完全得到了保护。</li>
-                            <li><strong>备份后的第二天，您可以在此处免费获得证明收据：<a
-                                        href="https://gildas-lormeau.github.io/singlefile-woleet/index.html"
-                                        target="_blank">gildas-lormeau.github.io/singlefile-woleet/index.html</a>证明收据将用于验证证据的有效性</strong>
+                            <li><strong>如何获得证明？</strong><br>证明是一个称为证明收据的文件。SingleFile不会将其与页面一起保存。您需要自行免费下载，地址为<a
+                                    href="https://gildas-lormeau.github.io/singlefile-woleet/index.html"
+                                    target="_blank">gildas-lormeau.github.io/singlefile-woleet/index.html</a>。页面保存几小时后即可获得收据。为保险起见，请等到第二天。
+                            </li>
+                            <li><strong>为什么要下载证明收据？</strong><br>在您下载之前，收据仅存储在Woleet的服务器上。如果该服务停止，未下载的收据将会丢失，页面也将无法再被证明。下载后，无需Woleet即可验证收据。请将其与保存的页面放在同一文件夹中。请勿修改保存的页面：收据仅对保存时的原始文件有效。
                             </li>
                         </ul>
                         <p>更多信息<a href="https://doc.woleet.io" target="_blank">doc.woleet.io</a></p>
@@ -654,6 +680,42 @@
                     <li><span class="option">重置</span>
                         <p>将所有选项重置为默认值。</p>
                     </li>
+                </ul>
+            </li>
+            <li><a id="multi-page-archives">多页存档</a>
+                <p>多页存档是一个包含多个已保存页面的文件。打开时会显示列出这些页面的目录。在存档的页面中，指向存档内另一个页面的链接会打开已保存的副本，而不是原始网站。</p>
+                <p>将选项卡保存到同一个存档</p>
+                <ul>
+                    <li>打开SingleFile按钮<img class="icon" src="../resources/icon_16.png">的上下文菜单，选择“保存标签页”，然后选择：<ul>
+                            <li id="selectableTabsArchiveMenu">“将选中标签页保存到同一个存档”，</li>
+                            <li>或“将未固定标签页保存到同一个存档”，</li>
+                            <li>或“将所有标签页保存到同一个存档”。</li>
+                        </ul>
+                    </li>
+                    <li>页面按选项卡的顺序排列。文件使用第一个选项卡的名称和保存位置。</li>
+                    <li>无法保存的选项卡不会包含在存档中。保存存档时，会显示一条错误消息，列出缺少的选项卡。</li>
+                </ul>
+                <p>分步创建存档</p>
+                <ul>
+                    <li>在“保存标签页”菜单中选择：<ul>
+                            <li>“Add the tab to the archive in progress”，</li>
+                            <li id="selectableTabsAddMenu">或“Add the selected tabs to the archive in progress”。</li>
+                        </ul>
+                        页面会被保存并保留在SingleFile中，此时不会写入任何文件。
+                    </li>
+                    <li>要添加链接，请在上下文菜单中选择“批量保存网址...”或“保存所选链接”，然后在列出网址的页面中单击“Add to the archive in progress”。</li>
+                    <li>在“保存标签页”菜单中选择“View the archive in progress...”以显示已添加的页面。您可以重命名页面、更改页面顺序和移除页面。选择文件名和配置文件，然后单击“Save the archive”。</li>
+                    <li>无法保存的页面会在列表中显示为“not saved”。它不会写入存档，并会保留在列表中，直到您将其移除。</li>
+                    <li>保存存档后，页面仍保留在列表中，直到您将其移除。您可以添加更多页面并再次保存存档。</li>
+                    <li>如果已在选项页面的“菜单”部分将“Add the tab to the archive in progress”添加到页面的上下文菜单中，则在链接上使用它会添加该链接指向的页面，而不是当前页面。</li>
+                    <li>您可以在浏览器的扩展快捷键页面中为“Add the tab to the archive in progress”和“Archive in progress”指定键盘快捷键。它们没有默认快捷键。</li>
+                    <li>隐私窗口的选项卡无法添加到正在创建的存档中。</li>
+                </ul>
+                <p>存档的格式</p>
+                <ul>
+                    <li>格式由“文件格式&gt;格式”选项决定。使用“HTML”格式时，存档会保存为“自解压缩 ZIP（通用）”文件，因为HTML文件无法包含多个页面。</li>
+                    <li>以“ZIP”格式保存的存档无法在浏览器中打开，但可以在注释编辑器中打开。</li>
+                    <li>多页存档不能使用密码保护。</li>
                 </ul>
             </li>
             <li><a id="annotation-editor">注释编辑器</a>
@@ -953,6 +1015,8 @@
                     <li><code>"save-selected-tabs-in-archive"</code>：将所选选项卡保存到同一个存档中</li>
                     <li><code>"save-unpinned-tabs-in-archive"</code>：将未固定的选项卡保存到同一个存档中</li>
                     <li><code>"save-all-tabs-in-archive"</code>：将所有选项卡保存到同一个存档中</li>
+                    <li><code>"add-tab-to-archive"</code>: add the current tab to the archive in progress</li>
+                    <li><code>"add-selected-tabs-to-archive"</code>: add the selected tabs to the archive in progress</li>
                 </ul>
                 </p>
             </li>

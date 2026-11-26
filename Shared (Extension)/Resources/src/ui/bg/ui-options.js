@@ -89,6 +89,7 @@ const blockVideosLabel = document.getElementById("blockVideosLabel");
 const blockFontsLabel = document.getElementById("blockFontsLabel");
 const blockStylesheetsLabel = document.getElementById("blockStylesheetsLabel");
 const blockImagesLabel = document.getElementById("blockImagesLabel");
+const linkBlockedImagesLabel = document.getElementById("linkBlockedImagesLabel");
 const acceptHeaderDocumentLabel = document.getElementById("acceptHeaderDocumentLabel");
 const acceptHeaderScriptLabel = document.getElementById("acceptHeaderScriptLabel");
 const acceptHeaderAudioLabel = document.getElementById("acceptHeaderAudioLabel");
@@ -186,6 +187,13 @@ const replaceBookmarkURLLabel = document.getElementById("replaceBookmarkURLLabel
 const allowedBookmarkFoldersLabel = document.getElementById("allowedBookmarkFoldersLabel");
 const ignoredBookmarkFoldersLabel = document.getElementById("ignoredBookmarkFoldersLabel");
 const createRootDirectoryLabel = document.getElementById("createRootDirectoryLabel");
+const archiveDedupPagesLabel = document.getElementById("archiveDedupPagesLabel");
+const archiveTableOfContentsLabel = document.getElementById("archiveTableOfContentsLabel");
+const archiveMarkUnarchivedLinksLabel = document.getElementById("archiveMarkUnarchivedLinksLabel");
+const archivePageTransitionsLabel = document.getElementById("archivePageTransitionsLabel");
+const archivePageTransitionsAutoLabel = document.getElementById("archivePageTransitionsAutoLabel");
+const archivePageTransitionsFadeLabel = document.getElementById("archivePageTransitionsFadeLabel");
+const archivePageTransitionsNoneLabel = document.getElementById("archivePageTransitionsNoneLabel");
 const disableCompressionLabel = document.getElementById("disableCompressionLabel");
 const preventAppendedDataLabel = document.getElementById("preventAppendedDataLabel");
 const passwordLabel = document.getElementById("passwordLabel");
@@ -276,6 +284,7 @@ const blockAudiosInput = document.getElementById("blockAudiosInput");
 const blockFontsInput = document.getElementById("blockFontsInput");
 const blockStylesheetsInput = document.getElementById("blockStylesheetsInput");
 const blockImagesInput = document.getElementById("blockImagesInput");
+const linkBlockedImagesInput = document.getElementById("linkBlockedImagesInput");
 const acceptHeaderDocumentInput = document.getElementById("acceptHeaderDocumentInput");
 const acceptHeaderScriptInput = document.getElementById("acceptHeaderScriptInput");
 const acceptHeaderAudioInput = document.getElementById("acceptHeaderAudioInput");
@@ -377,6 +386,10 @@ const allowedBookmarkFoldersInput = document.getElementById("allowedBookmarkFold
 const ignoredBookmarkFoldersInput = document.getElementById("ignoredBookmarkFoldersInput");
 const fileFormatSelectInput = document.getElementById("fileFormatSelectInput");
 const createRootDirectoryInput = document.getElementById("createRootDirectoryInput");
+const archiveDedupPagesInput = document.getElementById("archiveDedupPagesInput");
+const archiveTableOfContentsInput = document.getElementById("archiveTableOfContentsInput");
+const archiveMarkUnarchivedLinksInput = document.getElementById("archiveMarkUnarchivedLinksInput");
+const archivePageTransitionsInput = document.getElementById("archivePageTransitionsInput");
 const disableCompressionInput = document.getElementById("disableCompressionInput");
 const preventAppendedDataInput = document.getElementById("preventAppendedDataInput");
 const passwordInput = document.getElementById("passwordInput");
@@ -802,6 +815,7 @@ blockVideosLabel.textContent = browser.i18n.getMessage("optionResourceVideo");
 blockFontsLabel.textContent = browser.i18n.getMessage("optionResourceFont");
 blockStylesheetsLabel.textContent = browser.i18n.getMessage("optionResourceStylesheet");
 blockImagesLabel.textContent = browser.i18n.getMessage("optionResourceImage");
+linkBlockedImagesLabel.textContent = browser.i18n.getMessage("optionLinkBlockedImages");
 acceptHeaderDocumentLabel.textContent = browser.i18n.getMessage("optionResourceDocument");
 acceptHeaderScriptLabel.textContent = browser.i18n.getMessage("optionResourceScript");
 acceptHeaderAudioLabel.textContent = browser.i18n.getMessage("optionResourceAudio");
@@ -903,6 +917,13 @@ replaceBookmarkURLLabel.textContent = browser.i18n.getMessage("optionReplaceBook
 allowedBookmarkFoldersLabel.textContent = browser.i18n.getMessage("optionAllowedBookmarkFolders");
 ignoredBookmarkFoldersLabel.textContent = browser.i18n.getMessage("optionIgnoredBookmarkFolders");
 createRootDirectoryLabel.textContent = browser.i18n.getMessage("optionCreateRootDirectory");
+archiveDedupPagesLabel.textContent = browser.i18n.getMessage("optionArchiveDedupPages");
+archiveTableOfContentsLabel.textContent = browser.i18n.getMessage("optionArchiveTableOfContents");
+archiveMarkUnarchivedLinksLabel.textContent = browser.i18n.getMessage("optionArchiveMarkUnarchivedLinks");
+archivePageTransitionsLabel.textContent = browser.i18n.getMessage("optionArchivePageTransitions");
+archivePageTransitionsAutoLabel.textContent = browser.i18n.getMessage("optionArchivePageTransitionsAuto");
+archivePageTransitionsFadeLabel.textContent = browser.i18n.getMessage("optionArchivePageTransitionsFade");
+archivePageTransitionsNoneLabel.textContent = browser.i18n.getMessage("optionArchivePageTransitionsNone");
 disableCompressionLabel.textContent = browser.i18n.getMessage("optionDisableCompression");
 preventAppendedDataLabel.textContent = browser.i18n.getMessage("optionPreventAppendedData");
 passwordLabel.textContent = browser.i18n.getMessage("optionPassword");
@@ -1191,6 +1212,8 @@ async function refresh(profileName) {
 	blockFontsInput.checked = profileOptions.blockFonts;
 	blockStylesheetsInput.checked = profileOptions.blockStylesheets;
 	blockImagesInput.checked = profileOptions.blockImages;
+	linkBlockedImagesInput.checked = profileOptions.linkBlockedImages;
+	linkBlockedImagesInput.disabled = !profileOptions.blockImages;
 	acceptHeaderDocumentInput.value = profileOptions.acceptHeaders.document;
 	acceptHeaderScriptInput.value = profileOptions.acceptHeaders.script;
 	acceptHeaderAudioInput.value = profileOptions.acceptHeaders.audio;
@@ -1319,6 +1342,10 @@ async function refresh(profileName) {
 		"self-extracting-zip-universal" : "self-extracting-zip" : "zip" : "html";
 	createRootDirectoryInput.checked = profileOptions.createRootDirectory;
 	createRootDirectoryInput.disabled = !profileOptions.compressContent;
+	archiveDedupPagesInput.checked = profileOptions.archiveDedupPages;
+	archiveTableOfContentsInput.checked = profileOptions.archiveTableOfContents;
+	archiveMarkUnarchivedLinksInput.checked = profileOptions.archiveMarkUnarchivedLinks;
+	archivePageTransitionsInput.value = profileOptions.archivePageTransitions;
 	disableCompressionInput.checked = profileOptions.disableCompression;
 	disableCompressionInput.disabled = !profileOptions.compressContent;
 	preventAppendedDataInput.checked = profileOptions.preventAppendedData;
@@ -1462,6 +1489,7 @@ async function update() {
 			blockFonts: blockFontsInput.checked,
 			blockStylesheets: blockStylesheetsInput.checked,
 			blockImages: blockImagesInput.checked,
+			linkBlockedImages: linkBlockedImagesInput.checked,
 			acceptHeaders: {
 				document: acceptHeaderDocumentInput.value,
 				script: acceptHeaderScriptInput.value,
@@ -1543,6 +1571,10 @@ async function update() {
 			ignoredBookmarkFolders: ignoredBookmarkFoldersInput.value.replace(/([^\\]),/g, "$1 ,").split(/[^\\],/).map(folder => folder.replace(/\\,/g, ",")),
 			compressContent: fileFormatSelectInput.value.includes("zip"),
 			createRootDirectory: createRootDirectoryInput.checked,
+			archiveDedupPages: archiveDedupPagesInput.checked,
+			archiveTableOfContents: archiveTableOfContentsInput.checked,
+			archiveMarkUnarchivedLinks: archiveMarkUnarchivedLinksInput.checked,
+			archivePageTransitions: archivePageTransitionsInput.value,
 			disableCompression: disableCompressionInput.checked,
 			preventAppendedData: preventAppendedDataInput.checked,
 			selfExtractingArchive: fileFormatSelectInput.value.includes("self-extracting"),

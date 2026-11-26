@@ -131,6 +131,18 @@
 		"message": "すべてのタブを 1 つのアーカイブに保存",
 		"description": "Menu entry: 'Save all tabs in one archive'"
 	},
+	"menuAddTabToArchive": {
+		"message": "タブを作成中のアーカイブに追加",
+		"description": "Menu entry: 'Add the tab to the archive in progress'"
+	},
+	"menuAddSelectedTabsToArchive": {
+		"message": "選択したタブを作成中のアーカイブに追加",
+		"description": "Menu entry: 'Add the selected tabs to the archive in progress'"
+	},
+	"menuViewArchive": {
+		"message": "作成中のアーカイブを表示...",
+		"description": "Menu entry: 'View the archive in progress...'"
+	},
 	"menuBatchSaveUrls": {
 		"message": "URLを一括保存する...",
 		"description": "Menu entry: 'Batch save URLs...'"
@@ -427,6 +439,34 @@
 		"message": "ルートディレクトリを作成する",
 		"description": "Options page label: 'create a root directory'"
 	},
+	"optionArchiveDedupPages": {
+		"message": "複数ページのアーカイブでページ間で共有されるファイルを 1 回だけ保存する",
+		"description": "Options page label: 'store only once the files shared by the pages of a multi-page archive'"
+	},
+	"optionArchiveTableOfContents": {
+		"message": "複数ページのアーカイブに目次を追加する",
+		"description": "Options page label: 'add a table of contents to multi-page archives'"
+	},
+	"optionArchiveMarkUnarchivedLinks": {
+		"message": "複数ページのアーカイブに含まれないページへのリンクに印を付ける",
+		"description": "Options page label: 'mark the links to pages that are not in the multi-page archive'"
+	},
+	"optionArchivePageTransitions": {
+		"message": "複数ページのアーカイブでのページ切り替え効果",
+		"description": "Options page label: 'page transitions in multi-page archives'"
+	},
+	"optionArchivePageTransitionsAuto": {
+		"message": "保存されたページが指定している場合",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': a transition is displayed only when the saved page asks for one in its stylesheets"
+	},
+	"optionArchivePageTransitionsFade": {
+		"message": "フェード",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': 'fade'"
+	},
+	"optionArchivePageTransitionsNone": {
+		"message": "なし",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': 'none'"
+	},
 	"optionDisableCompression": {
 		"message": "圧縮を無効にする",
 		"description": "Options page label: 'disable compression'"
@@ -582,6 +622,10 @@
 	"optionResourceImage": {
 		"message": "画像",
 		"description": "Options page label: 'images'"
+	},
+	"optionLinkBlockedImages": {
+		"message": "ブロックされた画像を元のサイトから読み込む（保存されたページは自己完結しません）",
+		"description": "Options page label: 'load the blocked images from the original site (the saved page is not self-contained)'"
 	},
 	"optionsDestinationSubTitle": {
 		"message": "宛先",
@@ -1241,6 +1285,10 @@
 		"message": "ページを保存",
 		"description": "label of the button 'Save pages'"
 	},
+	"batchSaveUrlsAddToArchiveButton": {
+		"message": "作成中のアーカイブに追加",
+		"description": "Button label in the 'batch save URLs' page: 'Add to the archive in progress'"
+	},
 	"batchSaveUrlsURLTitle": {
 		"message": "URL",
 		"description": "Title of the column in the table of the URLs"
@@ -1560,5 +1608,49 @@
 	"menusContextHelp": {
 		"message": "このエントリは、選択したコンテキスト（$1）には表示されません。",
 		"description": "Menu editor note for an entry whose contexts exclude the context selected above the list"
+	},
+	"archiveTitle": {
+		"message": "作成中のアーカイブ",
+		"description": "Title of the 'Archive in progress' page, which lists the pages added to a multi-page archive before it is saved"
+	},
+	"archiveNoPages": {
+		"message": "ページがありません",
+		"description": "Text displayed in the 'Archive in progress' page when no page has been added"
+	},
+	"archiveRemoveAllButton": {
+		"message": "すべて削除",
+		"description": "Button label in the 'Archive in progress' page: 'Remove all'"
+	},
+	"archiveSaveButton": {
+		"message": "アーカイブを保存",
+		"description": "Button label in the 'Archive in progress' page: 'Save the archive'"
+	},
+	"archiveFilenameLabel": {
+		"message": "ファイル名",
+		"description": "Label of the file name field in the 'Archive in progress' page"
+	},
+	"archiveProfileLabel": {
+		"message": "プロファイル",
+		"description": "Label of the profile dropdown in the 'Archive in progress' page"
+	},
+	"archiveMoveUpButton": {
+		"message": "上へ移動",
+		"description": "Tooltip of the button moving a page up in the 'Archive in progress' page"
+	},
+	"archiveMoveDownButton": {
+		"message": "下へ移動",
+		"description": "Tooltip of the button moving a page down in the 'Archive in progress' page"
+	},
+	"archiveRemoveButton": {
+		"message": "削除",
+		"description": "Tooltip of the button removing a page in the 'Archive in progress' page"
+	},
+	"archiveNotSaved": {
+		"message": "保存できませんでした",
+		"description": "Status displayed in the 'Archive in progress' page for a page that could not be saved"
+	},
+	"archiveFailedPages": {
+		"message": "保存できなかったページ：$1",
+		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
 	}
 }

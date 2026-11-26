@@ -43,7 +43,7 @@ const SURFACE_CONTEXTS = {
 	button: ["browser_action"],
 	tab: ["tab"]
 };
-const EDITOR_HIDDEN_ACTIONS = ["edit-and-save-page", "save-selected-links", "save-selection", "edit-and-save-selection", "save-frame", "auto-save", "domain-rule"];
+const EDITOR_HIDDEN_ACTIONS = ["edit-and-save-page", "save-selected-links", "save-selection", "edit-and-save-selection", "save-frame", "auto-save", "domain-rule", "add-tab-to-archive"];
 const AUTO_SAVE_MODES = [
 	{ mode: "disabled", labelKey: "menuAutoSaveDisabled" },
 	{ mode: "tab", labelKey: "menuAutoSaveTab" },
@@ -145,9 +145,6 @@ function createEntries(surface, entries, state, parentId) {
 function isActionSupported(action) {
 	if (action == "auto-save") {
 		return config.AUTO_SAVE_SUPPORTED;
-	}
-	if (action == "save-selected-tabs" || action == "save-selected-tabs-in-archive") {
-		return config.SELECTABLE_TABS_SUPPORTED;
 	}
 	return true;
 }
@@ -364,6 +361,20 @@ async function initialize() {
 				const tabs = await queryTabs({ currentWindow: true });
 				business.saveTabsInArchive(tabs, profileOptions);
 			}
+			if (item.action == "add-tab-to-archive") {
+				if (event.linkUrl) {
+					business.addUrlsToArchive([event.linkUrl], item.profileName, tab);
+				} else {
+					business.addTabsToArchive([tab], profileOptions);
+				}
+			}
+			if (item.action == "add-selected-tabs-to-archive") {
+				const tabs = await queryTabs({ currentWindow: true, highlighted: true });
+				business.addTabsToArchive(tabs, profileOptions);
+			}
+			if (item.action == "view-archive") {
+				await browser.tabs.create({ active: true, url: "/src/ui/pages/archive.html" });
+			}
 			if (item.action == "batch-save-urls") {
 				business.batchSaveUrls();
 			}
@@ -477,10 +488,8 @@ async function refreshTab(tab) {
 					promises.push(updateTitleValue(id, title));
 					promises.push(menus.update(id, { visible: !options.openEditor || savedPageDetected }));
 				});
-				if (config.SELECTABLE_TABS_SUPPORTED) {
-					getItems("save-selection").forEach(([id]) => promises.push(menus.update(id, { visible: !options.saveRawPage })));
-					getItems("edit-and-save-selection").forEach(([id]) => promises.push(menus.update(id, { visible: !options.saveRawPage && !options.openEditor })));
-				}
+				getItems("save-selection").forEach(([id]) => promises.push(menus.update(id, { visible: !options.saveRawPage })));
+				getItems("edit-and-save-selection").forEach(([id]) => promises.push(menus.update(id, { visible: !options.saveRawPage && !options.openEditor })));
 				const [profiles, rule] = await Promise.all([config.getProfiles(), config.getRule(tab.url, true)]);
 				const profileNames = Object.keys(profiles);
 				if (profileNames.length > 1) {

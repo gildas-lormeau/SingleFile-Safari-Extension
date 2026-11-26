@@ -20,6 +20,7 @@
 			<a href="#getting-started">Getting started</a> -
 			<a href="#general-notes">Additional notes</a> -
 			<a href="#options">Options description</a> -
+			<a href="#multi-page-archives">Multi-page archives</a> -
 			<a href="#annotation-editor">Annotation editor</a> -
 			<a href="#notes">Technical notes</a> -
 			<a href="#template-variables">Template variables</a> -
@@ -56,6 +57,8 @@
 							<li>or all the tabs.</li>
 						</ul>
 					</li>
+					<li>You can also save several tabs in one file, or build such a file in several steps, see <a
+							href="#multi-page-archives">Multi-page archives</a>.</li>
 					<li id="autoSaveMenu">The context menu also allows you to activate the auto-save of: <ul>
 							<li>the current tab,</li>
 							<li>or the unpinned tabs,</li>
@@ -67,7 +70,8 @@
 						in the context menu</li>
 					<li id="autoSaveHint">With auto-save active, pages are automatically saved every time after being
 						loaded (or before
-						being unloaded if not). </li>
+						being unloaded if not). The content that a page loads while you scroll is saved only if you
+						have scrolled to it.</li>
 					<li>Select "Save Selection" from the context menu without selecting any content first to display a
 						selector that will help you choose content by hovering over it with the mouse.</li>
 					<li>You can customize the entries of the menus and their order in the "Menus" section of the
@@ -260,6 +264,46 @@
 							a timestamp and the identifier of the tab where the saved page is displayed.
 						</p>
 					</li>
+					<li data-options-label="archiveDedupPagesLabel">
+						<span class="option">Option: store only once the files shared by the pages of a multi-page
+							archive</span>
+						<p>Check this option to store only once the files that several pages of a <a
+								href="#multi-page-archives">multi-page archive</a> have in common (e.g. images, fonts,
+							stylesheets). The archive is smaller when its pages come from the same site. In the ZIP
+							file, each duplicate file is replaced by a symbolic link to the stored file. Note that the
+							tools that do not support symbolic links in ZIP files (e.g. the file explorer of Windows)
+							extract a small text file instead of the duplicate file.
+						</p>
+					</li>
+					<li data-options-label="archiveTableOfContentsLabel">
+						<span class="option">Option: add a table of contents to multi-page archives</span>
+						<p>Uncheck this option to save a <a href="#multi-page-archives">multi-page archive</a> without
+							its table of contents. The archive then opens on its first page, and the other pages can
+							only be reached through the links of the saved pages.
+						</p>
+					</li>
+					<li data-options-label="archiveMarkUnarchivedLinksLabel">
+						<span class="option">Option: mark the links to pages that are not in the multi-page
+							archive</span>
+						<p>Check this option to display a small arrow after each link that leads to a page that was
+							not saved in the <a href="#multi-page-archives">multi-page archive</a>. Such a link opens
+							the original site. The arrow is added when the archive is displayed, the saved pages are
+							not modified.
+						</p>
+					</li>
+					<li data-options-label="archivePageTransitionsLabel">
+						<span class="option">Option: page transitions in multi-page archives</span>
+						<p>Select the transition displayed when going from a page of a <a
+								href="#multi-page-archives">multi-page archive</a> to another one:
+						</p>
+						<ul>
+							<li><code>"when the saved pages ask for it"</code>: a transition is displayed only when
+								the page being left asks for one in its stylesheets (default).</li>
+							<li><code>"fade"</code>: a fade is always displayed.</li>
+							<li><code>"none"</code>: no transition is displayed.</li>
+						</ul>
+						<p>No transition is displayed when the system is set to reduce motion.</p>
+					</li>
 					<li data-options-label="disableCompressionLabel">
 						<span class="option">Option: disable compression</span>
 						<p>Check this option to disable the compression of the ZIP file. This can help to reduce the
@@ -448,6 +492,9 @@
 							This may help to save all the images without scrolling the page. This feature does its best
 							effort and is not guaranteed to work on all sites. It will also increase the time needed to
 							save a page.
+						</p>
+						<p>This option has no effect on the auto-save, which saves the page as it is displayed. To
+							auto-save a page with all its content, scroll through it before it is saved.
 						</p>
 						<p class="notice">It is recommended to <u>check</u> this option</p>
 					</li>
@@ -705,6 +752,17 @@
 							Check the options below to block the download of the corresponding resource types.
 						</p>
 					</li>
+					<li data-options-label="linkBlockedImagesLabel"> <span class="option">Option: load the blocked images
+							from the original site</span>
+						<p>
+							This option requires the images to be blocked. Check it to keep the addresses of the
+							images in the saved page instead of removing them. The saved page is much smaller and it
+							displays its images from the original site. This means that the saved page is not
+							self-contained: when you open it, your browser contacts the original site, which can
+							see that the page is read, and the images are not displayed when you are offline, when
+							the site removes them or when it refuses to send them to saved pages.
+						</p>
+					</li>
 					<li data-options-label="blockMixedContentLabel"> <span class="option">Option: block mixed
 							contents</span>
 						<p>Check this option to block active content served from HTTP when viewing a page in HTTPS. You
@@ -894,10 +952,18 @@
 							<li> <strong>How does this protect my data?</strong><br> The anchoring mechanism only
 								handles data impressions. Your data remains where you calculate the fingerprints, i.e.
 								in the browser. Their confidentiality is totally preserved. </li>
-							<li> <strong> The day after your backup you can get freely the proof receipt here: <a
-										href="https://gildas-lormeau.github.io/singlefile-woleet/index.html"
-										target="_blank">gildas-lormeau.github.io/singlefile-woleet/index.html</a>.
-									A proof receipt will be used to verify the validity of the evidence </strong> </li>
+							<li> <strong>How do I get the proof?</strong><br> The proof is a file called the proof
+								receipt. SingleFile does not save it with the page. You have to download it yourself,
+								for free, at <a href="https://gildas-lormeau.github.io/singlefile-woleet/index.html"
+									target="_blank">gildas-lormeau.github.io/singlefile-woleet/index.html</a>. The
+								receipt is available a few hours after the page is saved. Wait until the day after to
+								be sure. </li>
+							<li> <strong>Why should I download the proof receipt?</strong><br> Until you download it,
+								the receipt is only stored on the servers of Woleet. If the service stops, a receipt
+								that was not downloaded is lost and the page can no longer be proved. Once downloaded,
+								the receipt can be verified without Woleet. Keep it in the same folder as the saved
+								page. Do not modify the saved page: the receipt is only valid for the exact file that
+								was saved. </li>
 						</ul>
 						<p> More information <a href="https://doc.woleet.io" target="_blank">doc.woleet.io</a> </p>
 					</li>
@@ -997,6 +1063,59 @@
 					<li><span class="option">Reset</span>
 						<p>Reset all options to their default values.</p>
 					</li>
+				</ul>
+			</li>
+			<li><a id="multi-page-archives">Multi-page archives</a>
+				<p>A multi-page archive is one file that holds several saved pages. It opens on a table of contents
+					that lists the pages. In a page of the archive, a link to another page of the archive opens the
+					saved copy instead of the original site.</p>
+				<p>Saving tabs in one archive</p>
+				<ul>
+					<li>Open the context menu of the SingleFile button <img src="../resources/icon_16.png"
+							class="icon">, then "Save tabs", and select: <ul>
+							<li id="selectableTabsArchiveMenu">"Save selected tabs in one archive",</li>
+							<li>or "Save unpinned tabs in one archive",</li>
+							<li>or "Save all tabs in one archive".</li>
+						</ul>
+					</li>
+					<li>The pages are in the order of the tabs. The file gets the name and the destination of the
+						first tab.</li>
+					<li>A tab that cannot be saved is left out of the archive. When the archive is saved, an error
+						message lists the tabs that are missing.</li>
+				</ul>
+				<p>Building an archive in several steps</p>
+				<ul>
+					<li>In the "Save tabs" menu, select: <ul>
+							<li>"Add the tab to the archive in progress",</li>
+							<li id="selectableTabsAddMenu">or "Add the selected tabs to the archive in progress".</li>
+						</ul>
+						The page is saved and kept in SingleFile. No file is written at this point.
+					</li>
+					<li>To add links, select "Batch save URLs..." or "Save selected links" in the context menu, then
+						click on "Add to the archive in progress" in the page that lists the URLs.</li>
+					<li>Select "View the archive in progress..." in the "Save tabs" menu to display the pages that
+						were added. You can rename a page, change the order of the pages and remove pages. Choose the
+						file name and the profile, then click on "Save the archive".</li>
+					<li>A page that could not be saved is displayed in the list as "not saved". It is not written
+						in the archive, and it stays in the list until you remove it.</li>
+					<li>The pages stay in the list after the archive is saved, until you remove them. You can add
+						more pages and save the archive again.</li>
+					<li>On a link, "Add the tab to the archive in progress" adds the page of the link instead of the
+						current page, when this entry was added to the context menu of the pages in the "Menus"
+						section of the options page.</li>
+					<li>You can assign keyboard shortcuts to "Add the tab to the archive in progress" and to
+						"Archive in progress" in the extension shortcuts page of your browser. They have no default
+						shortcut.</li>
+					<li>The tabs of a private window cannot be added to the archive in progress.</li>
+				</ul>
+				<p>Format of the archive</p>
+				<ul>
+					<li>The format is the one of the option "File format &gt; format". With the "HTML" format, the
+						archive is saved as a "self-extracting ZIP (universal)" file, because an HTML file cannot
+						hold several pages.</li>
+					<li>An archive saved in the "ZIP" format cannot be opened in a browser but can be opened in the
+						annotation editor.</li>
+					<li>A multi-page archive cannot be protected with a password.</li>
 				</ul>
 			</li>
 			<li><a id="annotation-editor">Annotation editor</a>
@@ -1447,6 +1566,12 @@
 					</li>
 					<li>
 						<code>"save-all-tabs-in-archive"</code>: save all the tabs in one archive
+					</li>
+					<li>
+						<code>"add-tab-to-archive"</code>: add the current tab to the archive in progress
+					</li>
+					<li>
+						<code>"add-selected-tabs-to-archive"</code>: add the selected tabs to the archive in progress
 					</li>
 				</ul>
 				<p>To capture the current page and receive the saved HTML, send an object message with

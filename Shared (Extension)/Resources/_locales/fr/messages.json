@@ -131,6 +131,18 @@
 		"message": "Sauver tous les onglets dans une seule archive",
 		"description": "Menu entry: 'Save all tabs in one archive'"
 	},
+	"menuAddTabToArchive": {
+		"message": "Ajouter l'onglet à l'archive en cours",
+		"description": "Menu entry: 'Add the tab to the archive in progress'"
+	},
+	"menuAddSelectedTabsToArchive": {
+		"message": "Ajouter les onglets sélectionnés à l'archive en cours",
+		"description": "Menu entry: 'Add the selected tabs to the archive in progress'"
+	},
+	"menuViewArchive": {
+		"message": "Voir l'archive en cours...",
+		"description": "Menu entry: 'View the archive in progress...'"
+	},
 	"menuBatchSaveUrls": {
 		"message": "Sauver des URLs par lot...",
 		"description": "Menu entry: 'Batch save URLs...'"
@@ -427,6 +439,34 @@
 		"message": "créer un répertoire racine",
 		"description": "Options page label: 'create a root directory'"
 	},
+	"optionArchiveDedupPages": {
+		"message": "ne stocker qu'une seule fois les fichiers communs aux pages d'une archive multi-pages",
+		"description": "Options page label: 'store only once the files shared by the pages of a multi-page archive'"
+	},
+	"optionArchiveTableOfContents": {
+		"message": "ajouter une table des matières aux archives multi-pages",
+		"description": "Options page label: 'add a table of contents to multi-page archives'"
+	},
+	"optionArchiveMarkUnarchivedLinks": {
+		"message": "marquer les liens vers les pages absentes de l'archive multi-pages",
+		"description": "Options page label: 'mark the links to pages that are not in the multi-page archive'"
+	},
+	"optionArchivePageTransitions": {
+		"message": "transitions entre les pages des archives multi-pages",
+		"description": "Options page label: 'page transitions in multi-page archives'"
+	},
+	"optionArchivePageTransitionsAuto": {
+		"message": "quand les pages sauvées le demandent",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': a transition is displayed only when the saved page asks for one in its stylesheets"
+	},
+	"optionArchivePageTransitionsFade": {
+		"message": "fondu",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': 'fade'"
+	},
+	"optionArchivePageTransitionsNone": {
+		"message": "aucune",
+		"description": "Options page label, entry of 'page transitions in multi-page archives': 'none'"
+	},
 	"optionDisableCompression": {
 		"message": "désactiver la compression",
 		"description": "Options page label: 'disable compression'"
@@ -582,6 +622,10 @@
 	"optionResourceImage": {
 		"message": "images",
 		"description": "Options page label: 'images'"
+	},
+	"optionLinkBlockedImages": {
+		"message": "charger les images bloquées depuis le site d'origine (la page sauvée n'est pas autonome)",
+		"description": "Options page label: 'load the blocked images from the original site (the saved page is not self-contained)'"
 	},
 	"optionsDestinationSubTitle": {
 		"message": "Destination",
@@ -1241,6 +1285,10 @@
 		"message": "Sauver les pages",
 		"description": "label of the button 'Save pages'"
 	},
+	"batchSaveUrlsAddToArchiveButton": {
+		"message": "Ajouter à l'archive en cours",
+		"description": "Button label in the 'batch save URLs' page: 'Add to the archive in progress'"
+	},
 	"batchSaveUrlsURLTitle": {
 		"message": "URL",
 		"description": "Title of the column in the table of the URLs"
@@ -1560,5 +1608,49 @@
 	"menusContextHelp": {
 		"message": "Cette entrée n'est pas affichée dans le contexte sélectionné ($1).",
 		"description": "Menu editor note for an entry whose contexts exclude the context selected above the list"
+	},
+	"archiveTitle": {
+		"message": "Archive en cours",
+		"description": "Title of the 'Archive in progress' page, which lists the pages added to a multi-page archive before it is saved"
+	},
+	"archiveNoPages": {
+		"message": "Aucune page",
+		"description": "Text displayed in the 'Archive in progress' page when no page has been added"
+	},
+	"archiveRemoveAllButton": {
+		"message": "Supprimer tout",
+		"description": "Button label in the 'Archive in progress' page: 'Remove all'"
+	},
+	"archiveSaveButton": {
+		"message": "Sauver l'archive",
+		"description": "Button label in the 'Archive in progress' page: 'Save the archive'"
+	},
+	"archiveFilenameLabel": {
+		"message": "Nom de fichier",
+		"description": "Label of the file name field in the 'Archive in progress' page"
+	},
+	"archiveProfileLabel": {
+		"message": "Profil",
+		"description": "Label of the profile dropdown in the 'Archive in progress' page"
+	},
+	"archiveMoveUpButton": {
+		"message": "Monter",
+		"description": "Tooltip of the button moving a page up in the 'Archive in progress' page"
+	},
+	"archiveMoveDownButton": {
+		"message": "Descendre",
+		"description": "Tooltip of the button moving a page down in the 'Archive in progress' page"
+	},
+	"archiveRemoveButton": {
+		"message": "Supprimer",
+		"description": "Tooltip of the button removing a page in the 'Archive in progress' page"
+	},
+	"archiveNotSaved": {
+		"message": "non sauvée",
+		"description": "Status displayed in the 'Archive in progress' page for a page that could not be saved"
+	},
+	"archiveFailedPages": {
+		"message": "Pages non sauvées : $1",
+		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
 	}
 }
