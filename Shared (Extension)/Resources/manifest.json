@@ -9,7 +9,7 @@
     "64": "src/ui/resources/icon_64.png",
     "128": "src/ui/resources/icon_128.png"
   },
-  "version": "1.41.0",
+  "version": "1.41.1",
   "description": "__MSG_extensionDescription__",
   "content_scripts": [
     {
@@ -91,6 +91,9 @@
         "default": "Ctrl+Shift+U"
       },
       "description": "__MSG_commandSaveAllTabs__"
+    },
+    "save-entire-tabs": {
+      "description": "__MSG_commandSaveEntireTabs__"
     },
     "custom-command-0": {
       "description": "__MSG_commandCustomShortcut0__"
