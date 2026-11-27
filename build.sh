@@ -18,7 +18,7 @@ if ! grep -q "WOLEET_API_KEY_PLACEHOLDER" ./Shared\ \(Extension\)/Resources/src/
     exit 1
 fi
 
-jq "del(.optional_permissions,.incognito,.permissions[0],.permissions[2])" ./Shared\ \(Extension\)/Resources/manifest.json > ./Shared\ \(Extension\)/Resources/manifest.tmp.json
+jq "del(.optional_permissions,.incognito,.permissions[0],.permissions[2]) | .permissions -= [\"contextualIdentities\"]" ./Shared\ \(Extension\)/Resources/manifest.json > ./Shared\ \(Extension\)/Resources/manifest.tmp.json
 sed -i "" 's/menus/contextMenus/g' ./Shared\ \(Extension\)/Resources/manifest.tmp.json
 sed -i "" 's/background.html"/background.html", "persistent": false/g' ./Shared\ \(Extension\)/Resources/manifest.tmp.json
 mv ./Shared\ \(Extension\)/Resources/manifest.tmp.json ./Shared\ \(Extension\)/Resources/manifest.json
