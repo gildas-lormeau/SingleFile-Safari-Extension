@@ -452,6 +452,17 @@
 							stylesheets for print preview and speech synthesizers. Checking this option can help to
 							reduce the size of the file.</p>
 					</li>
+					<li data-options-label="applyPrintStylesheetsLabel"> <span class="option">Option: apply the
+							print stylesheets (save the page as it would be printed)</span>
+						<p>Check this option to save the page with the layout its site provides for printing. On
+							sites that have one, this layout usually shows the article without the navigation and
+							the ads. The stylesheets written for printing are applied when the saved page is
+							displayed on a screen, and the stylesheets written for screens only are removed. When
+							this option is checked, the option "remove hidden elements" is ignored, because the
+							print layout may display elements that are hidden on the screen. The file can therefore
+							be larger. This option has no effect on a site that provides no print stylesheet.</p>
+						<p class="notice">It is recommended to <u>uncheck</u> this option</p>
+					</li>
 					<li data-options-label="groupDuplicateStylesheetsLabel"> <span class="option">Option: group
 							duplicate stylesheets together</span>
 						<p>Check this option to group together all the duplicate inline stylesheets. Checking this
@@ -1027,6 +1038,24 @@
 							profile' column</span>
 						<p>Check this option to display the column where the profile used by the auto-save, or its
 							deactivation, is associated with each rule.</p>
+					</li>
+				</ul>
+				<p id="auto-saved-tabs">Auto-saved tabs</p>
+				<ul>
+					<li>This section lets you auto-save the tabs of some tab groups and, in Firefox, of some
+						containers. The tabs of the checked groups and containers are auto-saved in addition to the
+						tabs selected in the auto-save menu. These settings are shared by all profiles. An
+						auto-settings rule that disables the auto-save for a URL still applies.</li>
+					<li data-options-label="autoSaveTabGroupsLabel"> <span class="option">Option: tab groups</span>
+						<p>Check the tab groups whose tabs must be auto-saved. Reading the names of the tab groups
+							requires a permission, click on the button "Allow SingleFile to read the tab groups" to
+							grant it. A group is identified by its name: a group without a name cannot be selected,
+							the groups with the same name are selected together, and a group that is renamed must be
+							checked again. The name of a checked group that is not open stays in the list, dimmed.</p>
+					</li>
+					<li data-options-label="autoSaveContainersLabel"> <span class="option">Option: containers</span>
+						<p>Check the containers whose tabs must be auto-saved (Firefox only). "Tabs without a
+							container" selects the tabs that are not in a container.</p>
 					</li>
 				</ul>
 				<p id="menus">Menus</p>

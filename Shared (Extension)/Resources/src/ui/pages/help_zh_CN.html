@@ -275,6 +275,10 @@
                     <li data-options-label="removeAlternativeMediasLabel"><span class="option">选项：删除屏幕替代设备的样式表</span>
                         <p>选中此选项可删除不用于屏幕显示的样式表，如打印预览和语音合成器的样式表。选中此选项可以帮助减小文件的大小。</p>
                     </li>
+                    <li data-options-label="applyPrintStylesheetsLabel"><span class="option">选项：应用打印样式表（按打印效果保存页面）</span>
+                        <p>选中此选项可按网站为打印提供的布局保存页面。在提供打印布局的网站上，该布局通常只显示文章，不显示导航和广告。保存的页面在屏幕上显示时会应用为打印编写的样式表，仅用于屏幕的样式表会被删除。选中此选项时，“删除隐藏元素”选项将被忽略，因为打印布局可能会显示在屏幕上隐藏的元素，因此文件可能会更大。对于不提供打印样式表的网站，此选项无效。</p>
+                        <p class="notice">建议<u>取消选中</u>此选项</p>
+                    </li>
                     <li data-options-label="groupDuplicateStylesheetsLabel"><span class="option">选项：将重复的样式表分组在一起</span>
                         <p>选中此选项可将所有重复的内联样式表组合在一起。选中此选项不应更改文档，并且可以大大减小文件的大小。对于基于ZIP文件的存档格式，此选项将被忽略。请注意，此选项需要启用JavaScript才能正常运行。
                         </p>
@@ -659,6 +663,16 @@
                     </li>
                     <li data-options-label="showAutoSaveProfileLabel"><span class="option">选项：显示“自动保存所用配置文件”列</span>
                         <p>选中此选项可显示用于为每条规则关联自动保存所用配置文件（或禁用自动保存）的列。</p>
+                    </li>
+                </ul>
+                <p id="auto-saved-tabs">自动保存的标签页</p>
+                <ul>
+                    <li>此部分允许您自动保存某些标签页组中的标签页，在Firefox中还可以自动保存某些容器中的标签页。除了在自动保存菜单中选择的标签页之外，已勾选的组和容器中的标签页也会被自动保存。这些设置由所有配置文件共享。针对某个URL禁用自动保存的自动设置规则仍然有效。</li>
+                    <li data-options-label="autoSaveTabGroupsLabel"><span class="option">选项：标签页组</span>
+                        <p>勾选需要自动保存其标签页的标签页组。读取标签页组的名称需要一项权限，请点击“Allow SingleFile to read the tab groups”按钮授予该权限。组通过其名称来识别：没有名称的组无法选择，名称相同的组会被一起选中，重命名后的组需要重新勾选。已勾选但未打开的组的名称会以变暗的方式保留在列表中。</p>
+                    </li>
+                    <li data-options-label="autoSaveContainersLabel"><span class="option">选项：容器</span>
+                        <p>勾选需要自动保存其标签页的容器（仅限Firefox）。“Tabs without a container”用于选择不在任何容器中的标签页。</p>
                     </li>
                 </ul>
                 <p id="menus">菜单</p>
