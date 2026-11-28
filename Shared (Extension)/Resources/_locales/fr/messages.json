@@ -123,6 +123,10 @@
 		"message": "Sauver tous les onglets",
 		"description": "Menu entry: 'Save all tabs'"
 	},
+	"menuSaveTabGroup": {
+		"message": "Sauver le groupe d'onglets",
+		"description": "Menu entry: 'Save tab group'"
+	},
 	"menuSaveSelectedTabsInArchive": {
 		"message": "Sauver les onglets sélectionnés dans une seule archive",
 		"description": "Menu entry: 'Save selected tabs in one archive'"
@@ -135,6 +139,10 @@
 		"message": "Sauver tous les onglets dans une seule archive",
 		"description": "Menu entry: 'Save all tabs in one archive'"
 	},
+	"menuSaveTabGroupInArchive": {
+		"message": "Sauver le groupe d'onglets dans une seule archive",
+		"description": "Menu entry: 'Save tab group in one archive'"
+	},
 	"menuAddTabToArchive": {
 		"message": "Ajouter l'onglet à l'archive en cours",
 		"description": "Menu entry: 'Add the tab to the archive in progress'"
@@ -142,6 +150,10 @@
 	"menuAddSelectedTabsToArchive": {
 		"message": "Ajouter les onglets sélectionnés à l'archive en cours",
 		"description": "Menu entry: 'Add the selected tabs to the archive in progress'"
+	},
+	"menuAddTabGroupToArchive": {
+		"message": "Ajouter le groupe d'onglets à l'archive en cours",
+		"description": "Menu entry: 'Add the tab group to the archive in progress'"
 	},
 	"menuViewArchive": {
 		"message": "Voir l'archive en cours...",
@@ -286,6 +298,10 @@
 	"optionAutoClose": {
 		"message": "fermer automatiquement l'onglet après l'enregistrement de la page",
 		"description": "Options page label: 'auto-close the tab after the page is saved'"
+	},
+	"optionButtonSaveSelection": {
+		"message": "sauver la sélection, s'il y en a une, lors du clic sur le bouton de SingleFile",
+		"description": "Options page label: 'save the selection, if there is one, when clicking on the SingleFile button'"
 	},
 	"optionCustomShortcut": {
 		"message": "commande de raccourci clavier",

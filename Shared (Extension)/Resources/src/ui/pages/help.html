@@ -54,7 +54,8 @@
 					<li>You can also process multiple tabs in one click and save: <ul>
 							<li id="selectableTabsMenu">the selected tabs,</li>
 							<li>or the unpinned tabs,</li>
-							<li>or all the tabs.</li>
+							<li>or all the tabs,</li>
+							<li>or the tabs of the tab group of the current tab.</li>
 						</ul>
 					</li>
 					<li>You can also save several tabs in one file, or build such a file in several steps, see <a
@@ -139,6 +140,12 @@
 							auto-close the tab after the
 							page is saved</span>
 						<p>Check this option to automatically close the tab after saving the page displayed inside. </p>
+					</li>
+					<li data-options-label="buttonSaveSelectionLabel"> <span class="option">Option: save the
+							selection, if there is one, when clicking on the SingleFile button</span>
+						<p>Check this option to save only the selected content when you click on the SingleFile button
+							while some content is selected in the page. When nothing is selected, the entire page is
+							saved. The entries of the context menu are not affected by this option.</p>
 					</li>
 					<li data-options-label="customShortcutLabel">
 						<span class="option">Option: keyboard shortcut command</span>
@@ -377,7 +384,7 @@
 					<li data-options-label="removeInfobarSavedDateLabel">
 						<span class="option">Option: do not include the saved date</span>
 						<p>Check this option to remove the saved date included in the saved page and displayed in the
-							infobar.</p>
+							infobar. When the page is saved as a ZIP file or a self-extracting ZIP file, the files inside are dated 1 January 1980 and the time of the save is not recorded in the file either: saving the same unchanged page twice gives the same file, unless it is protected by a password.</p>
 					</li>
 					<li data-options-label="saveRawPageLabel"> <span class="option">Option: save raw page</span>
 						<p>Check this option to save the raw HTML file that the browser received. When this option is
@@ -740,6 +747,9 @@
 					<li data-options-label="saveToRestFormApiLabel"> <span class="option">Option: upload to a REST Form
 							API</span>
 						<p>Check this option to save the page on an API endpoint accepting form data.</p>
+						<p>If the API returns a JSON object with a <code>url</code> property containing an HTTP(S)
+							URL, this URL is displayed when the option "open saved pages in a new tab" is checked,
+							and used by the option "link the new bookmark to the saved page".</p>
 						<p class="notice">It is recommended to <u>uncheck</u> this option</p>
 					</li>
 					<li data-options-label="saveToRestFormApiUrlLabel"> <span class="option">Option: URL</span>
@@ -1106,7 +1116,9 @@
 							class="icon">, then "Save tabs", and select: <ul>
 							<li id="selectableTabsArchiveMenu">"Save selected tabs in one archive",</li>
 							<li>or "Save unpinned tabs in one archive",</li>
-							<li>or "Save all tabs in one archive".</li>
+							<li>or "Save all tabs in one archive",</li>
+							<li>or "Save tab group in one archive", which saves the tabs of the tab group of the
+								current tab.</li>
 						</ul>
 					</li>
 					<li>The pages are in the order of the tabs. The file gets the name and the destination of the
@@ -1118,7 +1130,9 @@
 				<ul>
 					<li>In the "Save tabs" menu, select: <ul>
 							<li>"Add the tab to the archive in progress",</li>
-							<li id="selectableTabsAddMenu">or "Add the selected tabs to the archive in progress".</li>
+							<li id="selectableTabsAddMenu">or "Add the selected tabs to the archive in progress",</li>
+							<li>or "Add the tab group to the archive in progress", which adds the tabs of the tab
+								group of the current tab.</li>
 						</ul>
 						The page is saved and kept in SingleFile. No file is written at this point.
 					</li>
@@ -1590,6 +1604,9 @@
 						<code>"save-all-tabs"</code>: save all the tabs
 					</li>
 					<li>
+						<code>"save-tab-group"</code>: save the tabs of the tab group of the current tab
+					</li>
+					<li>
 						<code>"save-selected-tabs-in-archive"</code>: save the selected tabs in one archive
 					</li>
 					<li>
@@ -1599,10 +1616,18 @@
 						<code>"save-all-tabs-in-archive"</code>: save all the tabs in one archive
 					</li>
 					<li>
+						<code>"save-tab-group-in-archive"</code>: save the tabs of the tab group of the current tab
+						in one archive
+					</li>
+					<li>
 						<code>"add-tab-to-archive"</code>: add the current tab to the archive in progress
 					</li>
 					<li>
 						<code>"add-selected-tabs-to-archive"</code>: add the selected tabs to the archive in progress
+					</li>
+					<li>
+						<code>"add-tab-group-to-archive"</code>: add the tabs of the tab group of the current tab to
+						the archive in progress
 					</li>
 				</ul>
 				<p>To capture the current page and receive the saved HTML, send an object message with

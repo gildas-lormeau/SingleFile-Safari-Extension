@@ -123,6 +123,10 @@
 		"message": "Zapisz wszystkie karty",
 		"description": "Menu entry: 'Save all tabs'"
 	},
+	"menuSaveTabGroup": {
+		"message": "Zapisz grupę kart",
+		"description": "Menu entry: 'Save tab group'"
+	},
 	"menuSaveSelectedTabsInArchive": {
 		"message": "Zapisz wybrane karty w jednym archiwum",
 		"description": "Menu entry: 'Save selected tabs in one archive'"
@@ -135,6 +139,10 @@
 		"message": "Zapisz wszystkie karty w jednym archiwum",
 		"description": "Menu entry: 'Save all tabs in one archive'"
 	},
+	"menuSaveTabGroupInArchive": {
+		"message": "Zapisz grupę kart w jednym archiwum",
+		"description": "Menu entry: 'Save tab group in one archive'"
+	},
 	"menuAddTabToArchive": {
 		"message": "Dodaj kartę do tworzonego archiwum",
 		"description": "Menu entry: 'Add the tab to the archive in progress'"
@@ -142,6 +150,10 @@
 	"menuAddSelectedTabsToArchive": {
 		"message": "Dodaj wybrane karty do tworzonego archiwum",
 		"description": "Menu entry: 'Add the selected tabs to the archive in progress'"
+	},
+	"menuAddTabGroupToArchive": {
+		"message": "Dodaj grupę kart do tworzonego archiwum",
+		"description": "Menu entry: 'Add the tab group to the archive in progress'"
 	},
 	"menuViewArchive": {
 		"message": "Zobacz tworzone archiwum...",
@@ -286,6 +298,10 @@
 	"optionAutoClose": {
 		"message": "automatycznie zamykaj kartę po zapisaniu strony",
 		"description": "Options page label: 'auto-close the tab after the page is saved'"
+	},
+	"optionButtonSaveSelection": {
+		"message": "zapisz wybór, jeśli istnieje, w momencie kliknięcia przycisku SingleFile",
+		"description": "Options page label: 'save the selection, if there is one, when clicking on the SingleFile button'"
 	},
 	"optionCustomShortcut": {
 		"message": "polecenie skrótu klawiaturowego",

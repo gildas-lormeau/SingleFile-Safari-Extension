@@ -49,6 +49,7 @@ const SCOPES = ["https://www.googleapis.com/auth/drive.file"];
 const CONFLICT_ACTION_SKIP = "skip";
 const CONFLICT_ACTION_UNIQUIFY = "uniquify";
 const REGEXP_ESCAPE = /([{}()^$&.*?/+|[\\\\]|\]|-)/g;
+const HTTP_URL_REGEXP = /^https?:\/\//i;
 const ARCHIVE_MODULE_PATH = "/lib/single-file-archive.js";
 const ZIP_SCRIPT_PATH = "/lib/single-file-zip.min.js";
 const SELF_EXTRACTING_ARCHIVE_MIME_TYPE = "text/html";
@@ -296,12 +297,17 @@ async function downloadContent(blob, tab, incognito, message) {
 				}
 			}
 		}
-		if (message.bookmarkId && message.replaceBookmarkURL && response && response.url) {
+		if (message.bookmarkId && message.replaceBookmarkURL && response && HTTP_URL_REGEXP.test(response.url)) {
 			await bookmarks.update(message.bookmarkId, { url: response.url });
 		}
 		ui.onEnd(tabId);
 		if (message.openSavedPage && !message.openEditor && !skipped) {
-			await openViewerTab(tab, URL.createObjectURL(blob));
+			const uploadedPageURL = getUploadedPageURL(message, response);
+			if (uploadedPageURL) {
+				await openTab(tab, uploadedPageURL);
+			} else {
+				await openViewerTab(tab, URL.createObjectURL(blob));
+			}
 		}
 	} catch (error) {
 		if (!error.message || error.message != "upload_cancelled") {
@@ -324,7 +330,8 @@ async function downloadCompressedContent(message, tab) {
 			const blob = await singlefile.processors.compression.process(pageData, {
 				url: archivePage.url,
 				tabId,
-				disableCompression: message.disableCompression
+				disableCompression: message.disableCompression,
+				removeSavedDate: message.removeSavedDate
 			});
 			if (archivePage.persistent) {
 				await archiveStore.add({
@@ -351,6 +358,7 @@ async function downloadCompressedContent(message, tab) {
 				disableCompression: message.disableCompression,
 				extractDataFromPage: message.extractDataFromPage,
 				preventAppendedData: message.preventAppendedData,
+				removeSavedDate: message.removeSavedDate,
 				maxAppendedDataLength: message.maxAppendedDataLength,
 				insertCanonicalLink: message.insertCanonicalLink,
 				insertMetaNoIndex: message.insertMetaNoIndex,
@@ -375,10 +383,26 @@ async function downloadArchive(archive) {
 		const { tab, message, saveOptions } = pages[0];
 		await saveArchive(pages, Object.assign({}, message, saveOptions), tab);
 		if (archive.failedTabs.length) {
-			const { tab: displayedTab } = pages.find(page => page.tab.active) || pages[0];
+			const displayedTab = await getArchiveErrorTab(pages.map(page => page.tab));
 			ui.onError(displayedTab.id, archive.failedTabs.length + ARCHIVE_FAILURE_COUNT_MESSAGE + archive.failedTabs.map(failedTab => failedTab.url).join(ARCHIVE_FAILURE_SEPARATOR));
 		}
 	}
+}
+
+async function getArchiveErrorTab(savedTabs) {
+	let displayedTab;
+	try {
+		const activeTab = (await browser.tabs.query({ active: true, windowId: savedTabs[0].windowId }))[0];
+		displayedTab = activeTab && savedTabs.find(tab => tab.id == activeTab.id);
+		if (!displayedTab) {
+			displayedTab = savedTabs[0];
+			await browser.tabs.update(displayedTab.id, { active: true });
+		}
+		// eslint-disable-next-line no-unused-vars
+	} catch (error) {
+		// ignored
+	}
+	return displayedTab || savedTabs[0];
 }
 
 async function saveArchive(pages, message, tab) {
@@ -394,6 +418,7 @@ async function saveArchive(pages, message, tab) {
 			selfExtractingArchive: message.selfExtractingArchive,
 			extractDataFromPage: message.extractDataFromPage,
 			preventAppendedData: message.preventAppendedData,
+			removeSavedDate: message.removeSavedDate,
 			maxAppendedDataLength: message.maxAppendedDataLength,
 			insertCanonicalLink: message.insertCanonicalLink,
 			insertMetaNoIndex: message.insertMetaNoIndex,
@@ -521,25 +546,40 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 			});
 		}
 	}
-	if (message.bookmarkId && message.replaceBookmarkURL && response && response.url) {
+	if (message.bookmarkId && message.replaceBookmarkURL && response && HTTP_URL_REGEXP.test(response.url)) {
 		await bookmarks.update(message.bookmarkId, { url: response.url });
 	}
 	ui.onEnd(tabId);
 	if (message.openSavedPage && !message.openEditor && !skipped) {
-		await openViewerTab(tab, URL.createObjectURL(blob), { compressed: true });
+		const uploadedPageURL = getUploadedPageURL(message, response);
+		if (uploadedPageURL) {
+			await openTab(tab, uploadedPageURL);
+		} else {
+			await openViewerTab(tab, URL.createObjectURL(blob), { compressed: true });
+		}
 	}
 	if (hash && !skipped) {
 		await woleet.anchor(hash, message.woleetKey);
 	}
 }
 
+function getUploadedPageURL(message, response) {
+	if (message.saveToRestFormApi && response && HTTP_URL_REGEXP.test(response.url)) {
+		return response.url;
+	}
+}
+
 async function openViewerTab(tab, blobURL, { compressed } = {}) {
-	const createTabProperties = { active: true, url: "/src/ui/pages/viewer.html?" + (compressed ? "compressed&" : "") + "blobURI=" + blobURL, windowId: tab.windowId };
+	const viewerTab = await openTab(tab, "/src/ui/pages/viewer.html?" + (compressed ? "compressed&" : "") + "blobURI=" + blobURL);
+	viewerBlobURLs.set(viewerTab.id, blobURL);
+}
+
+function openTab(tab, url) {
+	const createTabProperties = { active: true, url, windowId: tab.windowId };
 	if (tab.index != null) {
 		createTabProperties.index = tab.index + 1;
 	}
-	const viewerTab = await browser.tabs.create(createTabProperties);
-	viewerBlobURLs.set(viewerTab.id, blobURL);
+	return browser.tabs.create(createTabProperties);
 }
 
 function encodeSharpCharacter(path) {

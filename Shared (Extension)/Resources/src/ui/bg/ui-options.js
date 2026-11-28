@@ -46,6 +46,7 @@ let DEFAULT_PROFILE_NAME,
 	CURRENT_PROFILE_NAME,
 	BACKGROUND_SAVE_SUPPORTED,
 	AUTOCLOSE_SUPPORTED,
+	SYNC_SUPPORTED,
 	AUTO_SAVE_SUPPORTED,
 	AUTO_OPEN_EDITOR_SUPPORTED,
 	INFOBAR_SUPPORTED,
@@ -65,6 +66,7 @@ browser.runtime.sendMessage({ method: "config.getConstants" }).then(data => {
 		CURRENT_PROFILE_NAME,
 		BACKGROUND_SAVE_SUPPORTED,
 		AUTOCLOSE_SUPPORTED,
+		SYNC_SUPPORTED,
 		AUTO_SAVE_SUPPORTED,
 		AUTO_OPEN_EDITOR_SUPPORTED,
 		INFOBAR_SUPPORTED,
@@ -239,6 +241,7 @@ const showAutoSaveProfileLabel = document.getElementById("showAutoSaveProfileLab
 const groupDuplicateImagesLabel = document.getElementById("groupDuplicateImagesLabel");
 const confirmInfobarLabel = document.getElementById("confirmInfobarLabel");
 const autoCloseLabel = document.getElementById("autoCloseLabel");
+const buttonSaveSelectionLabel = document.getElementById("buttonSaveSelectionLabel");
 const editorLabel = document.getElementById("editorLabel");
 const openEditorLabel = document.getElementById("openEditorLabel");
 const openSavedPageLabel = document.getElementById("openSavedPageLabel");
@@ -414,6 +417,7 @@ const animateInfobarInput = document.getElementById("animateInfobarInput");
 const removeInfobarSavedDateInput = document.getElementById("removeInfobarSavedDateInput");
 const confirmInfobarInput = document.getElementById("confirmInfobarInput");
 const autoCloseInput = document.getElementById("autoCloseInput");
+const buttonSaveSelectionInput = document.getElementById("buttonSaveSelectionInput");
 const openEditorInput = document.getElementById("openEditorInput");
 const openSavedPageInput = document.getElementById("openSavedPageInput");
 const autoOpenEditorInput = document.getElementById("autoOpenEditorInput");
@@ -1001,6 +1005,7 @@ animateInfobarLabel.textContent = browser.i18n.getMessage("optionAnimateInfobar"
 removeInfobarSavedDateLabel.textContent = browser.i18n.getMessage("optionRemoveInfobarSavedDate");
 confirmInfobarLabel.textContent = browser.i18n.getMessage("optionConfirmInfobar");
 autoCloseLabel.textContent = browser.i18n.getMessage("optionAutoClose");
+buttonSaveSelectionLabel.textContent = browser.i18n.getMessage("optionButtonSaveSelection");
 editorLabel.textContent = browser.i18n.getMessage("optionsEditorSubTitle");
 openEditorLabel.textContent = browser.i18n.getMessage("optionOpenEditor");
 openSavedPageLabel.textContent = browser.i18n.getMessage("optionOpenSavedPage");
@@ -1107,6 +1112,9 @@ function init() {
 	}
 	if (!AUTOCLOSE_SUPPORTED) {
 		document.getElementById("autoCloseOption").hidden = true;
+	}
+	if (!SYNC_SUPPORTED) {
+		synchronizeInput.parentElement.hidden = true;
 	}
 	if (!BACKGROUND_SAVE_SUPPORTED) {
 		document.getElementById("backgroundSaveOptions").hidden = true;
@@ -1414,6 +1422,7 @@ async function refresh(profileName) {
 	removeInfobarSavedDateInput.checked = profileOptions.removeSavedDate;
 	confirmInfobarInput.checked = profileOptions.confirmInfobarContent;
 	autoCloseInput.checked = profileOptions.autoClose;
+	buttonSaveSelectionInput.checked = profileOptions.buttonSaveSelection;
 	openEditorInput.checked = profileOptions.openEditor;
 	openSavedPageInput.checked = profileOptions.openSavedPage;
 	autoOpenEditorInput.checked = profileOptions.autoOpenEditor;
@@ -1638,6 +1647,7 @@ async function update() {
 			removeSavedDate: removeInfobarSavedDateInput.checked,
 			confirmInfobarContent: confirmInfobarInput.checked,
 			autoClose: autoCloseInput.checked,
+			buttonSaveSelection: buttonSaveSelectionInput.checked,
 			openEditor: openEditorInput.checked,
 			openSavedPage: openSavedPageInput.checked,
 			autoOpenEditor: autoOpenEditorInput.checked,

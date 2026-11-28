@@ -47,6 +47,7 @@ const IS_NOT_SAFARI = !/Safari/.test(navigator.userAgent) || /Chrome/.test(navig
 const IS_MOBILE_FIREFOX = /Mobile.*Firefox/.test(navigator.userAgent);
 const BACKGROUND_SAVE_SUPPORTED = !(IS_MOBILE_FIREFOX || /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent) && !/Vivaldi/.test(navigator.userAgent) && !/OPR/.test(navigator.userAgent));
 const AUTOCLOSE_SUPPORTED = !IS_MOBILE_FIREFOX;
+const SYNC_SUPPORTED = !IS_MOBILE_FIREFOX;
 const BADGE_COLOR_SUPPORTED = IS_NOT_SAFARI;
 const AUTO_SAVE_SUPPORTED = IS_NOT_SAFARI;
 const AUTO_OPEN_EDITOR_SUPPORTED = IS_NOT_SAFARI;
@@ -58,6 +59,7 @@ const NATIVE_API_API_SUPPORTED = IS_NOT_SAFARI;
 const WEB_BLOCKING_API_SUPPORTED = IS_NOT_SAFARI;
 const EXTERNAL_CAPTURE_SUPPORTED = IS_NOT_SAFARI;
 const SHARE_API_SUPPORTED = navigator.canShare && navigator.canShare({ files: [new File([new Blob([""], { type: "text/html" })], "test.html")] });
+const TAB_GROUPS_SUPPORTED = Boolean(browser.tabs.group);
 const BROWSER_MENUS_API_SUPPORTED = Boolean(browser.menus && browser.menus.onClicked && browser.menus.create && browser.menus.update && browser.menus.removeAll);
 const LEGACY_FILENAME_REPLACED_CHARACTERS = ["~", "+", "\\\\", "?", "%", "*", ":", "|", "\"", "<", ">", "\u0000-\u001f", "\u007f"];
 const DEPRECATED_OPTION_NAMES = {
@@ -94,6 +96,7 @@ const DEFAULT_CONFIG = {
 	animateInfobar: true,
 	confirmInfobarContent: false,
 	autoClose: false,
+	buttonSaveSelection: false,
 	confirmFilename: false,
 	filenameConflictAction: "uniquify",
 	filenameMaxLength: 192,
@@ -281,6 +284,7 @@ export {
 	PROFILE_NAME_PREFIX,
 	BACKGROUND_SAVE_SUPPORTED,
 	AUTOCLOSE_SUPPORTED,
+	SYNC_SUPPORTED,
 	BADGE_COLOR_SUPPORTED,
 	AUTO_SAVE_SUPPORTED,
 	AUTO_OPEN_EDITOR_SUPPORTED,
@@ -293,6 +297,7 @@ export {
 	EXTERNAL_CAPTURE_SUPPORTED,
 	SHARE_API_SUPPORTED,
 	BROWSER_MENUS_API_SUPPORTED,
+	TAB_GROUPS_SUPPORTED,
 	getConfig as get,
 	getRule,
 	getOptions,
@@ -595,6 +600,7 @@ async function onMessage(message) {
 			CURRENT_PROFILE_NAME,
 			BACKGROUND_SAVE_SUPPORTED,
 			AUTOCLOSE_SUPPORTED,
+			SYNC_SUPPORTED,
 			BADGE_COLOR_SUPPORTED,
 			AUTO_SAVE_SUPPORTED,
 			AUTO_OPEN_EDITOR_SUPPORTED,
@@ -607,6 +613,7 @@ async function onMessage(message) {
 			EXTERNAL_CAPTURE_SUPPORTED,
 			SHARE_API_SUPPORTED,
 			BROWSER_MENUS_API_SUPPORTED,
+			TAB_GROUPS_SUPPORTED,
 			DEFAULT_FILENAME_REPLACED_CHARACTERS,
 			DEFAULT_FILENAME_REPLACEMENT_CHARACTERS
 		};

@@ -42,6 +42,9 @@ const TASK_PENDING_STATE = "pending";
 const TASK_PROCESSING_STATE = "processing";
 const AUTOSAVE_METHOD = "content.autosave";
 const ARCHIVE_PASSWORD_ERROR = "Saving tabs in one archive is not supported with a password yet.";
+const NO_TAB_GROUP_ERROR = "The tab is not in a tab group.";
+const NO_GROUP_ID = -1;
+const PDF_CONTENT_TYPE = "application/pdf";
 const ARCHIVE_PRIVATE_TAB_ERROR = "The tabs of a private window cannot be added to the archive in progress.";
 const ARCHIVE_POSITION_FACTOR = 1000;
 const PAUSED_TASKS_STORAGE_KEY = "pausedTasks";
@@ -97,12 +100,15 @@ const extensionScriptFiles = [
 const tasks = [];
 let currentTaskId = 1, maxParallelWorkers, processInForeground, onArchiveEnd, paused = false, endedTasksCount = 0, tasksStored = false, tasksStorePending = false;
 const tasksRestored = restoreTasks();
-ui.init({ isSavingTab, saveTabs, saveTabsInArchive, addTabsToArchive, addUrlsToArchive, saveUrls, cancelTab, openEditor, saveSelectedLinks, batchSaveUrls });
+ui.init({ isSavingTab, saveTabs, saveTabGroup, saveTabsInArchive, saveTabGroupInArchive, addTabsToArchive, addTabGroupToArchive, addUrlsToArchive, saveUrls, cancelTab, openEditor, saveSelectedLinks, batchSaveUrls });
 
 export {
 	saveTabs,
+	saveTabGroup,
 	saveTabsInArchive,
+	saveTabGroupInArchive,
 	addTabsToArchive,
+	addTabGroupToArchive,
 	addUrlsToArchive,
 	addArchivePage,
 	setArchiveEndCallback,
@@ -208,6 +214,36 @@ async function saveTabsInArchive(tabs, options = {}) {
 	}
 }
 
+async function saveTabGroup(tab, options = {}) {
+	const tabs = await getTabGroupTabs(tab);
+	if (tabs) {
+		await saveTabs(tabs, options);
+	}
+}
+
+async function saveTabGroupInArchive(tab, options = {}) {
+	const tabs = await getTabGroupTabs(tab);
+	if (tabs) {
+		await saveTabsInArchive(tabs, options);
+	}
+}
+
+async function addTabGroupToArchive(tab, options = {}) {
+	const tabs = await getTabGroupTabs(tab);
+	if (tabs) {
+		await addTabsToArchive(tabs, options);
+	}
+}
+
+async function getTabGroupTabs(tab) {
+	if (tab.groupId === undefined || tab.groupId == NO_GROUP_ID) {
+		await displayArchiveError([tab], NO_TAB_GROUP_ERROR);
+	} else {
+		const tabs = await browser.tabs.query({ groupId: tab.groupId });
+		return tabs.sort((tab1, tab2) => tab1.index - tab2.index);
+	}
+}
+
 async function addTabsToArchive(tabs, options = {}) {
 	if (tabs.some(tab => tab.incognito)) {
 		await displayArchiveError(tabs, ARCHIVE_PRIVATE_TAB_ERROR);
@@ -267,6 +303,11 @@ function addArchivePage(taskId, page) {
 	}
 }
 
+async function isPDFDocument(tabId) {
+	const results = await browser.tabs.executeScript(tabId, { code: "document.contentType" });
+	return Boolean(results) && results[0] == PDF_CONTENT_TYPE;
+}
+
 function addArchiveFailure(archive, archiveIndex, { url, title }) {
 	if (archive) {
 		if (archive.persistent) {
@@ -298,6 +339,9 @@ async function saveTabs(tabs, options = {}, archive) {
 		const tabOptions = await config.getOptions(tab.url);
 		if (tabOptions.profileName != config.DISABLED_PROFILE_NAME) {
 			Object.keys(options).forEach(key => tabOptions[key] = options[key]);
+			if (tabOptions.buttonClicked && tabOptions.buttonSaveSelection) {
+				tabOptions.optionallySelected = true;
+			}
 			let archiveSaveOptions;
 			if (archive) {
 				archiveSaveOptions = {};
@@ -334,7 +378,9 @@ async function saveTabs(tabs, options = {}, archive) {
 				ui.onStart(tabId, INJECT_SCRIPTS_STEP);
 				let scriptsInjected;
 				try {
-					scriptsInjected = await injectScript(tabId, tabOptions);
+					if (!archive || !(await isPDFDocument(tabId))) {
+						scriptsInjected = await injectScript(tabId, tabOptions);
+					}
 					// eslint-disable-next-line no-unused-vars
 				} catch (error) {
 					// ignored
