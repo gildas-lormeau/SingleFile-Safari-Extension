@@ -320,6 +320,9 @@ async function processPage(options) {
 	singlefile.helper.initDoc(document);
 	ui.onStartPage(options, cancelSave);
 	lastStep = undefined;
+	const manifest = browser.runtime.getManifest();
+	options.applicationName = manifest.name;
+	options.applicationVersion = manifest.version;
 	processor = new singlefile.SingleFile(options);
 	const preInitializationPromises = [];
 	let index = 0, maxIndex = 0, initializing;
@@ -475,7 +478,7 @@ async function processPage(options) {
 	let page;
 	if (!processor.cancelled) {
 		if (options.confirmInfobarContent) {
-			options.infobarContent = ui.prompt("Infobar content", options.infobarContent) || "";
+			options.infobarContent = await ui.promptInfobarContent(options.infobarContent) || "";
 		}
 		page = await processor.getPageData();
 		if (options.selected || options.optionallySelected) {

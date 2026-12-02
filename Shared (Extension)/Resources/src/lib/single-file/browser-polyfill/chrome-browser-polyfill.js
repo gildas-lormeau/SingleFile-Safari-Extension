@@ -613,12 +613,30 @@ if (typeof globalThis == "undefined") {
 						}
 					});
 				}),
+				duplicate: (tabId, duplicateProperties) => new Promise((resolve, reject) => {
+					nativeAPI.tabs.duplicate(tabId, duplicateProperties, tab => {
+						if (nativeAPI.runtime.lastError) {
+							reject(nativeAPI.runtime.lastError);
+						} else {
+							resolve(tab);
+						}
+					});
+				}),
 				get: options => new Promise((resolve, reject) => {
 					nativeAPI.tabs.get(options, tab => {
 						if (nativeAPI.runtime.lastError) {
 							reject(nativeAPI.runtime.lastError);
 						} else {
 							resolve(tab);
+						}
+					});
+				}),
+				reload: tabId => new Promise((resolve, reject) => {
+					nativeAPI.tabs.reload(tabId, () => {
+						if (nativeAPI.runtime.lastError) {
+							reject(nativeAPI.runtime.lastError);
+						} else {
+							resolve();
 						}
 					});
 				}),

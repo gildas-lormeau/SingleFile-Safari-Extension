@@ -36,6 +36,7 @@
 
 	const CSS_PROPERTIES$1 = new Set(Array.from(getComputedStyle(document.documentElement)));
 	let UI_DIRECTION$1 = "ltr";
+	let backdropStyleElement;
 	try {
 		UI_DIRECTION$1 = browser.i18n.getMessage("@@bidi_dir");
 		// eslint-disable-next-line no-unused-vars
@@ -210,10 +211,37 @@
 					}
 				};
 				document.documentElement.appendChild(barElement);
+				showInTopLayer(barElement);
 			}
 			// eslint-disable-next-line no-unused-vars
 		} catch (error) {
 			// iignored
+		}
+	}
+
+	function showInTopLayer(element) {
+		if (element.showPopover) {
+			try {
+				if (!backdropStyleElement) {
+					backdropStyleElement = document.createElement("style");
+					backdropStyleElement.className = SINGLE_FILE_UI_ELEMENT_CLASS$1;
+					backdropStyleElement.textContent = `
+					.${SINGLE_FILE_UI_ELEMENT_CLASS$1}::backdrop { background: transparent !important; backdrop-filter: none !important; }
+					.${SINGLE_FILE_UI_ELEMENT_CLASS$1}::before, .${SINGLE_FILE_UI_ELEMENT_CLASS$1}::after { content: none !important; }
+				`;
+				}
+				if (!backdropStyleElement.isConnected) {
+					document.documentElement.appendChild(backdropStyleElement);
+				}
+				element.setAttribute("popover", "manual");
+				element.style.setProperty("position", "fixed", "important");
+				element.style.setProperty("top", "0", "important");
+				element.style.setProperty("left", "0", "important");
+				element.showPopover();
+				// eslint-disable-next-line no-unused-vars
+			} catch (error) {
+				element.removeAttribute("popover");
+			}
 		}
 	}
 
@@ -914,6 +942,8 @@
 	getMessage("logPanelEmbeddedImage", "Embedded image");
 	getMessage("logPanelStep", "Step");
 	getMessage("maskCancelButton", "Cancel (Esc)");
+	getMessage("buttonOKBadge", "OK");
+	getMessage("editorEditInfobar", "Edit the infobar message");
 
 	function getMessage(messageName, defaultMessage) {
 		try {
@@ -931,6 +961,32 @@
 		return prompt(message, defaultValue);
 	}
 
+	function getViewportInfo() {
+		const viewport = globalThis.visualViewport;
+		if (viewport && viewport.scale > 0) {
+			const probeElement = createElement("div", document.documentElement);
+			["position:fixed", "top:0", "left:0", "width:100%", "height:100%", "visibility:hidden", "pointer-events:none"].forEach(declaration => {
+				const [property, value] = declaration.split(":");
+				probeElement.style.setProperty(property, value, "important");
+			});
+			const { width, height } = probeElement.getBoundingClientRect();
+			probeElement.remove();
+			const zoom = viewport.scale < 1 ? 1 / viewport.scale : 1;
+			return {
+				zoom,
+				top: viewport.offsetTop / zoom,
+				left: viewport.offsetLeft / zoom,
+				bottom: Math.max(0, height - viewport.offsetTop - viewport.height) / zoom,
+				right: Math.max(0, width - viewport.offsetLeft - viewport.width) / zoom,
+				maxWidth: (viewport.width * .9 / zoom) + "px",
+				maxHeight: (viewport.height * .9 / zoom) + "px",
+				widthRatio: Math.min(1, viewport.width / width) || 1
+			};
+		} else {
+			return { zoom: 1, top: 0, left: 0, bottom: 0, right: 0, maxWidth: "90vw", maxHeight: "90vh", widthRatio: 1 };
+		}
+	}
+
 	function createLogsWindowElement() {
 		try {
 			logsWindowElement = document.querySelector(LOGS_WINDOW_TAGNAME);
@@ -938,6 +994,7 @@
 				logsWindowElement = createElement(LOGS_WINDOW_TAGNAME);
 				const shadowRoot = logsWindowElement.attachShadow({ mode: "open" });
 				const styleElement = document.createElement("style");
+				const viewportInfo = getViewportInfo();
 				styleElement.textContent = `
 				@keyframes single-file-pulse { 
 					0% { 
@@ -948,9 +1005,10 @@
 					} 
 				}
 				.${LOGS_CLASSNAME} {
+					zoom: ${viewportInfo.zoom};
 					position: fixed;
-					bottom: 24px;
-					left: 8px;
+					bottom: ${viewportInfo.bottom + 24}px;
+					left: ${viewportInfo.left + 8}px;
 					z-index: 2147483647;
 					opacity: 0.9;
 					padding: 4px;
@@ -1014,6 +1072,9 @@
 	function createElement(tagName, parentElement) {
 		const element = document.createElement(tagName);
 		element.className = SINGLE_FILE_UI_ELEMENT_CLASS;
+		if (parentElement) {
+			parentElement.appendChild(element);
+		}
 		CSS_PROPERTIES.forEach(property => element.style.setProperty(property, "initial", "important"));
 		element.style.setProperty("direction", UI_DIRECTION, "important");
 		return element;
@@ -1043,13 +1104,14 @@
 	 */
 
 
-	let EMBEDDED_IMAGE_BUTTON_MESSAGE, SHARE_PAGE_BUTTON_MESSAGE, SHARE_SELECTION_BUTTON_MESSAGE, ERROR_TITLE_MESSAGE;
+	let EMBEDDED_IMAGE_BUTTON_MESSAGE, SHARE_PAGE_BUTTON_MESSAGE, SHARE_SELECTION_BUTTON_MESSAGE, ERROR_TITLE_MESSAGE, FILENAME_PROMPT_MESSAGE = "Save as";
 
 	try {
 		EMBEDDED_IMAGE_BUTTON_MESSAGE = browser.i18n.getMessage("topPanelEmbeddedImageButton");
 		SHARE_PAGE_BUTTON_MESSAGE = browser.i18n.getMessage("topPanelSharePageButton");
 		SHARE_SELECTION_BUTTON_MESSAGE = browser.i18n.getMessage("topPanelShareSelectionButton");
 		ERROR_TITLE_MESSAGE = browser.i18n.getMessage("topPanelError");
+		FILENAME_PROMPT_MESSAGE = browser.i18n.getMessage("promptFilename") || FILENAME_PROMPT_MESSAGE;
 		// eslint-disable-next-line no-unused-vars
 	} catch (error) {
 		// ignored
@@ -1072,7 +1134,7 @@
 		} else {
 			let filename = pageData.filename;
 			if (options.confirmFilename) {
-				filename = promptMessage("Save as", pageData.filename);
+				filename = promptMessage(FILENAME_PROMPT_MESSAGE, pageData.filename);
 				if (filename) {
 					pageData.filename = filename;
 				} else {
@@ -3432,7 +3494,7 @@
 		let NOTES_SCRIPT, notes;
 		let highlightSelectionMode, removeHighlightMode, highlightColor, cuttingOuterMode, cuttingMode, cuttingTouchTarget, cuttingPath, cuttingPathIndex, previousContent;
 		let removedElements = [], removedElementIndex = 0, pageResources, pageUrl, pageCompressContent, includeInfobar, openInfobar, animateInfobar, infobarPositionAbsolute, infobarPositionTop, infobarPositionBottom, infobarPositionLeft, infobarPositionRight;
-		let pageArchiveContent, archivePages, archiveManifest, archivePassword, archiveUrlToPath, archiveTocContent, archiveTocPresent, stashedArchivePages, modifiedArchivePagePaths, currentArchivePagePath, archiveTocDisplayed, droppedArchiveContent;
+		let pageArchiveContent, archivePages, archiveManifest, archivePassword, typedPassword, archiveUrlToPath, archiveTocContent, archiveTocPresent, stashedArchivePages, modifiedArchivePagePaths, currentArchivePagePath, archiveTocDisplayed, droppedArchiveContent;
 
 		globalThis.zip = singlefile.helper.zip;
 		initEventListeners();
@@ -3560,6 +3622,8 @@
 					const pageOptions = loadOptionsFromPage(document);
 					if (pageOptions) {
 						pageOptions.backgroundSave = message.backgroundSave;
+						pageOptions.applicationName = message.applicationName;
+						pageOptions.applicationVersion = message.applicationVersion;
 						pageOptions.saveDate = new Date(pageOptions.saveDate);
 						pageOptions.visitDate = new Date(pageOptions.visitDate);
 						filename = await singlefile.helper.formatFilename(content, document, pageOptions);
@@ -3703,9 +3767,8 @@
 						return;
 					}
 				}
-				const { docContent, origDocContent, resources, url } = await singlefile.helper.extract(content, {
+				const { docContent, origDocContent, resources, url } = await extractContent(content, {
 					password,
-					prompt,
 					zipOptions,
 					pagePath,
 					excludedPaths: archivePages && !pagePath ? [PAGES_PREFIX, RESERVED_FILES_PREFIX] : undefined,
@@ -3794,8 +3857,21 @@
 			}
 		}
 
+		async function extractContent(content, options) {
+			let promptedPassword;
+			const result = await singlefile.helper.extract(content, Object.assign({}, options, {
+				password: options.password || typedPassword,
+				prompt: message => promptedPassword = prompt(message)
+			}));
+			if (promptedPassword) {
+				typedPassword = promptedPassword;
+				window.parent.postMessage(JSON.stringify({ method: "onPassword", password: promptedPassword }), "*");
+			}
+			return result;
+		}
+
 		async function initArchive(content, password, zipOptions, filename) {
-			const { resources } = await singlefile.helper.extract(content, { password, prompt, zipOptions, pagePath: RESERVED_FILES_PREFIX });
+			const { resources } = await extractContent(content, { password, zipOptions, pagePath: RESERVED_FILES_PREFIX });
 			const pagesResource = resources.find(resource => RESERVED_FILES_PREFIX + resource.filename == PAGES_FILENAME);
 			if (!pagesResource) {
 				return false;
@@ -3828,6 +3904,10 @@
 		}
 
 		function resetArchive() {
+			if (typedPassword !== undefined) {
+				typedPassword = undefined;
+				window.parent.postMessage(JSON.stringify({ method: "onPassword" }), "*");
+			}
 			pageArchiveContent = archivePages = archiveManifest = archivePassword = archiveUrlToPath = archiveTocContent = stashedArchivePages = modifiedArchivePagePaths = currentArchivePagePath = undefined;
 			archiveTocDisplayed = archiveTocPresent = false;
 		}

@@ -44,6 +44,7 @@ const AUTOSAVE_METHOD = "content.autosave";
 const ARCHIVE_PASSWORD_ERROR = "Saving tabs in one archive is not supported with a password yet.";
 const NO_TAB_GROUP_ERROR = "The tab is not in a tab group.";
 const NO_GROUP_ID = -1;
+const TAB_UNLOADED_STATUS = "unloaded";
 const PDF_CONTENT_TYPE = "application/pdf";
 const ARCHIVE_PRIVATE_TAB_ERROR = "The tabs of a private window cannot be added to the archive in progress.";
 const ARCHIVE_POSITION_FACTOR = 1000;
@@ -335,7 +336,7 @@ function setArchiveEndCallback(callback) {
 async function saveTabs(tabs, options = {}, archive) {
 	await initMaxParallelWorkers();
 	const pendingTasks = await Promise.all(tabs.map(async (tab, indexTab) => {
-		const tabId = tab.id;
+		let tabId = tab.id;
 		const tabOptions = await config.getOptions(tab.url);
 		if (tabOptions.profileName != config.DISABLED_PROFILE_NAME) {
 			Object.keys(options).forEach(key => tabOptions[key] = options[key]);
@@ -376,14 +377,27 @@ async function saveTabs(tabs, options = {}, archive) {
 				}
 			} else {
 				ui.onStart(tabId, INJECT_SCRIPTS_STEP);
-				let scriptsInjected;
-				try {
-					if (!archive || !(await isPDFDocument(tabId))) {
-						scriptsInjected = await injectScript(tabId, tabOptions);
+				if (tab.status == TAB_UNLOADED_STATUS) {
+					await loadTabAndWaitUntilComplete(async () => {
+						await browser.tabs.reload(tabId);
+						return tab;
+					});
+				}
+				let scriptsInjected = await injectTabScripts(tabId, tabOptions, archive);
+				if (!scriptsInjected && tab.discarded) {
+					const duplicatedTab = await loadTabAndWaitUntilComplete(() => browser.tabs.duplicate(tabId, { active: false }));
+					if (duplicatedTab) {
+						ui.onCancelled(tab);
+						tabId = tabData.id = tabOptions.tabId = duplicatedTab.id;
+						tabOptions.autoClose = true;
+						ui.onStart(tabId, INJECT_SCRIPTS_STEP);
+						scriptsInjected = await injectTabScripts(tabId, tabOptions, archive);
+						if (!scriptsInjected) {
+							browser.tabs.remove(tabId).catch(() => {
+								// ignored
+							});
+						}
 					}
-					// eslint-disable-next-line no-unused-vars
-				} catch (error) {
-					// ignored
 				}
 				if (editor.isEditor(tab) ? !archive : scriptsInjected) {
 					ui.onStart(tabId, EXECUTE_SCRIPTS_STEP);
@@ -755,6 +769,53 @@ function onSaveEnd(taskId) {
 			browser.tabs.remove(taskInfo.tab.id);
 		}
 		taskInfo.done();
+	}
+}
+
+async function injectTabScripts(tabId, tabOptions, archive) {
+	try {
+		if (!archive || !(await isPDFDocument(tabId))) {
+			return await injectScript(tabId, tabOptions);
+		}
+		// eslint-disable-next-line no-unused-vars
+	} catch (error) {
+		// ignored
+	}
+}
+
+async function loadTabAndWaitUntilComplete(loadTab) {
+	const completeTabIds = new Set();
+	let loadedTabId, resolveTabLoad;
+	const tabLoad = new Promise(resolve => resolveTabLoad = resolve);
+	browser.tabs.onUpdated.addListener(onTabUpdated);
+	browser.tabs.onRemoved.addListener(onTabRemoved);
+	try {
+		const tab = await loadTab();
+		loadedTabId = tab.id;
+		if (completeTabIds.has(tab.id) || await tabLoad) {
+			return tab;
+		}
+		// eslint-disable-next-line no-unused-vars
+	} catch (error) {
+		// ignored
+	} finally {
+		browser.tabs.onUpdated.removeListener(onTabUpdated);
+		browser.tabs.onRemoved.removeListener(onTabRemoved);
+	}
+
+	function onTabUpdated(updatedTabId, changeInfo) {
+		if (changeInfo.status == "complete") {
+			completeTabIds.add(updatedTabId);
+			if (updatedTabId == loadedTabId) {
+				resolveTabLoad(true);
+			}
+		}
+	}
+
+	function onTabRemoved(removedTabId) {
+		if (removedTabId == loadedTabId) {
+			resolveTabLoad(false);
+		}
 	}
 }
 

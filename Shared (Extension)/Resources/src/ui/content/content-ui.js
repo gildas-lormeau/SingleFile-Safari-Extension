@@ -35,6 +35,7 @@ const PROGRESSBAR_CLASSNAME = "singlefile-progress-bar";
 const PROGRESSBAR_CONTENT_CLASSNAME = "singlefile-progress-bar-content";
 const SELECTION_ZONE_TAGNAME = "single-file-selection-zone";
 const LOGS_WINDOW_TAGNAME = "singlefile-logs-window";
+const PROMPT_TAGNAME = "singlefile-prompt";
 const LOGS_CLASSNAME = "singlefile-logs";
 const LOGS_LINE_CLASSNAME = "singlefile-logs-line";
 const LOGS_LINE_TEXT_ELEMENT_CLASSNAME = "singlefile-logs-line-text";
@@ -51,6 +52,8 @@ const LOG_PANEL_FRAME_CONTENTS_MESSAGE = getMessage("logPanelFrameContents", "Fr
 const LOG_PANEL_EMBEDDED_IMAGE_MESSAGE = getMessage("logPanelEmbeddedImage", "Embedded image");
 const LOG_PANEL_STEP_MESSAGE = getMessage("logPanelStep", "Step");
 const MASK_CANCEL_BUTTON_MESSAGE = getMessage("maskCancelButton", "Cancel (Esc)");
+const PROMPT_OK_BUTTON_MESSAGE = getMessage("buttonOKBadge", "OK");
+const INFOBAR_PROMPT_MESSAGE = getMessage("editorEditInfobar", "Edit the infobar message");
 
 function getMessage(messageName, defaultMessage) {
 	try {
@@ -64,7 +67,7 @@ function getMessage(messageName, defaultMessage) {
 const markedElements = new Set();
 const selectedTextNodes = new Set();
 
-let selectedAreaElement, logsWindowElement, backdropStyleElement;
+let selectedAreaElement, logsWindowElement, backdropStyleElement, progressBarWidthRatio = 1;
 createLogsWindowElement();
 
 export {
@@ -72,6 +75,7 @@ export {
 	markSelection,
 	unmarkSelection,
 	promptMessage as prompt,
+	promptInfobarContent,
 	setVisible,
 	onStartPage,
 	onEndPage,
@@ -90,6 +94,170 @@ export {
 
 function promptMessage(message, defaultValue) {
 	return prompt(message, defaultValue);
+}
+
+async function promptInfobarContent(defaultValue = "") {
+	const promptElements = openPromptDialog(INFOBAR_PROMPT_MESSAGE, defaultValue.replace(/\\n/g, "\n"));
+	if (promptElements) {
+		const bootstrap = globalThis.singlefileBootstrap;
+		const cancelSave = bootstrap && bootstrap.cancelSave;
+		setCancelSaveShortcut(null);
+		try {
+			return await getPromptResult(promptElements);
+		} finally {
+			promptElements.hostElement.remove();
+			setCancelSaveShortcut(cancelSave);
+		}
+	} else {
+		return prompt(INFOBAR_PROMPT_MESSAGE, defaultValue);
+	}
+}
+
+function getViewportInfo() {
+	const viewport = globalThis.visualViewport;
+	if (viewport && viewport.scale > 0) {
+		const probeElement = createElement("div", document.documentElement);
+		["position:fixed", "top:0", "left:0", "width:100%", "height:100%", "visibility:hidden", "pointer-events:none"].forEach(declaration => {
+			const [property, value] = declaration.split(":");
+			probeElement.style.setProperty(property, value, "important");
+		});
+		const { width, height } = probeElement.getBoundingClientRect();
+		probeElement.remove();
+		const zoom = viewport.scale < 1 ? 1 / viewport.scale : 1;
+		return {
+			zoom,
+			top: viewport.offsetTop / zoom,
+			left: viewport.offsetLeft / zoom,
+			bottom: Math.max(0, height - viewport.offsetTop - viewport.height) / zoom,
+			right: Math.max(0, width - viewport.offsetLeft - viewport.width) / zoom,
+			maxWidth: (viewport.width * .9 / zoom) + "px",
+			maxHeight: (viewport.height * .9 / zoom) + "px",
+			widthRatio: Math.min(1, viewport.width / width) || 1
+		};
+	} else {
+		return { zoom: 1, top: 0, left: 0, bottom: 0, right: 0, maxWidth: "90vw", maxHeight: "90vh", widthRatio: 1 };
+	}
+}
+
+function openPromptDialog(message, defaultValue) {
+	const dialogElement = document.createElement("dialog");
+	if (dialogElement.showModal) {
+		const hostElement = createElement(PROMPT_TAGNAME, document.documentElement);
+		try {
+			const shadowRoot = hostElement.attachShadow({ mode: "closed" });
+			const styleElement = document.createElement("style");
+			const viewportInfo = getViewportInfo();
+			styleElement.textContent = `
+				dialog {
+					zoom: ${viewportInfo.zoom};
+					box-sizing: border-box;
+					inset: ${viewportInfo.top}px ${viewportInfo.right}px ${viewportInfo.bottom}px ${viewportInfo.left}px;
+					width: 480px;
+					max-width: ${viewportInfo.maxWidth};
+					max-height: ${viewportInfo.maxHeight};
+					margin: auto;
+					padding: 16px;
+					border: 1px solid rgba(0, 0, 0, .3);
+					border-radius: 4px;
+					background-color: white;
+					color: black;
+					font-family: arial, sans-serif;
+					font-size: 13px;
+					line-height: normal;
+					text-align: start;
+				}
+				dialog::backdrop {
+					background-color: rgba(0, 0, 0, .15);
+				}
+				label {
+					display: block;
+				}
+				textarea {
+					display: block;
+					box-sizing: border-box;
+					width: 100%;
+					height: 160px;
+					margin: 8px 0 0;
+					padding: 6px;
+					border: 1px solid rgba(0, 0, 0, .3);
+					border-radius: 4px;
+					background-color: white;
+					color: black;
+					font: inherit;
+					resize: vertical;
+				}
+				@media (pointer: coarse) {
+					textarea {
+						font-size: 16px;
+					}
+				}
+				div {
+					display: flex;
+					justify-content: flex-end;
+					gap: 8px;
+					margin-top: 12px;
+				}
+				button {
+					margin: 0;
+					padding: 6px 12px;
+					border: 1px solid rgba(0, 0, 0, .3);
+					border-radius: 4px;
+					background-color: white;
+					color: black;
+					font: inherit;
+					cursor: pointer;
+				}
+				@media (prefers-color-scheme: dark) {
+					dialog, textarea, button {
+						border-color: rgba(238, 238, 238, .3);
+						background-color: #1c1b22;
+						color: #eeeeee;
+					}
+				}
+			`;
+			const labelElement = document.createElement("label");
+			const textareaElement = document.createElement("textarea");
+			const buttonsElement = document.createElement("div");
+			const cancelButtonElement = document.createElement("button");
+			const okButtonElement = document.createElement("button");
+			labelElement.textContent = message;
+			textareaElement.value = defaultValue;
+			cancelButtonElement.type = okButtonElement.type = "button";
+			cancelButtonElement.textContent = MASK_CANCEL_BUTTON_MESSAGE;
+			okButtonElement.textContent = PROMPT_OK_BUTTON_MESSAGE;
+			labelElement.appendChild(textareaElement);
+			buttonsElement.appendChild(cancelButtonElement);
+			buttonsElement.appendChild(okButtonElement);
+			dialogElement.appendChild(labelElement);
+			dialogElement.appendChild(buttonsElement);
+			shadowRoot.appendChild(styleElement);
+			shadowRoot.appendChild(dialogElement);
+			dialogElement.showModal();
+			textareaElement.focus();
+			textareaElement.setSelectionRange(defaultValue.length, defaultValue.length);
+			return { hostElement, dialogElement, textareaElement, cancelButtonElement, okButtonElement };
+			// eslint-disable-next-line no-unused-vars
+		} catch (error) {
+			hostElement.remove();
+		}
+	}
+}
+
+function getPromptResult({ dialogElement, textareaElement, cancelButtonElement, okButtonElement }) {
+	return new Promise(resolve => {
+		okButtonElement.onclick = () => resolve(textareaElement.value);
+		cancelButtonElement.onclick = () => resolve(null);
+		dialogElement.oncancel = () => resolve(null);
+		dialogElement.onfocus = () => textareaElement.focus();
+		dialogElement.onkeypress = dialogElement.onkeyup = event => event.stopPropagation();
+		dialogElement.onkeydown = event => {
+			event.stopPropagation();
+			if (event.key == "Enter" && (event.ctrlKey || event.metaKey)) {
+				event.preventDefault();
+				resolve(textareaElement.value);
+			}
+		};
+	});
 }
 
 function setVisible(visible) {
@@ -115,6 +283,7 @@ function onStartPage(options, cancelSave) {
 			}
 		}
 		if (options.logsEnabled) {
+			createLogsWindowElement();
 			document.documentElement.appendChild(logsWindowElement);
 			showInTopLayer(logsWindowElement);
 		}
@@ -346,7 +515,7 @@ function getSelectedRanges() {
 	for (let indexRange = 0; indexRange < selection.rangeCount; indexRange++) {
 		selectedRanges.push(selection.getRangeAt(indexRange));
 	}
-	if (selectedRanges.length == 1 && selectedRanges[0].collapsed && selection.getComposedRanges) {
+	if (selectedRanges.length == 1 && selection.getComposedRanges) {
 		const composedRange = getComposedRange(selection);
 		if (composedRange) {
 			selectedRanges[0] = composedRange;
@@ -374,12 +543,41 @@ function getComposedRange(selection) {
 			});
 		}
 	} while (shadowRootFound);
-	if (staticRange && !staticRange.collapsed && staticRange.startContainer.getRootNode() == staticRange.endContainer.getRootNode() && !isTextFieldRange(staticRange)) {
+	const boundaries = staticRange && !staticRange.collapsed && getSameTreeBoundaries(staticRange);
+	if (boundaries && !isTextFieldRange(boundaries)) {
 		const range = document.createRange();
-		range.setStart(staticRange.startContainer, staticRange.startOffset);
-		range.setEnd(staticRange.endContainer, staticRange.endOffset);
+		range.setStart(boundaries.startContainer, boundaries.startOffset);
+		range.setEnd(boundaries.endContainer, boundaries.endOffset);
 		return range;
 	}
+}
+
+function getSameTreeBoundaries({ startContainer, startOffset, endContainer, endOffset }) {
+	const endRootNodes = getRootNodes(endContainer);
+	const rootNode = getRootNodes(startContainer).find(startRootNode => endRootNodes.includes(startRootNode));
+	if (rootNode) {
+		while (startContainer.getRootNode() != rootNode) {
+			const hostElement = startContainer.getRootNode().host;
+			startContainer = hostElement.parentNode;
+			startOffset = Array.from(startContainer.childNodes).indexOf(hostElement);
+		}
+		while (endContainer.getRootNode() != rootNode) {
+			const hostElement = endContainer.getRootNode().host;
+			endContainer = hostElement.parentNode;
+			endOffset = Array.from(endContainer.childNodes).indexOf(hostElement) + 1;
+		}
+		return { startContainer, startOffset, endContainer, endOffset };
+	}
+}
+
+function getRootNodes(node) {
+	const rootNodes = [];
+	let rootNode = node.getRootNode();
+	while (rootNode) {
+		rootNodes.push(rootNode);
+		rootNode = rootNode.host && rootNode.host.getRootNode();
+	}
+	return rootNodes;
 }
 
 function isTextFieldRange(range) {
@@ -603,6 +801,9 @@ function createMaskElement() {
 			showInTopLayer(maskElement);
 			const shadowRoot = maskElement.attachShadow({ mode: "open" });
 			const styleElement = document.createElement("style");
+			const viewportInfo = getViewportInfo();
+			const cancelButtonInlinePosition = UI_DIRECTION == "rtl" ? `left: ${viewportInfo.left + 8}px` : `right: ${viewportInfo.right + 8}px`;
+			progressBarWidthRatio = viewportInfo.widthRatio;
 			styleElement.textContent = `
 				@keyframes single-file-progress { 
 					0% { 
@@ -613,9 +814,10 @@ function createMaskElement() {
 					}
 				}
 				.${PROGRESSBAR_CLASSNAME} {
+					zoom: ${viewportInfo.zoom};
 					position: fixed;
-					top: 0;
-					left: 0;
+					top: ${viewportInfo.top}px;
+					left: ${viewportInfo.left}px;
 					width: 0;
 					height: 8px;
 					z-index: 2147483646;
@@ -651,9 +853,11 @@ function createMaskElement() {
 					transition: opacity 250ms;
 				}
 				.${CANCEL_BUTTON_CLASSNAME} {
+					zoom: ${viewportInfo.zoom};
 					position: fixed;
-					bottom: 24px;
-					inset-inline-end: 8px;
+					bottom: ${viewportInfo.bottom + 24}px;
+					${cancelButtonInlinePosition};
+					width: max-content;
 					z-index: 2147483647;
 					margin: 0;
 					padding: 6px 12px;
@@ -737,6 +941,7 @@ function createLogsWindowElement() {
 			logsWindowElement = createElement(LOGS_WINDOW_TAGNAME);
 			const shadowRoot = logsWindowElement.attachShadow({ mode: "open" });
 			const styleElement = document.createElement("style");
+			const viewportInfo = getViewportInfo();
 			styleElement.textContent = `
 				@keyframes single-file-pulse { 
 					0% { 
@@ -747,9 +952,10 @@ function createLogsWindowElement() {
 					} 
 				}
 				.${LOGS_CLASSNAME} {
+					zoom: ${viewportInfo.zoom};
 					position: fixed;
-					bottom: 24px;
-					left: 8px;
+					bottom: ${viewportInfo.bottom + 24}px;
+					left: ${viewportInfo.left + 8}px;
 					z-index: 2147483647;
 					opacity: 0.9;
 					padding: 4px;
@@ -857,7 +1063,7 @@ function updateProgressBar(index, maxIndex) {
 		if (maskElement) {
 			const progressBarElement = maskElement.shadowRoot.querySelector("." + PROGRESSBAR_CLASSNAME);
 			if (progressBarElement && maxIndex) {
-				const width = Math.floor((index / maxIndex) * 100) + "%";
+				const width = Math.floor((index / maxIndex) * 100 * progressBarWidthRatio) + "%";
 				if (progressBarElement.style.getPropertyValue("width") != width) {
 					progressBarElement.style.setProperty("width", width);
 					progressBarElement.offsetWidth;
