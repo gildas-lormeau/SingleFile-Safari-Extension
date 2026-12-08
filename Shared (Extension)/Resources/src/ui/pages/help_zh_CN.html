@@ -115,7 +115,7 @@
                         <p>该模板允许您自定义已保存页面的文件名。您可以使用任何有效字符和“/”创建子文件夹（启用“在后台保存页面”选项）。您还可以使用以下任何变量<a
                                 href="#template-variables">这个列表</a>功能来自<a href="#template-functions">这个列表</a>模板中的任何位置。
                         </p>
-                        <p>无效字符会自动转换并折叠为下划线。文件名不能超过192个字符，如果更长，则会被截断。无效字符包括：<code>[</code><code>~</code><code>+</code><code>\</code><code>?</code><code>%</code><code>*</code><code>:</code><code>|</code><code>"</code><code>&lt;</code><code>&gt;</code>以及ASCII表中0到31的控制字符。当您想自定义信息栏时，可以在特殊字符前添加前缀<code>%</code>,<code>&lt;</code>,<code>&gt;</code>,<code>{</code>,<code>}</code>和<code>|</code>具有<code>\</code>（例如。<code>\&gt;</code>)将它们保存在信息栏内容中。
+                        <p>无效字符会自动转换并折叠为下划线。文件名不能超过192个字符，如果更长，则会被截断。无效字符包括：<code>[</code><code>~</code><code>+</code><code>\</code><code>?</code><code>%</code><code>*</code><code>:</code><code>|</code><code>"</code><code>&lt;</code><code>&gt;</code>以及ASCII表中0到31的控制字符。当您想自定义信息栏时，可以在特殊字符前添加前缀<code>%</code>,<code>&lt;</code>,<code>&gt;</code>,<code>{</code>,<code>}</code>,<code>|</code>,<code>[</code>和<code>]</code>具有<code>\</code>（例如。<code>\&gt;</code>)将它们保存在信息栏内容中。
                         </p>
                         <p>模板示例：</p>
                         <ul>
@@ -677,7 +677,7 @@
                         <p>勾选需要自动保存其标签页的标签页组。读取标签页组的名称需要一项权限，请点击“Allow SingleFile to read the tab groups”按钮授予该权限。组通过其名称来识别：没有名称的组无法选择，名称相同的组会被一起选中，重命名后的组需要重新勾选。已勾选但未打开的组的名称会以变暗的方式保留在列表中。</p>
                     </li>
                     <li data-options-label="autoSaveContainersLabel"><span class="option">选项：容器</span>
-                        <p>勾选需要自动保存其标签页的容器（仅限Firefox）。“Tabs without a container”用于选择不在任何容器中的标签页。</p>
+                        <p>勾选需要自动保存其标签页的容器（仅限Firefox）。“Tabs without a container”用于选择不在任何容器中的标签页。当容器中有标签页打开时，该容器会以其标识符（例如“firefox-container-1”）列出，每次展开此部分时列表都会更新。已勾选但没有打开标签页的容器，其标识符会以变暗的方式保留在列表中。</p>
                     </li>
                 </ul>
                 <p id="menus">菜单</p>
@@ -784,7 +784,7 @@
             </li>
             <li><a id="template-variables">模板变量</a>
                 <p>模板变量用于自定义信息栏内容或已保存页面的文件名。它们有助于插入动态值，如保存日期或页面标题。</p>
-                <p>您可以通过添加以下内容来限制动态值的长度<code>[<em>maxByteSize</em>]</code>或<code>[<em>maxCharSize</em>ch]</code>就在变量名之后。这个<code>maxByteSize</code>value是该值的最大长度（以字节为单位）（例如“{page-title}[20]”将标题限制为20个字节）。这个<code>maxCharSize</code>value是以字符为单位的最大长度（例如`{page-title}[10ch]`将标题限制为10个字符）。
+                <p>您可以通过添加以下内容来限制动态值的长度<code>[<em>maxByteSize</em>]</code>或<code>[<em>maxCharSize</em>ch]</code>就在变量名之后。这个<code>maxByteSize</code>value是该值的最大长度（以字节为单位）（例如“{page-title}[20]”将标题限制为20个字节）。这个<code>maxCharSize</code>value是以字符为单位的最大长度（例如`{page-title}[10ch]`将标题限制为10个字符）。如果要在变量之后紧接着写入方括号中的数字而不限制其长度，请在方括号前加上<code>\</code>（例如`{page-title}\[2024]`）。
                 </p>
                 <ul>
                     <li><code>{navigator-language}</code>: 浏览器的语言</li>
@@ -843,7 +843,7 @@
                     <li><code>{url-pathname-flat}</code>: 替换斜杠后的 URL 路径名（例如 "category_index.html"）</li>
                     <li><code>{url-last-segment}</code>: 路径名的最后一部分（没有扩展名）或主机（如果没有找到）（例如 "index"）</li>
                     <li><code>{url-filename}</code>: URL 的文件名（例如 "index.html"）</li>
-                    <li><code>{url-protocol}</code>: URL 的协议（例如 "https"）</li>
+                    <li><code>{url-protocol}</code>: URL 的协议，包含冒号（例如 "https:"）</li>
                     <li><code>{url-host}</code>: URL 的主机名 + 端口（例如 "example.com_8080"）</li>
                     <li><code>{url-hostname}</code>: URL 的主机名（例如 "example.com"）</li>
                     <li><code>{url-hostname-suffix}</code>: URL 主机名的后缀（例如 "com"）</li>
@@ -889,10 +889,10 @@
                 <ul>
                     <li><code>%if-empty&lt;value|default&gt;</code>: 如果 <code>value</code> 为空，则返回 <code>default</code>
                         值（例如 "%if-empty&lt;{page-title}|Untitled&gt;" 当页面标题为空时返回 "Untitled"）。您还可以传递多个用管道字符分隔的值（例如
-                        "%if-empty&lt;{page-title}|{page-heading}|Untitled&gt;" 当页面标题不为空时返回页面标题，如果不为空则返回页面标题，如果两个都为空则返回
+                        "%if-empty&lt;{page-title}|{page-heading}|Untitled&gt;" 当页面标题不为空时返回页面标题，页面标题为空而 H1 标题不为空时返回 H1 标题，如果两个都为空则返回
                         "Untitled"）。</li>
                     <li><code>%if-not-empty&lt;value|default&gt;</code>: 如果 <code>value</code> 不为空，则返回
-                        <code>default</code> 值（例如 "%if-not-empty&lt;{page-title}({page-title})&gt;"
+                        <code>default</code> 值（例如 "%if-not-empty&lt;{page-title}|({page-title})&gt;"
                         当页面标题不为空时返回带括号的页面标题）。您也可以传递多个用管道字符分隔的值，就像使用 <code>%if-empty</code> 函数一样。
                     </li>
                     <li><code>%if-equals&lt;value|expected|trueValue|falseValue&gt;</code>: 如果 <code>value</code> 等于
@@ -967,7 +967,7 @@
                         获取第一个搜索参数的值）。</li>
                     <li><code>%url-search-named-value&lt;name&gt;</code>: 指定名称的搜索参数的值（例如
                         "%url-search-named-value&lt;id&gt;" 获取名为 "id" 的搜索参数的值）。</li>
-                    <li><code>%url-segment&lt;index&gt;</code>: 指定索引处的路径名段（例如 "%url-segment&lt;0&gt;" 获取路径名的第一个段）。</li>
+                    <li><code>%url-segment&lt;index&gt;</code>: 指定索引处的路径名段，索引从 1 开始；最后一个段不含扩展名（例如 "%url-segment&lt;1&gt;" 获取路径名的第一个段）。</li>
                     <li><code>%url-hostname-subdomain&lt;index&gt;</code>: 指定索引处的主机名子域（例如
                         "%url-hostname-subdomain&lt;0&gt;" 获取主机名的第一个子域）。</li>
                     <li><code>%stringify&lt;value&gt;</code>: 指定值的字符串表示（例如 "%stringify&lt;{page-title}&gt;"
@@ -990,15 +990,15 @@
                         "%page-element-text&lt;h1&gt;" 获取第一个 H1 元素的文本内容）。</li>
                     <li><code>%page-element-attribute&lt;selector|attribute&gt;</code>: 获取第一个匹配指定选择器的元素的指定属性值（例如
                         "%page-element-attribute&lt;h1|class&gt;" 获取第一个 H1 元素的 class 属性值）。</li>
-                    <li><code>%date-locale&lt;locales&gt;</code>: 日期和时间的本地化值（例如 "%date-locale&lt;en-US&gt;"
-                        表示美国英语格式的日期和时间）。</li>
+                    <li><code>%date-locale&lt;locales&gt;</code>: 日期的本地化值（例如 "%date-locale&lt;en-US&gt;"
+                        表示美国英语格式的日期）。</li>
                     <li><code>%time-locale&lt;locales&gt;</code>: 时间的本地化值（例如 "%time-locale&lt;en-US&gt;" 表示美国英语格式的时间）。
                     </li>
                     <li><code>%datetime-locale&lt;locales&gt;</code>: 日期和时间的本地化值（例如 "%datetime-locale&lt;en-US&gt;"
                         表示美国英语格式的日期和时间）。</li>
-                    <li><code>%datetime-custom&lt;locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|era|locale-matcher&gt;</code>:
+                    <li><code>%datetime-custom&lt;locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|day-period|era|locale-matcher&gt;</code>:
                         根据指定的区域和选项格式化的日期和时间。请参见下面的选项列表。您可以将
-                        <code> </code>（空格字符）作为值传递，以使用选项的默认值。您还可以省略列表末尾的选项。例如，要以美国英语格式格式化日期和时间，并包含年份、日期和星期几，可以使用
+                        <code> </code>（空格字符）作为值传递，以使用选项的默认值。您还可以省略列表末尾的选项。例如，要以美国英语格式格式化日期和时间，并包含年份、日期和小时，可以使用
                         "%datetime-custom&lt;en-US|numeric| |numeric| |numeric&gt;"。
                         <ul>
                             <li><code>locale</code>: 作为 BCP 47 语言标签使用的区域（例如 "en-US"）。</li>
@@ -1102,10 +1102,12 @@
                     <li>由Hajiagha_Sadikhov完成的阿塞拜疆语翻译(<a href="https://github.com/Hajiagha-Sadikhov"
                             target="_blank">GitHub配置文件</a>)</li>
                     <li>yfdyh000完成的中文翻译(<a href="https://github.com/yfdyh000"
-                            target="_blank">GitHub配置文件</a>)KrasnayaPloshchad(<a
+                            target="_blank">GitHub配置文件</a>)，Liu8Can(<a href="https://github.com/Liu8Can"
+                            target="_blank">GitHub配置文件</a>)，KrasnayaPloshchad(<a
                             href="https://github.com/KrasnayaPloshchad" target="_blank">GitHub配置文件</a>)，冻疮(<a
                             href="https://github.com/frostblazergit" target="_blank">GitHub配置文件</a>)，夜鹰(<a
-                            href="https://github.com/NightSharp" target="_blank">GitHub配置文件</a>)，lqzhgood(<a
+                            href="https://github.com/NightSharp" target="_blank">GitHub配置文件</a>)，dnknn(<a
+                            href="https://github.com/dnknn" target="_blank">GitHub配置文件</a>)，lqzhgood(<a
                             href="https://github.com/lqzhgood" target="_blank">GitHub配置文件</a>)</li>
                     <li>弗罗斯特开拓者的中国传统翻译(<a href="https://github.com/frostblazergit"
                             target="_blank">GitHub配置文件</a>)，lqzhgood(<a href="https://github.com/lqzhgood"
@@ -1118,19 +1120,20 @@
                     <li>日语翻译，由四天王（Shitennouji）完成(<a href="https://github.com/Shitennouji"
                             target="_blank">GitHub配置文件</a>)</li>
                     <li>xesarni完成的波兰语翻译(<a href="https://github.com/xesarni" target="_blank">GitHub配置文件</a>)</li>
-                    <li>葡萄牙语翻译由@Blackspirits完成(<a href="https://github.com/Blackspirit" target="_blank">GitHub配置文件</a>)
+                    <li>葡萄牙语翻译由@Blackspirits完成(<a href="https://github.com/Blackspirits" target="_blank">GitHub配置文件</a>)
                     </li>
-                    <li>葡萄牙语巴西语翻译由@mezysinc，Blackspirits完成(<a href="https://github.com/Blackspirit"
+                    <li>葡萄牙语巴西语翻译由@mezysinc，Blackspirits完成(<a href="https://github.com/Blackspirits"
                             target="_blank">GitHub配置文件</a>)</li>
                     <li>俄语翻译由rstp14完成(<a href="https://github.com/rstp14" target="_blank">GitHub配置文件</a>)克拉莫拉RU(<a
                             href="https://github.com/kramola-RU" target="_blank">GitHub配置文件</a>)，索洛科特(<a
-                            href="https://github.com/solokot" target="_blank">GitHub配置文件</a>)</li>
+                            href="https://github.com/solokot" target="_blank">GitHub配置文件</a>)，TotalCaesar659(<a
+                            href="https://github.com/TotalCaesar659" target="_blank">GitHub配置文件</a>)</li>
                     <li>西班牙语翻译由strel完成(<a href="https://github.com/strel" target="_blank">GitHub配置文件</a>)</li>
                     <li>瑞典语翻译由NickWick13完成(<a href="https://github.com/NickWick13" target="_blank">GitHub配置文件</a>)</li>
                     <li>土耳其语翻译由hbaklan943完成(<a href="https://github.com/hbaklan943" target="_blank">GitHub配置文件</a>)</li>
-                    <li>乌克兰语翻译由perdolka完成(<a href="https://github.com/perdolka" target="_blank">GitHub配置文件</a>)吉尔达斯·洛默
-                    </li>
+                    <li>乌克兰语翻译由perdolka完成(<a href="https://github.com/perdolka" target="_blank">GitHub配置文件</a>)</li>
                     <li>越南语翻译由dinhkarate完成(<a href="https://github.com/dinhkarate" target="_blank">GitHub配置文件</a>)</li>
+                    <li>阿拉伯语翻译由moamen-ui完成(<a href="https://github.com/moamen-ui" target="_blank">GitHub配置文件</a>)</li>
                 </ul>
             </li>
             <li><a id="icons">图标</a>

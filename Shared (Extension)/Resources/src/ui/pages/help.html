@@ -169,8 +169,9 @@
 							<code>*</code> <code>:</code> <code>|</code> <code>"</code> <code>&lt;</code>
 							<code>&gt;</code> and control characters from 0 to 31 in the ASCII table. When you want
 							to customize the infobar, you can prefix the special characters <code>%</code>,
-							<code>&lt;</code>, <code>&gt;</code>, <code>{</code>, <code>}</code> and <code>|</code> with
-							<code>\</code> (e.g. <code>\&gt;</code>) to keep them in the infobar content.
+							<code>&lt;</code>, <code>&gt;</code>, <code>{</code>, <code>}</code>, <code>|</code>,
+							<code>[</code> and <code>]</code> with <code>\</code> (e.g. <code>\&gt;</code>) to keep them in
+							the infobar content.
 						</p>
 						<p>Template examples:</p>
 						<ul>
@@ -1067,7 +1068,10 @@
 					</li>
 					<li data-options-label="autoSaveContainersLabel"> <span class="option">Option: containers</span>
 						<p>Check the containers whose tabs must be auto-saved (Firefox only). "Tabs without a
-							container" selects the tabs that are not in a container.</p>
+							container" selects the tabs that are not in a container. A container is listed by its
+							identifier (for example "firefox-container-1") when one of its tabs is open, and the
+							list is updated each time this section is opened. The identifier of a checked container
+							that has no open tab stays in the list, dimmed.</p>
 					</li>
 				</ul>
 				<p id="menus">Menus</p>
@@ -1232,7 +1236,9 @@
 					<code>[<em>maxCharSize</em>ch]</code> just after the variable name. The <code>maxByteSize</code>
 					value is the maximum length of the value in bytes (e.g. `{page-title}[20]` to limit the title to 20
 					bytes). The <code>maxCharSize</code> value is the maximum length in characters (e.g.
-					`{page-title}[10ch]` to limit the title to 10 characters).
+					`{page-title}[10ch]` to limit the title to 10 characters). To write a number in brackets just after a
+					variable without limiting its length, prefix the bracket with <code>\</code> (e.g.
+					`{page-title}\[2024]`).
 				</p>
 				<ul>
 					<li><code>{navigator-language}</code>: the language of the browser</li>
@@ -1319,7 +1325,7 @@
 					<li><code>{url-last-segment}</code>: the last part of the pathname (without the extension) or the
 						host if not found (e.g. "index")</li>
 					<li><code>{url-filename}</code>: the file name of the URL (e.g. "index.html")</li>
-					<li><code>{url-protocol}</code>: the protocol of the URL (e.g. "https")</li>
+					<li><code>{url-protocol}</code>: the protocol of the URL with its colon (e.g. "https:")</li>
 					<li><code>{url-host}</code>: the host name + the port of the URL (e.g. "example.com_8080")</li>
 					<li><code>{url-hostname}</code>: the host name of the URL (e.g. "example.com")</li>
 					<li><code>{url-hostname-suffix}</code>: the suffix of the host name of the URL (e.g. "com")</li>
@@ -1384,11 +1390,11 @@
 						<code>value</code> is empty (e.g. "%if-empty&lt;{page-title}|Untitled&gt;" to return "Untitled"
 						if the page title is empty).
 						You also can pass multiple values separated with a pipe character (e.g.
-						"%if-empty&lt;{page-title}|{page-heading}|Untitled&gt;" to return the page heading if not empty,
-						the page title if not empty or "Untitled" if both are empty).
+						"%if-empty&lt;{page-title}|{page-heading}|Untitled&gt;" to return the page title if not empty,
+						the page heading if the page title is empty, or "Untitled" if both are empty).
 					</li>
 					<li><code>%if-not-empty&lt;value|default&gt;</code>: returns the <code>default</code> value if
-						<code>value</code> is not empty (e.g. "%if-not-empty&lt;{page-title}({page-title})&gt; to return
+						<code>value</code> is not empty (e.g. "%if-not-empty&lt;{page-title}|({page-title})&gt;" to return
 						the page title surrounded by parentheses if the page title is not empty).
 						You also can pass multiple values separated like with the function <code>%if-empty</code>.
 					</li>
@@ -1496,8 +1502,9 @@
 						specified name (e.g. "%url-search-named-value&lt;id&gt;" for the value of the search parameter
 						"id")
 					</li>
-					<li><code>%url-segment&lt;index&gt;</code>: the segment of the pathname at the specified index (e.g.
-						"%url-segment&lt;0&gt;" for the first segment of the pathname)
+					<li><code>%url-segment&lt;index&gt;</code>: the segment of the pathname at the specified index,
+						starting from 1; the last segment is given without its extension (e.g.
+						"%url-segment&lt;1&gt;" for the first segment of the pathname)
 					</li>
 					<li><code>%url-hostname-subdomain&lt;index&gt;</code>: the subdomain of the hostname at the
 						specified index (e.g. "%url-hostname-subdomain&lt;0&gt;" for the first subdomain of the
@@ -1536,8 +1543,8 @@
 						attribute of the first element matching the specified selector (e.g.
 						"%page-element-attribute&lt;h1|class&gt;" for the class attribute of the first H1 element)
 					</li>
-					<li><code>%date-locale&lt;locales&gt;</code>: the localized value of the date and time (e.g.
-						"%date-locale&lt;en-US&gt;" for the date and time in the US English format)
+					<li><code>%date-locale&lt;locales&gt;</code>: the localized value of the date (e.g.
+						"%date-locale&lt;en-US&gt;" for the date in the US English format)
 					</li>
 					<li><code>%time-locale&lt;locales&gt;</code>: the localized value of the time (e.g.
 						"%time-locale&lt;en-US&gt;" for the time in the US English format)
@@ -1545,11 +1552,11 @@
 					<li><code>%datetime-locale&lt;locales&gt;</code>: the localized value of the date and time (e.g.
 						"%datetime-locale&lt;en-US&gt;" for the date and time in the US English format)
 					</li>
-					<li><code>%datetime-custom&lt;locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|era|locale-matcher&gt;</code>:
+					<li><code>%datetime-custom&lt;locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|day-period|era|locale-matcher&gt;</code>:
 						the date and time formatted according to the specified locale and options. See below for the
 						list of options. You can pass <code> </code> (space character) as a value to use the default
 						value for an option. You can also omit options at the end of the list. For example, to format
-						the date and time in the US English format with the year, day, and weekday, you can use
+						the date and time in the US English format with the year, day, and hour, you can use
 						"%datetime-custom&lt;en-US|numeric| |numeric| |numeric&gt;".
 						<ul>
 							<li><code>locale</code>: the locale to use as a BCP 47 language tag (e.g. "en-US")</li>
@@ -1734,13 +1741,17 @@
 			</li>
 			<li><a id="contributors">Contributors</a>
 				<ul>
+					<li>Arabic translation done by moamen-ui (<a href="https://github.com/moamen-ui"
+							target="_blank">GitHub profile</a>)</li>
 					<li>Azerbaijani translation done by Hajiagha_Sadikhov (<a
 							href="https://github.com/Hajiagha-Sadikhov" target="_blank">GitHub profile</a>)</li>
 					<li>Chinese translation done by yfdyh000 (<a href="https://github.com/yfdyh000"
+							target="_blank">GitHub profile</a>), Liu8Can (<a href="https://github.com/Liu8Can"
 							target="_blank">GitHub profile</a>), KrasnayaPloshchad (<a
 							href="https://github.com/KrasnayaPloshchad" target="_blank">GitHub
 							profile</a>), frostblazergit (<a href="https://github.com/frostblazergit"
 							target="_blank">GitHub profile</a>), NightSharp (<a href="https://github.com/NightSharp"
+							target="_blank">GitHub profile</a>), dnknn (<a href="https://github.com/dnknn"
 							target="_blank">GitHub profile</a>), lqzhgood (<a href="https://github.com/lqzhgood"
 							target="_blank">GitHub profile</a>) </li>
 					<li>Traditional Chinese translation done by frostblazergit (<a
@@ -1759,15 +1770,16 @@
 					<li>Polish translation done by xesarni (<a href="https://github.com/xesarni" target="_blank">GitHub
 							profile</a>)
 					</li>
-					<li>Portuguese translation done by @Blackspirits (<a href="https://github.com/Blackspirit"
+					<li>Portuguese translation done by @Blackspirits (<a href="https://github.com/Blackspirits"
 							target="_blank">GitHub profile</a>)
 					</li>
 					<li>Portuguese-Brazilian translation done by @mezysinc, Blackspirits (<a
-							href="https://github.com/Blackspirit" target="_blank">GitHub profile</a>)
+							href="https://github.com/Blackspirits" target="_blank">GitHub profile</a>)
 					</li>
 					<li>Russian translation done by rstp14 (<a href="https://github.com/rstp14" target="_blank">GitHub
 							profile</a>), kramola-RU (<a href="https://github.com/kramola-RU" target="_blank">GitHub
 							profile</a>), solokot (<a href="https://github.com/solokot" target="_blank">GitHub
+							profile</a>), TotalCaesar659 (<a href="https://github.com/TotalCaesar659" target="_blank">GitHub
 							profile</a>)</li>
 					<li>Spanish translation done by strel (<a href="https://github.com/strel" target="_blank">GitHub
 							profile</a>)</li>
@@ -1776,7 +1788,7 @@
 					<li>Turkish translation done by hbaklan943 (<a href="https://github.com/hbaklan943"
 							target="_blank">GitHub profile</a>)</li>
 					<li>Ukrainian translation done by perdolka (<a href="https://github.com/perdolka"
-							target="_blank">GitHub profile</a>), gildas-lormeau</li>
+							target="_blank">GitHub profile</a>)</li>
 					<li>Vietnamese translation done by dinhkarate (<a href="https://github.com/dinhkarate"
 							target="_blank">GitHub profile</a>)</li>
 				</ul>
