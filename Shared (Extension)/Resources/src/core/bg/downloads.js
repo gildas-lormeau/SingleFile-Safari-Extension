@@ -292,7 +292,7 @@ async function downloadContent(blob, tab, incognito, message) {
 					infobarPositionLeft: message.infobarPositionLeft,
 					infobarPositionRight: message.infobarPositionRight
 				});
-				if (!response) {
+				if (!response || response.cancelled) {
 					throw new Error("upload_cancelled");
 				}
 			}
@@ -363,6 +363,7 @@ async function downloadCompressedContent(message, tab) {
 				insertCanonicalLink: message.insertCanonicalLink,
 				insertMetaNoIndex: message.insertMetaNoIndex,
 				insertMetaCSP: message.insertMetaCSP,
+				includeBOM: message.includeBOM,
 				password: message.password,
 				embeddedImage: message.embeddedImage
 			});
@@ -423,6 +424,7 @@ async function saveArchive(pages, message, tab) {
 			insertCanonicalLink: message.insertCanonicalLink,
 			insertMetaNoIndex: message.insertMetaNoIndex,
 			insertMetaCSP: message.insertMetaCSP,
+			includeBOM: message.includeBOM,
 			insertSingleFileComment: true,
 			dedupPages: message.archiveDedupPages,
 			markUnarchivedLinks: message.archiveMarkUnarchivedLinks,
@@ -450,7 +452,7 @@ function onDownloadError(tabId, error) {
 
 async function saveCompressedContent(blob, mimeType, message, tab) {
 	const tabId = tab.id;
-	let skipped;
+	let skipped, downloadCancelled;
 	const prompt = filename => promptFilename(tabId, filename);
 	let response, hash;
 	if (message.addProof && !message.openEditor) {
@@ -544,13 +546,14 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 				infobarPositionLeft: message.infobarPositionLeft,
 				infobarPositionRight: message.infobarPositionRight
 			});
+			downloadCancelled = Boolean(response && response.cancelled);
 		}
 	}
 	if (message.bookmarkId && message.replaceBookmarkURL && response && HTTP_URL_REGEXP.test(response.url)) {
 		await bookmarks.update(message.bookmarkId, { url: response.url });
 	}
 	ui.onEnd(tabId);
-	if (message.openSavedPage && !message.openEditor && !skipped) {
+	if (message.openSavedPage && !message.openEditor && !skipped && !downloadCancelled) {
 		const uploadedPageURL = getUploadedPageURL(message, response);
 		if (uploadedPageURL) {
 			await openTab(tab, uploadedPageURL);
@@ -558,7 +561,7 @@ async function saveCompressedContent(blob, mimeType, message, tab) {
 			await openViewerTab(tab, URL.createObjectURL(blob), { compressed: true });
 		}
 	}
-	if (hash && !skipped) {
+	if (hash && !skipped && !downloadCancelled) {
 		await woleet.anchor(hash, message.woleetKey);
 	}
 }
@@ -798,6 +801,7 @@ async function downloadPage(pageData, options) {
 	}
 	if (downloadData.cancelled) {
 		business.cancelTask(pageData.taskId);
+		return { cancelled: true };
 	}
 }
 
