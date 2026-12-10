@@ -338,8 +338,10 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 			pageCompressContent = true;
 			const contentDocument = (new DOMParser()).parseFromString(docContent, "text/html");
 			if (detectSavedPage(contentDocument)) {
-				const { saveUrl } = singlefile.helper.extractInfobarData(contentDocument);
-				pageUrl = saveUrl;
+				const infobarData = singlefile.helper.extractInfobarData(contentDocument);
+				if (infobarData) {
+					pageUrl = infobarData.saveUrl;
+				}
 				await singlefile.helper.display(document, docContent, { disableFramePointerEvents: true });
 				const infobarElement = document.querySelector(singlefile.helper.INFOBAR_TAGNAME);
 				if (infobarElement) {
@@ -376,8 +378,10 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 				pageCompressContent = false;
 				droppedArchiveContent = undefined;
 				if (!isMHTML) {
-					const { saveUrl } = singlefile.helper.extractInfobarData(contentDocument);
-					pageUrl = saveUrl;
+					const infobarData = singlefile.helper.extractInfobarData(contentDocument);
+					if (infobarData) {
+						pageUrl = infobarData.saveUrl;
+					}
 				}
 				if (contentDocument.doctype) {
 					if (document.doctype) {
@@ -639,6 +643,7 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 		singlefile.helper.notes.insertHighlightsStylesheet(document);
 		document.documentElement.onmousedown = onMouseDown;
 		document.documentElement.onmouseup = document.documentElement.ontouchend = onMouseUp;
+		document.documentElement.ontouchcancel = event => notes.onMouseUp(event);
 		document.documentElement.onmouseover = onMouseOver;
 		document.documentElement.onmouseout = onMouseOut;
 		document.documentElement.onkeydown = onKeyDown;
@@ -1158,8 +1163,8 @@ import { convert } from "../../lib/mhtml-to-html/mod.js";
 			element.removeAttribute(DISABLED_NOSCRIPT_ATTRIBUTE_NAME);
 		});
 		doc.querySelectorAll("." + MASK_CLASS + ", " + singlefile.helper.INFOBAR_TAGNAME + ", ." + REMOVED_CONTENT_CLASS).forEach(element => element.remove());
-		if (includeInfobar) {
-			const options = singlefile.helper.extractInfobarData(doc);
+		const options = includeInfobar && singlefile.helper.extractInfobarData(doc);
+		if (options) {
 			options.openInfobar = openInfobar;
 			options.animateInfobar = animateInfobar;
 			options.infobarPositionAbsolute = infobarPositionAbsolute;
