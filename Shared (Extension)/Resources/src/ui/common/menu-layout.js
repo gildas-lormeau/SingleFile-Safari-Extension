@@ -44,6 +44,7 @@ const ACTIONS = {
 	"add-selected-tabs-to-archive": { labelKey: "menuAddSelectedTabsToArchive", bindable: true },
 	"add-tab-group-to-archive": { labelKey: "menuAddTabGroupToArchive", bindable: true },
 	"view-archive": { labelKey: "menuViewArchive" },
+	"view-proofs": { labelKey: "menuViewProofs" },
 	"select-profile": { labelKey: "menuSelectProfile", dynamic: "radio-profiles" },
 	"domain-rule": { labelKey: "menuCreateDomainRule", altLabelKey: "menuUpdateRule", dynamic: "radio-rule" },
 	"auto-save": { labelKey: "menuAutoSave", dynamic: "radio-autosave" },
@@ -80,7 +81,8 @@ function getDefaultLayout() {
 		createEntry("auto-save"),
 		createEntry("separator"),
 		createEntry("batch-save-urls"),
-		createEntry("view-pendings")
+		createEntry("view-pendings"),
+		createEntry("view-proofs")
 	];
 	const buttonLayout = () => [
 		createEntry("save-page"),
@@ -110,7 +112,8 @@ function getDefaultLayout() {
 			createEntry("auto-save"),
 			createEntry("separator"),
 			createEntry("batch-save-urls"),
-			createEntry("view-pendings")
+			createEntry("view-pendings"),
+			createEntry("view-proofs")
 		],
 		button: buttonLayout(),
 		tab: buttonLayout()

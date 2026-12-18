@@ -159,6 +159,10 @@
 		"message": "作成中のアーカイブを表示...",
 		"description": "Menu entry: 'View the archive in progress...'"
 	},
+	"menuViewProofs": {
+		"message": "ブロックチェーン証明を表示...",
+		"description": "Menu entry: 'View the proofs of existence...'"
+	},
 	"menuBatchSaveUrls": {
 		"message": "URLを一括保存する...",
 		"description": "Menu entry: 'Batch save URLs...'"
@@ -944,6 +948,18 @@
 	"optionsAddProofConfirm": {
 		"message": "保存する各ページの SHA256 ハッシュを SingleFile が Woleet API に送信することを許可するか確認してください。この機能の詳細は、ヘルプページまたはオプションの横にある疑問符をクリックして確認できます。",
 		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
+	},
+	"optionsAddProofOpenTimestampsConfirm": {
+		"message": "保存する各ページから算出したハッシュを SingleFile が OpenTimestamps のカレンダーサーバーに送信し、証明ファイル (.ots) をページと同じ場所に保存することを許可するか確認してください。この機能の詳細は、ヘルプページまたはオプションの横にある疑問符をクリックして確認できます。",
+		"description": "Popup text displayed when enabling the option 'add proof of existence' with the proof method 'OpenTimestamps'"
+	},
+	"optionProofMethod": {
+		"message": "証明方式",
+		"description": "Options page label: 'proof method'"
+	},
+	"proofFileNotSavedError": {
+		"message": "この保存先には証明ファイルを保存できません",
+		"description": "Error message displayed when the proof file (.ots) cannot be saved next to the page"
 	},
 	"optionWoleetKey": {
 		"message": "アクセストークン",
@@ -1732,5 +1748,61 @@
 	"archiveFailedPages": {
 		"message": "保存できなかったページ：$1",
 		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
+	},
+	"proofsTitle": {
+		"message": "ブロックチェーン証明",
+		"description": "Title of the 'Proofs of existence' page"
+	},
+	"proofsNoProofs": {
+		"message": "証明がありません",
+		"description": "Text displayed in the 'Proofs of existence' page when it lists no proof"
+	},
+	"proofsStatePending": {
+		"message": "保留中",
+		"description": "State displayed in the 'Proofs of existence' page for a proof that is not in a Bitcoin block yet"
+	},
+	"proofsStateComplete": {
+		"message": "完了 (Bitcoin ブロック $1)",
+		"description": "State displayed in the 'Proofs of existence' page for a proof that is in a Bitcoin block, with the height of the block"
+	},
+	"proofsDownloadButton": {
+		"message": "証明をダウンロード",
+		"description": "Tooltip of the button downloading a proof in the 'Proofs of existence' page"
+	},
+	"proofsRemoveButton": {
+		"message": "削除",
+		"description": "Tooltip of the button removing a proof in the 'Proofs of existence' page"
+	},
+	"proofsCheckFileButton": {
+		"message": "ファイルを確認...",
+		"description": "Button label in the 'Proofs of existence' page: 'Check a file...'"
+	},
+	"proofsCheckButton": {
+		"message": "今すぐ確認",
+		"description": "Button label in the 'Proofs of existence' page: 'Check now'"
+	},
+	"proofsExportButton": {
+		"message": "すべてエクスポート",
+		"description": "Button label in the 'Proofs of existence' page: 'Export all'"
+	},
+	"proofsRemoveAllButton": {
+		"message": "すべて削除",
+		"description": "Button label in the 'Proofs of existence' page: 'Remove all'"
+	},
+	"proofsRemoveAllConfirm": {
+		"message": "すべての証明を削除しますか？ファイルとして保存されていない証明は失われます。",
+		"description": "Confirmation displayed in the 'Proofs of existence' page before removing all the proofs"
+	},
+	"proofsFileMatch": {
+		"message": "このファイルは $1 に作成された証明のものです",
+		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches a proof, with the date of the proof"
+	},
+	"proofsFileNoMatch": {
+		"message": "このファイルに一致する証明はありません",
+		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches no proof"
+	},
+	"proofsCheckFailures": {
+		"message": "一部のサーバーに問い合わせできませんでした：$1",
+		"description": "Text displayed in the 'Proofs of existence' page with the servers that failed"
 	}
 }

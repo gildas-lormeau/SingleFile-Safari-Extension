@@ -159,6 +159,10 @@
 		"message": "Voir l'archive en cours...",
 		"description": "Menu entry: 'View the archive in progress...'"
 	},
+	"menuViewProofs": {
+		"message": "Voir les preuves d'existence...",
+		"description": "Menu entry: 'View the proofs of existence...'"
+	},
 	"menuBatchSaveUrls": {
 		"message": "Sauver des URLs par lot...",
 		"description": "Menu entry: 'Batch save URLs...'"
@@ -944,6 +948,18 @@
 	"optionsAddProofConfirm": {
 		"message": "Confirmez que vous autorisez SingleFile à envoyer à l'API de Woleet un hachage SHA256 de chaque page que vous allez enregistrer. Vous trouverez plus d'informations sur cette fonctionnalité dans la page d'aide ou en cliquant sur le point d'interrogation à côté de l'option.",
 		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
+	},
+	"optionsAddProofOpenTimestampsConfirm": {
+		"message": "Confirmez que vous autorisez SingleFile à envoyer aux serveurs de calendrier OpenTimestamps un hachage dérivé de chaque page que vous allez enregistrer, et à enregistrer un fichier de preuve (.ots) à côté de la page. Vous trouverez plus d'informations sur cette fonctionnalité dans la page d'aide ou en cliquant sur le point d'interrogation à côté de l'option.",
+		"description": "Popup text displayed when enabling the option 'add proof of existence' with the proof method 'OpenTimestamps'"
+	},
+	"optionProofMethod": {
+		"message": "méthode de preuve",
+		"description": "Options page label: 'proof method'"
+	},
+	"proofFileNotSavedError": {
+		"message": "Le fichier de preuve ne peut pas être enregistré avec cette destination",
+		"description": "Error message displayed when the proof file (.ots) cannot be saved next to the page"
 	},
 	"optionWoleetKey": {
 		"message": "jeton d'accès",
@@ -1732,5 +1748,61 @@
 	"archiveFailedPages": {
 		"message": "Pages non sauvées : $1",
 		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
+	},
+	"proofsTitle": {
+		"message": "Preuves d'existence",
+		"description": "Title of the 'Proofs of existence' page"
+	},
+	"proofsNoProofs": {
+		"message": "Aucune preuve",
+		"description": "Text displayed in the 'Proofs of existence' page when it lists no proof"
+	},
+	"proofsStatePending": {
+		"message": "en attente",
+		"description": "State displayed in the 'Proofs of existence' page for a proof that is not in a Bitcoin block yet"
+	},
+	"proofsStateComplete": {
+		"message": "complète (bloc Bitcoin $1)",
+		"description": "State displayed in the 'Proofs of existence' page for a proof that is in a Bitcoin block, with the height of the block"
+	},
+	"proofsDownloadButton": {
+		"message": "Télécharger la preuve",
+		"description": "Tooltip of the button downloading a proof in the 'Proofs of existence' page"
+	},
+	"proofsRemoveButton": {
+		"message": "Supprimer",
+		"description": "Tooltip of the button removing a proof in the 'Proofs of existence' page"
+	},
+	"proofsCheckFileButton": {
+		"message": "Vérifier un fichier...",
+		"description": "Button label in the 'Proofs of existence' page: 'Check a file...'"
+	},
+	"proofsCheckButton": {
+		"message": "Vérifier maintenant",
+		"description": "Button label in the 'Proofs of existence' page: 'Check now'"
+	},
+	"proofsExportButton": {
+		"message": "Exporter tout",
+		"description": "Button label in the 'Proofs of existence' page: 'Export all'"
+	},
+	"proofsRemoveAllButton": {
+		"message": "Supprimer tout",
+		"description": "Button label in the 'Proofs of existence' page: 'Remove all'"
+	},
+	"proofsRemoveAllConfirm": {
+		"message": "Supprimer toutes les preuves ? Une preuve qui n'a pas été enregistrée dans un fichier sera perdue.",
+		"description": "Confirmation displayed in the 'Proofs of existence' page before removing all the proofs"
+	},
+	"proofsFileMatch": {
+		"message": "Ce fichier correspond à la preuve créée le $1",
+		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches a proof, with the date of the proof"
+	},
+	"proofsFileNoMatch": {
+		"message": "Aucune preuve ne correspond à ce fichier",
+		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches no proof"
+	},
+	"proofsCheckFailures": {
+		"message": "Certains serveurs n'ont pas pu être interrogés : $1",
+		"description": "Text displayed in the 'Proofs of existence' page with the servers that failed"
 	}
 }

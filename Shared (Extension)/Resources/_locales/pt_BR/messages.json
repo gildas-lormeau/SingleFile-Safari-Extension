@@ -1,190 +1,194 @@
 {
 	"extensionDescription": {
-		"message": "Sla een complete website op in één HTML-bestand",
+		"message": "Salvar página inteira num único arquivo HTML",
 		"description": "Description of the extension."
 	},
 	"commandSaveSelectedTabs": {
-		"message": "Sla de geselecteerde tabbladen of hun geselecteerde inhoud op",
+		"message": "Salvar abas selecionadas ou conteúdo selecionado",
 		"description": "Command (Ctrl+Shift+Y): 'Save the selected tabs or their selected contents'"
 	},
 	"commandSaveAllTabs": {
-		"message": "Sla alle tabbladen op",
+		"message": "Salvar todas abas",
 		"description": "Command (Ctrl+Shift+U): 'Save all tabs'"
 	},
 	"commandSaveEntireTabs": {
-		"message": "Sla de geselecteerde tabbladen op (volledige pagina's)",
+		"message": "Salvar abas selecionadas (páginas inteiras)",
 		"description": "Command (no default shortcut): 'Save the selected tabs (entire pages)'"
 	},
 	"commandCustomShortcut": {
-		"message": "Aangepaste snelkoppeling",
+		"message": "Atalho personalizado",
 		"description": "Command label: 'Custom shortcut'"
 	},
 	"commandCustomShortcut0": {
-		"message": "Aangepaste snelkoppeling #1",
+		"message": "Atalho personalizado #1",
 		"description": "Command label: 'Custom shortcut #1'"
 	},
 	"commandCustomShortcut1": {
-		"message": "Aangepaste snelkoppeling #2",
+		"message": "Atalho personalizado #2",
 		"description": "Command label: 'Custom shortcut #2'"
 	},
 	"commandCustomShortcut2": {
-		"message": "Aangepaste snelkoppeling #3",
+		"message": "Atalho personalizado #3",
 		"description": "Command label: 'Custom shortcut #3'"
 	},
 	"commandCustomShortcut3": {
-		"message": "Aangepaste snelkoppeling #4",
+		"message": "Atalho personalizado #4",
 		"description": "Command label: 'Custom shortcut #4'"
 	},
 	"commandCustomShortcut4": {
-		"message": "Aangepaste snelkoppeling #5",
+		"message": "Atalho personalizado #5",
 		"description": "Command label: 'Custom shortcut #5'"
 	},
 	"commandCustomShortcut5": {
-		"message": "Aangepaste snelkoppeling #6",
+		"message": "Atalho personalizado #6",
 		"description": "Command label: 'Custom shortcut #6'"
 	},
 	"commandCustomShortcut6": {
-		"message": "Aangepaste snelkoppeling #7",
+		"message": "Atalho personalizado #7",
 		"description": "Command label: 'Custom shortcut #7'"
 	},
 	"commandCustomShortcut7": {
-		"message": "Aangepaste snelkoppeling #8",
+		"message": "Atalho personalizado #8",
 		"description": "Command label: 'Custom shortcut #8'"
 	},
 	"commandCustomShortcut8": {
-		"message": "Aangepaste snelkoppeling #9",
+		"message": "Atalho personalizado #9",
 		"description": "Command label: 'Custom shortcut #9'"
 	},
 	"commandCustomShortcut9": {
-		"message": "Aangepaste snelkoppeling #10",
+		"message": "Atalho personalizado #10",
 		"description": "Command label: 'Custom shortcut #10'"
 	},
 	"menuSavePage": {
-		"message": "Sla pagina op met SingleFile",
+		"message": "Salvar página via SingleFile",
 		"description": "Menu entry: 'Save page with SingleFile'"
 	},
 	"menuSaveSelectedLinks": {
-		"message": "Sla geselecteerde links op",
+		"message": "Salvar links selecionados",
 		"description": "Menu entry: 'Save selected links'"
 	},
 	"menuEditPage": {
-		"message": "Annoteer de pagina...",
+		"message": "Anotar a página...",
 		"description": "Menu entry: 'Annotate the page...'"
 	},
 	"menuEditAndSavePage": {
-		"message": "Annoteer en sla de pagina op...",
+		"message": "Anotar e salvar a página...",
 		"description": "Menu entry: 'Annotate and save the page...'"
 	},
 	"menuSaveWithProfile": {
-		"message": "Sla pagina op met profiel",
+		"message": "Salvar página com perfil",
 		"description": "Menu entry: 'Save with profile'"
 	},
 	"menuViewPendingSaves": {
-		"message": "Bekijk lopende opslagen...",
+		"message": "Ver conteúdo pendente...",
 		"description": "Menu entry: 'View pending saves...'"
 	},
 	"menuSelectProfile": {
-		"message": "Selecteer het standaardprofiel",
+		"message": "Selecione perfil padrão",
 		"description": "Menu entry: 'Select the default profile'"
 	},
 	"menuUpdateRule": {
-		"message": "Selecteer het profiel van de huidige regel",
+		"message": "Selecione perfil da regra atual",
 		"description": "Menu entry: 'Select the profile of the current rule'"
 	},
 	"menuCreateDomainRule": {
-		"message": "Selecteer het profiel van het huidige domein",
+		"message": "Selecione perfil do domínio atual",
 		"description": "Menu entry: 'Select the profile of the current domain'"
 	},
 	"menuSaveSelection": {
-		"message": "Sla selectie op",
+		"message": "Salvar seleção",
 		"description": "Menu entry: 'Save selection'"
 	},
 	"menuEditAndSaveSelection": {
-		"message": "Annoteer en sla de selectie op...",
+		"message": "Anotar e salvar a seleção...",
 		"description": "Menu entry: 'Annotate and save the selection...'"
 	},
 	"menuSaveFrame": {
-		"message": "Sla frame op",
+		"message": "Salvar frame",
 		"description": "Menu entry: 'Save frame'"
 	},
 	"menuSaveTabs": {
-		"message": "Sla tabbladen op",
+		"message": "Salvar abas",
 		"description": "Menu entry (SingleFile button only): 'Save tabs'"
 	},
 	"menuSaveSelectedTabs": {
-		"message": "Sla geselecteerde tabbladen op",
+		"message": "Salvar abas selecionadas",
 		"description": "Menu entry: 'Save selected tabs'"
 	},
 	"menuSaveUnpinnedTabs": {
-		"message": "Sla niet vastgezette tabbladen op",
+		"message": "Salvar abas não fixadas",
 		"description": "Menu entry: 'Save unpinned tabs'"
 	},
 	"menuSaveAllTabs": {
-		"message": "Sla alle tabbladen op",
+		"message": "Salvar todas abas",
 		"description": "Menu entry: 'Save all tabs'"
 	},
 	"menuSaveTabGroup": {
-		"message": "Sla tabbladgroep op",
+		"message": "Salvar grupo de abas",
 		"description": "Menu entry: 'Save tab group'"
 	},
 	"menuSaveSelectedTabsInArchive": {
-		"message": "Sla geselecteerde tabbladen op in één archief",
+		"message": "Salvar abas selecionadas em um único arquivo",
 		"description": "Menu entry: 'Save selected tabs in one archive'"
 	},
 	"menuSaveUnpinnedTabsInArchive": {
-		"message": "Sla niet vastgezette tabbladen op in één archief",
+		"message": "Salvar abas não fixadas em um único arquivo",
 		"description": "Menu entry: 'Save unpinned tabs in one archive'"
 	},
 	"menuSaveAllTabsInArchive": {
-		"message": "Sla alle tabbladen op in één archief",
+		"message": "Salvar todas abas em um único arquivo",
 		"description": "Menu entry: 'Save all tabs in one archive'"
 	},
 	"menuSaveTabGroupInArchive": {
-		"message": "Sla tabbladgroep op in één archief",
+		"message": "Salvar grupo de abas em um único arquivo",
 		"description": "Menu entry: 'Save tab group in one archive'"
 	},
 	"menuAddTabToArchive": {
-		"message": "Voeg tabblad toe aan het archief in opbouw",
+		"message": "Adicionar a aba ao arquivo em andamento",
 		"description": "Menu entry: 'Add the tab to the archive in progress'"
 	},
 	"menuAddSelectedTabsToArchive": {
-		"message": "Voeg geselecteerde tabbladen toe aan het archief in opbouw",
+		"message": "Adicionar abas selecionadas ao arquivo em andamento",
 		"description": "Menu entry: 'Add the selected tabs to the archive in progress'"
 	},
 	"menuAddTabGroupToArchive": {
-		"message": "Voeg de tabbladgroep toe aan het archief in opbouw",
+		"message": "Adicionar o grupo de abas ao arquivo em andamento",
 		"description": "Menu entry: 'Add the tab group to the archive in progress'"
 	},
 	"menuViewArchive": {
-		"message": "Bekijk het archief in opbouw...",
+		"message": "Ver o arquivo em andamento...",
 		"description": "Menu entry: 'View the archive in progress...'"
 	},
+	"menuViewProofs": {
+		"message": "Ver as provas de existência...",
+		"description": "Menu entry: 'View the proofs of existence...'"
+	},
 	"menuBatchSaveUrls": {
-		"message": "URL's in batches opslaan...",
+		"message": "Salvar em lote as URLs...",
 		"description": "Menu entry: 'Batch save URLs...'"
 	},
 	"menuAutoSave": {
-		"message": "Automatisch opslaan",
+		"message": "Salvar autom.",
 		"description": "Menu entry: 'Auto-save'"
 	},
 	"menuAutoSaveDisabled": {
-		"message": "Uitgeschakeld",
+		"message": "Desativado",
 		"description": "Menu entry: 'Auto-save' > Disabled'"
 	},
 	"menuAutoSaveTab": {
-		"message": "Sla dit tabblad automatisch op",
+		"message": "Salvar autom. esta aba",
 		"description": "Menu entry: 'Auto-save' > Auto-save this tab'"
 	},
 	"menuAutoSaveUnpinnedTabs": {
-		"message": "Sla niet vastgezette tabbladen automatisch op",
+		"message": "Salvar autom. abas não fixadas",
 		"description": "Menu entry: 'Auto-save' > Auto-save unpinned tabs'"
 	},
 	"menuAutoSaveAllTabs": {
-		"message": "Sla alle tabbladen automatisch op",
+		"message": "Salvar autom. todas abas",
 		"description": "Menu entry: 'Auto-save' > Auto-save all tabs'"
 	},
 	"buttonDefaultTooltip": {
-		"message": "Sla pagina op met SingleFile",
+		"message": "Salvar página via SingleFile",
 		"description": "Button title: 'Save page with SingleFile'"
 	},
 	"buttonBlockedBadge": {
@@ -192,11 +196,11 @@
 		"description": "Button badge when the page is blocked: '🚫'"
 	},
 	"buttonBlockedTooltip": {
-		"message": "Deze pagina kan niet worden opgeslagen met SingleFile",
+		"message": "Esta página não pode ser salva via SingleFile",
 		"description": "Button title: 'This page cannot be saved with SingleFile'"
 	},
 	"buttonInitializingTooltip": {
-		"message": "SingleFile initialiseren",
+		"message": "Inicializando SingleFile",
 		"description": "Button title during initialization: 'Initializing SingleFile (x/2)'"
 	},
 	"buttonInitializingBadge": {
@@ -204,11 +208,11 @@
 		"description": "Badge label during initialization: '•••'"
 	},
 	"buttonSaveProgressTooltip": {
-		"message": "Opslagvoortgang: ",
+		"message": "Progresso do salvamento: ",
 		"description": "Button title during save: 'Save progress: xx%'"
 	},
 	"buttonUploadProgressTooltip": {
-		"message": "Uploadvoortgang: ",
+		"message": "Progresso do envio: ",
 		"description": "Button title during save: 'Upload progress: xx%'"
 	},
 	"buttonOKBadge": {
@@ -216,11 +220,11 @@
 		"description": "Badge label: 'OK'"
 	},
 	"buttonErrorBadge": {
-		"message": "ERR",
+		"message": "ERRO",
 		"description": "Badge label for unexpected errors"
 	},
 	"buttonAutoSaveActiveTooltip": {
-		"message": "Automatisch opslaan actief",
+		"message": "Salvar autom. ativo",
 		"description": "Button title: 'Auto-save active'"
 	},
 	"buttonAutoSaveActiveBadge": {
@@ -228,99 +232,99 @@
 		"description": "Badge label when auto-save is active"
 	},
 	"optionsTitle": {
-		"message": "Opties",
+		"message": "Opções",
 		"description": "Options page title"
 	},
 	"optionsNewWindowLink": {
-		"message": "De opties in een nieuw tabblad openen",
+		"message": "Abrir as opções em uma nova aba",
 		"description": "Accessible label of the icon opening the options in a new tab"
 	},
 	"optionsEditorLink": {
-		"message": "De optie-editor openen",
+		"message": "Abrir o editor de opções",
 		"description": "Accessible label of the icon opening the options editor"
 	},
 	"optionsUserInterfaceSubTitle": {
-		"message": "Gebruikersinterface",
+		"message": "Interface de usuário",
 		"description": "Options sub-title: 'User interface'"
 	},
 	"optionAddMenuEntry": {
-		"message": "voeg een item toe aan het contextmenu van de webpagina",
+		"message": "adicionar uma entrada em menu do contexto da página",
 		"description": "Options page label: 'add entry in the context menu of the webpage'"
 	},
 	"optionDisplayShadow": {
-		"message": "plaats een schaduw over de pagina tijdens het verwerken",
+		"message": "sobrepor a sombra em página durante processamento",
 		"description": "Options page label: 'overlay a shadow on the page during processing'"
 	},
 	"optionDisplayInfobar": {
-		"message": "toon een infobalk bij het bekijken van een opgeslagen pagina",
+		"message": "mostrar o infobar ao ver uma página salva",
 		"description": "Options page label: 'display an infobar when viewing a saved page'"
 	},
 	"optionDisplayInfobarFileAccessFirefox": {
-		"message": "SingleFile kan de infobalk niet tonen en geen pagina's opslaan die vanuit het bestandssysteem zijn geopend, omdat het geen toegang heeft tot lokale bestanden. Om dit op te lossen, schakel je \"Toegang tot lokale bestanden op je computer\" in onder \"Machtigingen en gegevens\" op de SingleFile-pagina in about:addons.",
+		"message": "O SingleFile não consegue mostrar o infobar nem salvar páginas abertas a partir do sistema de arquivos porque não tem permissão para acessar arquivos locais. Para corrigir isso, ative \"Acessar arquivos locais no seu computador\" em \"Permissões e dados\" na página do SingleFile em about:addons.",
 		"description": "Options page warning displayed in Firefox when the extension cannot access local files: 'SingleFile cannot display the infobar or save pages opened from the filesystem because it is not allowed to access local files. To fix this, enable \"Access local files on your computer\" in \"Permissions and data\" on the SingleFile page in about:addons.'"
 	},
 	"optionDisplayInfobarFileAccessChromium": {
-		"message": "SingleFile kan de infobalk niet tonen en geen pagina's opslaan die vanuit het bestandssysteem zijn geopend, omdat het geen toegang heeft tot bestands-URL's. Om dit op te lossen, schakel je \"Toegang tot bestands-URL's toestaan\" in op de SingleFile-pagina op de extensiepagina van de browser.",
+		"message": "O SingleFile não consegue mostrar o infobar nem salvar páginas abertas a partir do sistema de arquivos porque não tem permissão para acessar URLs de arquivo. Para corrigir isso, ative \"Permitir acesso a URLs de arquivo\" na página do SingleFile, na página de extensões do navegador.",
 		"description": "Options page warning displayed in Chromium-based browsers when the extension cannot access file URLs: 'SingleFile cannot display the infobar or save pages opened from the filesystem because it is not allowed to access file URLs. To fix this, enable \"Allow access to file URLs\" on the SingleFile page in the extensions page of the browser.'"
 	},
 	"optionInfobarTemplate": {
-		"message": "sjabloon van de infobalkinhoud",
+		"message": "modelo de conteúdo do infobar",
 		"description": "Options page label: 'template of the infobar content'"
 	},
 	"optionBlockMixedContent": {
-		"message": "blokkeer gemengde inhoud",
+		"message": "bloquear conteúdo misto",
 		"description": "Options page label: 'block mixed content'"
 	},
 	"optionSaveOriginalURLs": {
-		"message": "sla originele URL's van ingesloten bronnen op",
+		"message": "salvar URLs originais de recursos integrados",
 		"description": "Options page label: 'save original URLs of embedded resources'"
 	},
 	"optionIncludeInfobar": {
-		"message": "neem de infobalk op in de opgeslagen pagina",
+		"message": "incluir o infobar na página salva",
 		"description": "Options page label: 'include the infobar in the saved page'"
 	},
 	"optionOpenInfobar": {
-		"message": "infobalk openhouden",
+		"message": "manter o infobar aberto",
 		"description": "Options page label: 'keep infobar open'"
 	},
 	"optionAnimateInfobar": {
-		"message": "infobalk animeren",
+		"message": "animar o infobar",
 		"description": "Options page label: 'animate the infobar'"
 	},
 	"optionRemoveInfobarSavedDate": {
-		"message": "sla de opgeslagen datum niet op",
+		"message": "não incluir data de salvamento",
 		"description": "Options page label: 'do not include the saved date'"
 	},
 	"optionConfirmInfobar": {
-		"message": "open een promptvenster om de inhoud van de infobalk te bewerken",
+		"message": "abrir um diálogo com aviso para editar conteúdo do infobar",
 		"description": "Options page label: 'open a prompt dialog to edit the infobar content'"
 	},
 	"optionAutoClose": {
-		"message": "sluit het tabblad automatisch na het opslaan van de pagina",
+		"message": "fechar autom. a aba após página ser salva",
 		"description": "Options page label: 'auto-close the tab after the page is saved'"
 	},
 	"optionButtonSaveSelection": {
-		"message": "sla de selectie op, als die er is, bij een klik op de SingleFile-knop",
+		"message": "salvar a seleção, se houver, ao clicar no botão do SingleFile",
 		"description": "Options page label: 'save the selection, if there is one, when clicking on the SingleFile button'"
 	},
 	"optionCustomShortcut": {
-		"message": "toetsenbord snelkoppeling opdracht",
+		"message": "comando de atalho de teclado",
 		"description": "Options page label: 'keyboard shortcut command'"
 	},
 	"optionCustomShortcutDefault": {
-		"message": "standaard snelkoppeling",
+		"message": "atalho padrão",
 		"description": "Options page label: 'default shortcut'"
 	},
 	"optionsFileNameSubTitle": {
-		"message": "Bestandsnaam",
+		"message": "Nome de arquivo",
 		"description": "Options sub-title: 'File name'"
 	},
 	"optionFilenameTemplate": {
-		"message": "sjabloon",
+		"message": "modelo",
 		"description": "Options page label: 'template'"
 	},
 	"optionFilenameMaxLength": {
-		"message": "maximale lengte",
+		"message": "tamanho máximo",
 		"description": "Options page label: 'max length'"
 	},
 	"optionFilenameMaxLengthBytesUnit": {
@@ -328,111 +332,111 @@
 		"description": "Options page label: 'bytes'"
 	},
 	"optionFilenameMaxLengthCharsUnit": {
-		"message": "tekens",
+		"message": "caracteres",
 		"description": "Options page label: 'characters'"
 	},
 	"optionFilenameReplacementCharacter": {
-		"message": "vervangend teken",
+		"message": "caractere de substituição",
 		"description": "Options page label: 'replacement character'"
 	},
 	"optionFilenameReplacements": {
-		"message": "tekens die in bestandsnamen worden vervangen",
+		"message": "caracteres substituídos nos nomes de arquivo",
 		"description": "Options page label: 'characters replaced in file names'"
 	},
 	"optionsFilenameReplacedCharacters": {
-		"message": "Teken(s)",
+		"message": "Caractere(s)",
 		"description": "Options page column label in the replaced characters table: 'Character(s)'"
 	},
 	"optionsFilenameReplacementCharacters": {
-		"message": "Vervangen door",
+		"message": "Substituído por",
 		"description": "Options page column label in the replaced characters table: 'Replaced with'"
 	},
 	"optionsFilenameReplacedCharactersPlaceholder": {
-		"message": "Typ een teken (bijv. \":\")",
+		"message": "Digite um caractere (p. ex. \":\")",
 		"description": "Placeholder in the replaced characters table: 'Type a character (e.g. \":\")'"
 	},
 	"optionsAddFilenameReplacementTooltip": {
-		"message": "Teken toevoegen",
+		"message": "Adicionar o caractere",
 		"description": "Popup text 'Add the character' in the options page"
 	},
 	"optionsDeleteFilenameReplacementTooltip": {
-		"message": "Dit teken niet meer vervangen",
+		"message": "Parar de substituir este caractere",
 		"description": "Popup text 'Stop replacing this character' in the options page"
 	},
 	"optionsFilenameReplacementsResetButton": {
-		"message": "Standaardtekens herstellen",
+		"message": "Restaurar os caracteres padrão",
 		"description": "Button label 'Restore default characters' in the options page"
 	},
 	"optionsFilenameReplacementsPreviewFilename": {
-		"message": "Test een bestandsnaam",
+		"message": "Teste um nome de arquivo",
 		"description": "Options page column label in the preview table: 'Test a file name'"
 	},
 	"optionsFilenameReplacementsPreviewResult": {
-		"message": "Resultaat",
+		"message": "Resultado",
 		"description": "Options page column label in the preview table: 'Result'"
 	},
 	"optionsFilenameReplacementsPreviewPlaceholder": {
-		"message": "Typ een bestandsnaam",
+		"message": "Digite um nome de arquivo",
 		"description": "Placeholder in the preview table: 'Type a file name'"
 	},
 	"optionReplaceEmojisInFilename": {
-		"message": "vervang emoji's door tekst",
+		"message": "substituir emojis por texto",
 		"description": "Options page label: 'replace emojis with text'"
 	},
 	"optionSaveFilenameTemplateData": {
-		"message": "sla de bestandsnaamsjabloongegevens op in de pagina",
+		"message": "salvar os dados do modelo de nome de arquivo na página",
 		"description": "Options page label: 'save the filename template data into the page'"
 	},
 	"optionConfirmFilename": {
-		"message": "open het \"Opslaan als\"-venster om de bestandsnaam te bevestigen",
+		"message": "abrir o diálogo \"Salvar como\" para confirmar nome de arquivo",
 		"description": "Options page label: 'open the \"Save as\" dialog to confirm the file name'"
 	},
 	"optionFilenameConflictAction": {
-		"message": "oplossing van bestandsnaamconflicten",
+		"message": "resolução de conflito do nome de arquivo",
 		"description": "Options page label: 'filename conflict resolution'"
 	},
 	"optionFilenameConflictActionUniquify": {
-		"message": "gebruik een unieke naam",
+		"message": "criar um nome único",
 		"description": "Value for 'filename conflict resolution' option: 'create a unique name'"
 	},
 	"optionFilenameConflictActionOverwrite": {
-		"message": "overschrijf het bestaande bestand",
+		"message": "substituir o arquivo já existente",
 		"description": "Value for 'filename conflict resolution' option: 'overwrite the existing file'"
 	},
 	"optionFilenameConflictActionPrompt": {
-		"message": "dialoogvenster voor het invoeren van een bestandsnaam",
+		"message": "solicitar por um nome",
 		"description": "Value for 'name conflict resolution' option: 'prompt for a name'"
 	},
 	"optionFilenameConflictActionSkip": {
-		"message": "sla dubbele bestanden over",
+		"message": "pular arquivos duplicados",
 		"description": "Value for 'filename conflict resolution' option: 'skip duplicate files'"
 	},
 	"optionsHTMLContentSubTitle": {
-		"message": "HTML-inhoud",
+		"message": "conteúdo HTML",
 		"description": "Options sub-title: 'HTML content'"
 	},
 	"optionCompressHTML": {
-		"message": "comprimeer HTML-inhoud",
+		"message": "compactar conteúdo HTML",
 		"description": "Options page label: 'compress HTML content'"
 	},
 	"optionRemoveFrames": {
-		"message": "verwijder frames",
+		"message": "remover frames",
 		"description": "Options page label: 'remove frames'"
 	},
 	"optionRemoveHiddenElements": {
-		"message": "verwijder verborgen elementen",
+		"message": "remover elementos escondidos",
 		"description": "Options page label: 'remove hidden elements'"
 	},
 	"optionRemovedElementsSelector": {
-		"message": "specifieke elementen verwijderen",
+		"message": "remover elementos específicos",
 		"description": "Options page label: 'remove specific elements'"
 	},
 	"optionsFileFormatSubTitle": {
-		"message": "Bestandsformaat",
+		"message": "Formato do arquivo",
 		"description": "Options sub-title: 'File format'"
 	},
 	"optionFileFormat": {
-		"message": "formaat",
+		"message": "formato",
 		"description": "Options page label: 'format'"
 	},
 	"optionFileFormatSelectHTML": {
@@ -440,11 +444,11 @@
 		"description": "Options page label: 'HTML'"
 	},
 	"optionFileFormatSelectSelfExtractingUniversal": {
-		"message": "zelfuitpakkend ZIP (universeel)",
+		"message": "ZIP autoextraível (universal)",
 		"description": "Options page label: 'self-extracting ZIP (universal)'"
 	},
 	"optionFileFormatSelectSelfExtracting": {
-		"message": "zelfuitpakkend ZIP",
+		"message": "ZIP autoextraível",
 		"description": "Options page label: 'self-extracting ZIP'"
 	},
 	"optionFileFormatSelectZIP": {
@@ -452,171 +456,171 @@
 		"description": "Options page label: 'ZIP'"
 	},
 	"optionPassword": {
-		"message": "wachtwoord",
+		"message": "senha",
 		"description": "Options page label: 'password'"
 	},
 	"optionCreateRootDirectory": {
-		"message": "maak een hoofdmap",
+		"message": "criar um diretório raiz",
 		"description": "Options page label: 'create a root directory'"
 	},
 	"optionArchiveDedupPages": {
-		"message": "sla bestanden die de pagina's van een archief met meerdere pagina's delen maar één keer op",
+		"message": "armazenar apenas uma vez os recursos compartilhados pelas páginas de um arquivo multipágina",
 		"description": "Options page label: 'store only once the files shared by the pages of a multi-page archive'"
 	},
 	"optionArchiveTableOfContents": {
-		"message": "voeg een inhoudsopgave toe aan archieven met meerdere pagina's",
+		"message": "adicionar um sumário aos arquivos multipágina",
 		"description": "Options page label: 'add a table of contents to multi-page archives'"
 	},
 	"optionArchiveMarkUnarchivedLinks": {
-		"message": "markeer links naar pagina's die niet in het archief met meerdere pagina's staan",
+		"message": "marcar os links para páginas que não estão no arquivo multipágina",
 		"description": "Options page label: 'mark the links to pages that are not in the multi-page archive'"
 	},
 	"optionArchivePageTransitions": {
-		"message": "paginaovergangen in archieven met meerdere pagina's",
+		"message": "transições entre páginas nos arquivos multipágina",
 		"description": "Options page label: 'page transitions in multi-page archives'"
 	},
 	"optionArchivePageTransitionsAuto": {
-		"message": "wanneer de opgeslagen pagina's erom vragen",
+		"message": "quando as páginas salvas solicitarem",
 		"description": "Options page label, entry of 'page transitions in multi-page archives': a transition is displayed only when the saved page asks for one in its stylesheets"
 	},
 	"optionArchivePageTransitionsFade": {
-		"message": "vervagen",
+		"message": "esmaecimento",
 		"description": "Options page label, entry of 'page transitions in multi-page archives': 'fade'"
 	},
 	"optionArchivePageTransitionsNone": {
-		"message": "geen",
+		"message": "nenhuma",
 		"description": "Options page label, entry of 'page transitions in multi-page archives': 'none'"
 	},
 	"optionDisableCompression": {
-		"message": "compressie uitschakelen",
+		"message": "desabilitar compactação",
 		"description": "Options page label: 'disable compression'"
 	},
 	"optionPreventAppendedData": {
-		"message": "voeg geen gegevens toe na de ZIP-gegevens",
+		"message": "não anexe dados após os dados ZIP",
 		"description": "Options page label: 'do not append data after the ZIP data'"
 	},
 	"optionInsertTextBody": {
-		"message": "maak tekst doorzoekbaar",
+		"message": "tornar texto pesquisável",
 		"description": "Options page label: 'make text searchable'"
 	},
 	"optionInsertEmbeddedImage": {
-		"message": "insluiten afbeelding",
+		"message": "imagem incorporada",
 		"description": "Options page label: 'embed image'"
 	},
 	"optionInsertEmbeddedScreenshotImage": {
-		"message": "schermafbeelding",
+		"message": "captura de tela",
 		"description": "Options page label: 'page screenshot'"
 	},
 	"optionInsertEmbeddedCustomImage": {
-		"message": "aangepaste afbeelding",
+		"message": "imagem personalizada",
 		"description": "Options page label: 'custom image'"
 	},
 	"optionsInfobarSubTitle": {
-		"message": "Infobalk",
+		"message": "Infobar",
 		"description": "Options sub-title: 'Infobar'"
 	},
 	"optionsImagesSubTitle": {
-		"message": "Afbeeldingen",
+		"message": "Imagens",
 		"description": "Options sub-title: 'Images'"
 	},
 	"optionsDeferredContentSubTitle": {
-		"message": "Uitgestelde inhoud",
+		"message": "Conteúdo diferido",
 		"description": "Options sub-title: 'Deferred content'"
 	},
 	"optionGroupDuplicateImages": {
-		"message": "dubbele afbeeldingen samenvoegen",
+		"message": "agrupar imagens duplicadas",
 		"description": "Options page label: 'group duplicate images together'"
 	},
 	"optionImageReductionFactor": {
-		"message": "factor voor verkleining van afbeeldingen",
+		"message": "fator de redução do tamanho da imagem",
 		"description": "Options page label: 'image reduction factor'"
 	},
 	"optionImageQuality": {
-		"message": "kwaliteit van verkleinde afbeeldingen",
+		"message": "qualidade das imagens reduzidas",
 		"description": "Options page label: 'quality of resized images'"
 	},
 	"optionLoadDeferredContent": {
-		"message": "inhoud opslaan die tijdens het scrollen wordt geladen",
+		"message": "salvar o conteúdo carregado ao rolar",
 		"description": "Options page label: 'save content loaded while scrolling'"
 	},
 	"optionLoadDeferredContentMaxIdleTime": {
-		"message": "maximale wachttijd (ms)",
+		"message": "tempo máximo de inatividade (ms)",
 		"description": "Options page label: 'maximum idle time (ms)'"
 	},
 	"optionLoadDeferredContentKeepZoomLevel": {
-		"message": "de pagina uitzoomen tijdens het opslaan",
+		"message": "diminuir o zoom da página durante a captura",
 		"description": "Options page label: 'zoom out the page during the capture'"
 	},
 	"optionLoadDeferredContentKeepEmulatedScreenSize": {
-		"message": "de geëmuleerde schermgrootte behouden tijdens het opslaan",
+		"message": "manter o tamanho de tela emulado durante a captura",
 		"description": "Options page label: 'keep the emulated screen size during the capture'"
 	},
 	"optionLoadDeferredContentDispatchScrollEvent": {
-		"message": "scrollen simuleren",
+		"message": "simular a rolagem",
 		"description": "Options page label: 'simulate scrolling'"
 	},
 	"optionLoadDeferredContentBeforeFrames": {
-		"message": "eerst in frames laden",
+		"message": "carregar primeiro nos frames",
 		"description": "Options page label: 'load in frames first'"
 	},
 	"optionRemoveAlternativeImages": {
-		"message": "verwijder afbeeldingen voor alternatieve schermresoluties",
+		"message": "remover imagens para resoluções alternativas de tela",
 		"description": "Options page label: 'remove images for alternative screen resolutions'"
 	},
 	"optionsFontsSubTitle": {
-		"message": "Lettertypen",
+		"message": "Fontes",
 		"description": "Options sub-title: 'Fonts'"
 	},
 	"optionRemoveUnusedFonts": {
-		"message": "verwijder ongebruikte lettertypen",
+		"message": "remover fontes não usadas",
 		"description": "Options page label: 'remove unused fonts'"
 	},
 	"optionRemoveUnusedGlyphs": {
-		"message": "verwijder ongebruikte glyphs",
+		"message": "remover glifos não usados",
 		"description": "Options page label: 'remove unused glyphs'"
 	},
 	"optionRemoveAlternativeFonts": {
-		"message": "verwijder alternatieve lettertypen",
+		"message": "remover fontes alternativas",
 		"description": "Options page label: 'remove alternative fonts'"
 	},
 	"optionsStylesheetsSubTitle": {
-		"message": "Stijlbladen",
+		"message": "Folhas de estilo",
 		"description": "Options sub-title: 'Stylesheets'"
 	},
 	"optionGroupDuplicateStylesheets": {
-		"message": "dubbele stijlbladen samenvoegen",
+		"message": "agrupar folhas de estilo duplicadas",
 		"description": "Options page label: 'group duplicate stylesheets together'"
 	},
 	"optionMoveStylesInHead": {
-		"message": "verplaats de stijlen die zich buiten het head-element bevinden",
+		"message": "mover para elemento head os estilos encontrados fora dele",
 		"description": "Options page label: 'move in the head element the styles found outside of it'"
 	},
 	"optionCustomStylesheet": {
-		"message": "een aangepast stylesheet toepassen voordat de pagina wordt opgeslagen",
+		"message": "aplicar uma folha de estilos personalizada antes de salvar a página",
 		"description": "Options page label: 'apply a custom stylesheet before saving the page'"
 	},
 	"optionRemoveUnusedStyles": {
-		"message": "verwijder ongebruikte stijlen",
+		"message": "remover estilos não usados",
 		"description": "Options page label: 'remove unused styles'"
 	},
 	"optionRemoveAlternativeMedias": {
-		"message": "verwijder stijlbladen voor alternatieve apparaten",
+		"message": "remover folhas de estilo para dispositivos além de telas",
 		"description": "Options page label: 'remove stylesheets for alternative devices to screens'"
 	},
 	"optionApplyPrintStylesheets": {
-		"message": "pas de afdrukstijlbladen toe (sla de pagina op zoals die zou worden afgedrukt)",
+		"message": "aplicar as folhas de estilo de impressão (salvar a página como seria impressa)",
 		"description": "Options page label: 'apply the print stylesheets (save the page as it would be printed)'"
 	},
 	"optionsNetworkSubTitle": {
-		"message": "Netwerk",
+		"message": "Rede",
 		"description": "Options sub-title: 'Network'"
 	},
 	"optionsBlockedResources": {
-		"message": "geblokkeerde bronnen",
+		"message": "recursos bloqueados",
 		"description": "Options page label: 'blocked resources'"
 	},
 	"optionsAcceptHeaders": {
-		"message": "\"Accept\"-koptekst",
+		"message": "cabeçalho \"Accept\"",
 		"description": "Options page label: '\"Accept\" header'"
 	},
 	"optionResourceScript": {
@@ -624,91 +628,91 @@
 		"description": "Options page label: 'scripts'"
 	},
 	"optionResourceVideo": {
-		"message": "video's",
+		"message": "vídeos",
 		"description": "Options page label: 'videos'"
 	},
 	"optionResourceAudio": {
-		"message": "audio's",
+		"message": "áudios",
 		"description": "Options page label: 'audios'"
 	},
 	"optionResourceDocument": {
-		"message": "documenten",
+		"message": "documentos",
 		"description": "Options page label: 'documents'"
 	},
 	"optionResourceFont": {
-		"message": "lettertypen",
+		"message": "fontes",
 		"description": "Options page label: 'fonts'"
 	},
 	"optionResourceStylesheet": {
-		"message": "stijlbladen",
+		"message": "folhas de estilo",
 		"description": "Options page label: 'stylesheets'"
 	},
 	"optionResourceImage": {
-		"message": "afbeeldingen",
+		"message": "imagens",
 		"description": "Options page label: 'images'"
 	},
 	"optionLinkBlockedImages": {
-		"message": "laad geblokkeerde afbeeldingen van de oorspronkelijke site (de opgeslagen pagina staat niet op zichzelf)",
+		"message": "carregar as imagens bloqueadas do site original (a página salva não é autônoma)",
 		"description": "Options page label: 'load the blocked images from the original site (the saved page is not self-contained)'"
 	},
 	"optionsDestinationSubTitle": {
-		"message": "Bestemming",
+		"message": "Destino",
 		"description": "Options sub-title: 'Destination'"
 	},
 	"optionsBookmarkSubTitle": {
-		"message": "Bladwijzers",
+		"message": "Favoritos",
 		"description": "Options sub-title: 'Bookmarks'"
 	},
 	"optionsAutoSaveSubTitle": {
-		"message": "Automatisch opslaan",
+		"message": "Salvar automaticamente",
 		"description": "Options sub-title: 'Auto-save'"
 	},
 	"optionsAutoSettingsSubTitle": {
-		"message": "Regels voor automatische configuratie",
+		"message": "Regras da configuração automática",
 		"description": "Options sub-title: the table of rules that pick a profile automatically from the URL of the page being saved"
 	},
 	"optionsGlobalSettingsSubTitle": {
-		"message": "Instellingen gedeeld door alle profielen",
+		"message": "Configurações compartilhadas por todos os perfis",
 		"description": "Options title displayed above the sections that do not depend on the selected profile"
 	},
 	"optionsAutoSaveTabsSubTitle": {
-		"message": "Automatisch opgeslagen tabbladen",
+		"message": "Abas salvas automaticamente",
 		"description": "Options sub-title: the tab groups and the containers whose tabs are auto-saved"
 	},
 	"optionAutoSaveTabsDescription": {
-		"message": "de tabbladen van de geselecteerde groepen en containers worden automatisch opgeslagen, naast de tabbladen die in het menu voor automatisch opslaan zijn gekozen",
+		"message": "as abas dos grupos e contêineres selecionados são salvas automaticamente, além das abas escolhidas no menu de salvamento automático",
 		"description": "Options page: description displayed under the sub-title 'Auto-saved tabs'"
 	},
 	"optionAutoSaveTabGroups": {
-		"message": "tabbladgroepen",
+		"message": "grupos de abas",
 		"description": "Options page label: title of the list of tab groups whose tabs are auto-saved"
 	},
 	"optionAutoSaveTabGroupsPermission": {
-		"message": "Sta SingleFile toe de tabbladgroepen te lezen",
+		"message": "Permitir que o SingleFile leia os grupos de abas",
 		"description": "Options page button: asks the browser for the permission to read the names of the tab groups"
 	},
 	"optionAutoSaveTabGroupsEmpty": {
-		"message": "Er is geen benoemde tabbladgroep geopend",
+		"message": "Nenhum grupo de abas com nome está aberto",
 		"description": "Options page: text displayed in place of the list of tab groups when there is none"
 	},
 	"optionAutoSaveTabGroupNotOpen": {
-		"message": "(niet geopend)",
+		"message": "(não aberto)",
 		"description": "Options page: suffix displayed after the name of a checked tab group that is not open in the browser"
 	},
 	"optionAutoSaveContainers": {
-		"message": "containers",
+		"message": "contêineres",
 		"description": "Options page label: title of the list of containers (Firefox) whose tabs are auto-saved"
 	},
 	"optionAutoSaveNoContainer": {
-		"message": "tabbladen zonder container",
+		"message": "abas sem contêiner",
 		"description": "Options page option: auto-save the tabs that are not in a container (Firefox)"
 	},
 	"optionsDeleteDisplayedRulesConfirm": {
-		"message": "Bevestig het verwijderen van alle weergegeven regels",
+		"message": "Confirmar eliminação de todas as regras exibidas",
 		"description": "Popup text 'Confirm the deletion of all displayed rules'"
 	},
 	"optionsDeleteRulesTooltip": {
-		"message": "Verwijder alle weergegeven regels",
+		"message": "Excluir todas as regras exibidas",
 		"description": "Popup text 'Delete all displayed rules'"
 	},
 	"optionsAutoSettingsUrl": {
@@ -716,159 +720,159 @@
 		"description": "Column header in the Auto-settings rules table: the complete or partial URL a rule matches against the page being saved"
 	},
 	"optionsAutoSettingsUrlPlaceholder": {
-		"message": "Typ een volledige of gedeeltelijke URL (bijv. voorbeeld.com)",
+		"message": "Digite uma URL completa ou parcial (p. ex. algum-site.com)",
 		"description": "Placeholder of the URL field in the Auto-settings rules table"
 	},
 	"optionsAutoSettingsProfile": {
-		"message": "Profiel",
+		"message": "Perfil",
 		"description": "Column header in the Auto-settings rules table, naming the profile of settings used when a page matching the rule is saved manually. It is a noun, the name of a profile, not an instruction to save"
 	},
 	"optionsAutoSettingsAutoSaveProfile": {
-		"message": "Profiel voor automatisch opslaan",
+		"message": "Perfil de salvamento automático",
 		"description": "Column header in the Auto-settings rules table, naming the profile of settings used when a page matching the rule is saved automatically. It is a noun phrase, 'the profile used for auto-saving', never 'automatically save the profile'"
 	},
 	"optionsAutoSettingsShowAllProfiles": {
-		"message": "toon alle profielen",
+		"message": "mostrar todos perfis",
 		"description": "Checkbox label under the Auto-settings rules table: list the rules of every profile instead of only those of the profile selected above"
 	},
 	"optionsAutoSettingsShowAutoSaveProfile": {
-		"message": "toon de kolom 'Profiel voor automatisch opslaan'",
+		"message": "mostrar coluna 'Perfil de salvamento automático'",
 		"description": "Checkbox label under the Auto-settings rules table: show or hide the 'Auto-save profile' column. The quoted name must match the translation of optionsAutoSettingsAutoSaveProfile"
 	},
 	"optionsUpdateRuleTooltip": {
-		"message": "Regel bijwerken",
+		"message": "Atualizar a regra",
 		"description": "Popup text 'Update the rule' in the options page"
 	},
 	"optionsDeleteRuleTooltip": {
-		"message": "Regel verwijderen",
+		"message": "Excluir a regra",
 		"description": "Popup text 'Delete the rule' in the options page"
 	},
 	"optionsAddRuleTooltip": {
-		"message": "Regel toevoegen",
+		"message": "Adicionar a regra",
 		"description": "Popup text 'Add the rule' in the options page"
 	},
 	"optionsValidateChangesTooltip": {
-		"message": "Wijzigingen bevestigen",
+		"message": "Validar as mudanças",
 		"description": "Popup text 'Validate changes' in the options page"
 	},
 	"optionsCancelChangesTooltip": {
-		"message": "Wijzigingen annuleren",
+		"message": "Cancelar as mudanças",
 		"description": "Popup text 'Cancel changes' in the options page"
 	},
 	"optionsDeleteRuleConfirm": {
-		"message": "Bevestig de verwijdering van de geselecteerde regel",
+		"message": "Confirmar a eliminação da regra selecionada",
 		"description": "Popup text 'Confirm the deletion of the selected rule' in the options page"
 	},
 	"optionAutoSaveLoadOrUnload": {
-		"message": "automatisch opslaan na het laden van de pagina of bij het verlaten van de pagina",
+		"message": "salvar autom. após o carregamento ou ao descarregar a página",
 		"description": "auto-save after page load or on page unload"
 	},
 	"optionAutoSaveLoad": {
-		"message": "automatisch opslaan na het laden van de pagina",
+		"message": "salvar autom. após carregamento da página",
 		"description": "Options page label: 'auto-save after page load'"
 	},
 	"optionAutoSaveUnload": {
-		"message": "automatisch opslaan bij het verlaten van de pagina",
+		"message": "salvar autom. ao descarregar a página",
 		"description": "Options page label: 'auto-save on page unload'"
 	},
 	"optionAutoSaveDiscard": {
-		"message": "automatisch opslaan bij het sluiten van het tabblad",
+		"message": "salvar autom. ao descartar a aba",
 		"description": "Options page label: 'auto-save on tab discard'"
 	},
 	"optionAutoSaveRemove": {
-		"message": "automatisch opslaan bij het verwijderen van het tabblad",
+		"message": "salvar autom. ao remover a aba",
 		"description": "Options page label: 'auto-save on tab removal'"
 	},
 	"optionAutoSaveDelay": {
-		"message": "wachttijd voor automatisch opslaan na het laden van de pagina (s)",
+		"message": "salvar autom. após aguardar o carregamento da página (s)",
 		"description": "Options page label: 'auto-save waiting delay after page load (s)'"
 	},
 	"optionAutoSaveRepeat": {
-		"message": "periodiek automatisch opslaan",
+		"message": "salvar autom. periodicamente",
 		"description": "Options page label: 'auto-save periodically'"
 	},
 	"optionAutoSaveRepeatDelay": {
-		"message": "periode (s.)",
+		"message": "intervalo (s.)",
 		"description": "Options page label: 'period (s)'"
 	},
 	"optionAutoSaveExternalSave": {
-		"message": "pagina opslaan met SingleFile Companion",
+		"message": "salvar a página via SingleFile Companion",
 		"description": "Options page label: 'save the page with SingleFile Companion'"
 	},
 	"optionsEditorSubTitle": {
-		"message": "Annotatie-editor",
+		"message": "Editor de anotações",
 		"description": "Options sub-title: 'Annotation editor'"
 	},
 	"optionOpenEditor": {
-		"message": "pagina annoteren voor opslaan",
+		"message": "anotar a página antes de salvar",
 		"description": "Options page label: 'annotate the page before saving'"
 	},
 	"optionOpenSavedPage": {
-		"message": "opgeslagen pagina's openen in een nieuw tabblad",
+		"message": "abrir páginas salvas numa aba nova",
 		"description": "Options page label: 'open saved pages in a new tab'"
 	},
 	"optionAutoOpenEditor": {
-		"message": "open pagina's opgeslagen met SingleFile in de annotatie-editor",
+		"message": "abrir páginas salvas via SingleFile em editor de anotações",
 		"description": "Options page label: 'open pages saved with SingleFile in the annotation editor'"
 	},
 	"optionDefaultEditorMode": {
-		"message": "standaardmodus",
+		"message": "modo padrão",
 		"description": "Options page label: 'default mode'"
 	},
 	"optionDefaultEditorModeNormal": {
-		"message": "normaal",
+		"message": "normal",
 		"description": "Options page label: 'default mode > normal'"
 	},
 	"optionDefaultEditorModeEdit": {
-		"message": "bewerk de pagina",
+		"message": "editar a página",
 		"description": "Options page label: 'default mode > edit the page'"
 	},
 	"optionDefaultEditorModeFormat": {
-		"message": "formatteer de pagina",
+		"message": "formatar a página",
 		"description": "Options page label: 'default mode > format the page'"
 	},
 	"optionDefaultEditorModeCut": {
-		"message": "verwijder elementen",
+		"message": "remover elementos",
 		"description": "Options page label: 'default mode > remove elements'"
 	},
 	"optionDefaultEditorModeCutExternal": {
-		"message": "verwijder externe elementen",
+		"message": "remover elementos externos",
 		"description": "Options page label: 'default mode > remove external elements'"
 	},
 	"optionApplySystemTheme": {
-		"message": "pas systeemthema toe bij formatteren van pagina",
+		"message": "aplicar tema do sistema ao formatar uma página",
 		"description": "Title of the button 'apply the system theme when formatting a page'"
 	},
 	"optionContentWidth": {
-		"message": "inhoudsbreedte bij formatteren van pagina (em)",
+		"message": "largura do conteúdo ao formatar uma página (em)",
 		"description": "Options page label: 'content width when formatting a page (em)'"
 	},
 	"optionWarnUnsavedPage": {
-		"message": "waarschuwen bij verlaten van pagina met niet-opgeslagen wijzigingen",
+		"message": "dar aviso ao sair da página sem previamente salvar as mudanças",
 		"description": "Title of the button 'warn if leaving page with unsaved changes'"
 	},
 	"optionDisplayInfobarInEditor": {
-		"message": "toon infobalk",
+		"message": "exibir o infobar",
 		"description": "Title of the button 'display the infobar'"
 	},
 	"optionsMiscSubTitle": {
-		"message": "Diversen",
+		"message": "Diversos",
 		"description": "Options sub-title: 'Misc.'"
 	},
 	"optionsExternalCapturePermissionsSubTitle": {
-		"message": "Externe capture-API",
+		"message": "API de captura externa",
 		"description": "Options sub-title: 'External capture API'"
 	},
 	"optionExternalCaptureAllowedIds": {
-		"message": "toegestane extensies, één per regel",
+		"message": "extensões permitidas, uma por linha",
 		"description": "Options page label: 'allowed extensions, one per line'"
 	},
 	"optionExternalCaptureDeniedIds": {
-		"message": "geblokkeerde extensies, één per regel",
+		"message": "extensões bloqueadas, uma por linha",
 		"description": "Options page label: 'blocked extensions, one per line'"
 	},
 	"optionsExternalCapturePendingRequest": {
-		"message": "De extensie $EXTENSION_ID$ wil SingleFile gebruiken om pagina's in deze browser vast te leggen en de HTML-inhoud ervan te ontvangen. Als je dit toestaat, kan deze op elk moment elk tabblad vastleggen zonder het opnieuw te vragen, totdat je deze uit onderstaande lijst verwijdert.",
+		"message": "A extensão $EXTENSION_ID$ quer usar o SingleFile para capturar páginas neste navegador e receber o conteúdo HTML delas. Se você permitir, ela poderá capturar qualquer aba a qualquer momento sem perguntar novamente, até que você a remova da lista abaixo.",
 		"description": "Options page prompt to approve an external extension capture request.",
 		"placeholders": {
 			"extension_id": {
@@ -878,131 +882,143 @@
 		}
 	},
 	"optionsExternalCaptureApproveButton": {
-		"message": "Toestaan",
+		"message": "Permitir",
 		"description": "Options button: 'Allow'"
 	},
 	"optionsExternalCaptureDenyButton": {
-		"message": "Weigeren",
+		"message": "Negar",
 		"description": "Options button: 'Deny'"
 	},
 	"optionBackgroundSave": {
-		"message": "sla pagina's op in de achtergrond",
+		"message": "salvar páginas em segundo plano",
 		"description": "Options page label: 'save pages in background'"
 	},
 	"optionDisplayStats": {
-		"message": "toon statistieken in console na verwerking",
+		"message": "exibir estatísticas no console após processamento",
 		"description": "Options page label: 'display stats in the console after processing'"
 	},
 	"optionSetMaxResourceSize": {
-		"message": "stel maximale grootte in",
+		"message": "definir tamanho máximo",
 		"description": "Options page label: 'set maximum size'"
 	},
 	"optionMaxResourceSize": {
-		"message": "maximale grootte (MB)",
+		"message": "tamanho máximo (MB)",
 		"description": "Options page label: 'maximum size (MB)'"
 	},
 	"optionSetMaxResourceDelay": {
-		"message": "stel maximale downloadtijd in",
+		"message": "definir tempo máximo de download",
 		"description": "Options page label: 'set maximum download time'"
 	},
 	"optionMaxResourceDelay": {
-		"message": "maximale downloadtijd (s)",
+		"message": "tempo máximo de download (s)",
 		"description": "Options page label: 'maximum download time (s)'"
 	},
 	"optionPassReferrerOnError": {
-		"message": "stuur \"Referer\"-header na een cross-origin verzoekfout",
+		"message": "passar o cabeçalho \"Referer\" após um erro de pedido de origem cruzada",
 		"description": "Options page label: 'pass \"Referer\" header after a cross-origin request error'"
 	},
 	"optionSaveRawPage": {
-		"message": "Originele pagina opslaan",
+		"message": "salvar página em bruto",
 		"description": "Options page label: 'save raw page'"
 	},
 	"optionInsertMetaCSP": {
-		"message": "inhoudsbeveiligingsbeleid instellen",
+		"message": "definir a política de segurança de conteúdo",
 		"description": "Options page label: 'set content security policy'"
 	},
 	"optionInsertCanonicalLink": {
-		"message": "sla de canonieke link van de pagina op",
+		"message": "salvar o link canônico da página",
 		"description": "Options page label: 'save the canonical link of the page'"
 	},
 	"optionSaveToClipboard": {
-		"message": "kopieer naar klembord",
+		"message": "copiar para a área de transferência",
 		"description": "Options page label: 'copy to clipboard'"
 	},
 	"optionSaveToFilesystem": {
-		"message": "opslaan in bestandssysteem",
+		"message": "salvar no sistema de arquivos",
 		"description": "Options page label: 'save to filesystem'"
 	},
 	"optionSharePage": {
-		"message": "deel pagina",
+		"message": "partilhar página",
 		"description": "Options page label: 'share page'"
 	},
 	"optionAddProof": {
-		"message": "voeg bewijs van bestaan toe",
+		"message": "adicionar prova de existência",
 		"description": "Options page label: 'add proof of existence'"
 	},
 	"optionsAddProofConfirm": {
-		"message": "Bevestig dat je SingleFile toestaat een SHA256-hash van elke pagina die je opslaat naar de Woleet API te sturen. Meer informatie vind je op de helppagina of door op het vraagteken naast de optie te klikken.",
+		"message": "Confirme que você permite que o SingleFile envie para a API do Woleet um hash SHA256 de cada página que você vai salvar. Você pode obter mais informações sobre esse recurso na página de ajuda ou clicando no ponto de interrogação ao lado da opção.",
 		"description": "Popup text displayed wen enabling the option 'add proof of existence'"
 	},
+	"optionsAddProofOpenTimestampsConfirm": {
+		"message": "Confirme que você permite que o SingleFile envie para os servidores de calendário do OpenTimestamps um hash derivado de cada página que você vai salvar, e salve um arquivo de prova (.ots) ao lado da página. Você pode obter mais informações sobre esse recurso na página de ajuda ou clicando no ponto de interrogação ao lado da opção.",
+		"description": "Popup text displayed when enabling the option 'add proof of existence' with the proof method 'OpenTimestamps'"
+	},
+	"optionProofMethod": {
+		"message": "método de prova",
+		"description": "Options page label: 'proof method'"
+	},
+	"proofFileNotSavedError": {
+		"message": "O arquivo de prova não pode ser salvo com este destino",
+		"description": "Error message displayed when the proof file (.ots) cannot be saved next to the page"
+	},
 	"optionWoleetKey": {
-		"message": "toegangstoken",
+		"message": "token de acesso",
 		"description": "Options page label: 'access token'"
 	},
 	"optionSaveToGDrive": {
-		"message": "upload naar Google Drive",
+		"message": "enviar para o Google Drive",
 		"description": "Options page label: 'upload to Google Drive'"
 	},
 	"optionSaveToDropbox": {
-		"message": "upload naar Dropbox",
+		"message": "enviar para o Dropbox",
 		"description": "Options page label: 'upload to Dropbox'"
 	},
 	"optionSaveToGitHub": {
-		"message": "upload naar GitHub",
+		"message": "enviar para o GitHub",
 		"description": "Options page label: 'upload to GitHub'"
 	},
 	"optionGitHubToken": {
-		"message": "toegangstoken",
+		"message": "token de acesso",
 		"description": "Options page label: 'access token'"
 	},
 	"optionGitHubUser": {
-		"message": "gebruikersnaam",
+		"message": "nome de usuário",
 		"description": "Options page label: 'user name'"
 	},
 	"optionGitHubRepository": {
-		"message": "naam van de repository",
+		"message": "nome de repositório",
 		"description": "Options page label: 'repository name'"
 	},
 	"optionGitHubBranch": {
-		"message": "naam van de branch",
+		"message": "nome do branch (ramo)",
 		"description": "Options page label: 'branch name'"
 	},
 	"optionSaveToS3": {
-		"message": "upload naar Amazon S3",
+		"message": "enviar para o Amazon S3",
 		"description": "Options page label: 'upload to Amazon S3'"
 	},
 	"optionS3Domain": {
-		"message": "domein",
+		"message": "domínio",
 		"description": "Options page label: 'domain'"
 	},
 	"optionS3Region": {
-		"message": "regio",
+		"message": "região",
 		"description": "Options page label: 'region'"
 	},
 	"optionS3Bucket": {
-		"message": "bucketnaam",
+		"message": "nome do bucket",
 		"description": "Options page label: 'bucket name'"
 	},
 	"optionS3AccessKey": {
-		"message": "toegangssleutel",
+		"message": "chave de acesso",
 		"description": "Options page label: 'access key'"
 	},
 	"optionS3SecretKey": {
-		"message": "geheime sleutel",
+		"message": "chave secreta",
 		"description": "Options page label: 'secret key'"
 	},
 	"optionSaveWithWebDAV": {
-		"message": "upload naar een WebDAV-server",
+		"message": "enviar para um servidor WebDAV",
 		"description": "Options page label: 'upload to a WebDAV server'"
 	},
 	"optionWebDAVURL": {
@@ -1010,75 +1026,75 @@
 		"description": "Options page label: 'URL'"
 	},
 	"optionWebDAVUser": {
-		"message": "gebruikers-ID",
+		"message": "identificador do usuário",
 		"description": "Options page label: 'user identifier'"
 	},
 	"optionWebDAVPassword": {
-		"message": "wachtwoord",
+		"message": "senha",
 		"description": "Options page label: 'password'"
 	},
 	"optionSaveWithMCP": {
-		"message": "upload naar een MCP-server",
+		"message": "enviar para um servidor MCP",
 		"description": "Options page label: 'upload to an MCP server'"
 	},
 	"optionMCPServerUrl": {
-		"message": "server-URL",
+		"message": "URL do servidor",
 		"description": "Options page label: 'server URL'"
 	},
 	"optionMCPAuthToken": {
-		"message": "authenticatietoken",
+		"message": "token de autenticação",
 		"description": "Options page label: 'authentication token'"
 	},
 	"optionSaveWithCompanion": {
-		"message": "opslaan met SingleFile Companion",
+		"message": "salvar via SingleFile Companion",
 		"description": "Options page label: 'save with SingleFile Companion'"
 	},
 	"optionSaveCreatedBookmarks": {
-		"message": "bewaar de pagina van een nieuw gemaakte bladwijzer",
+		"message": "salvar página de um favorito recém-criado",
 		"description": "Options page label: 'save the page of a newly created bookmark'"
 	},
 	"optionReplaceBookmarkURL": {
-		"message": "koppel nieuwe bladwijzer aan opgeslagen pagina",
+		"message": "vincular um novo favorito a página salva",
 		"description": "Options page label: 'link the new bookmark to the saved page'"
 	},
 	"optionAllowedBookmarkFolders": {
-		"message": "toegestane mappen",
+		"message": "pastas permitidas",
 		"description": "Options page label: 'allowed folders'"
 	},
 	"optionIgnoredBookmarkFolders": {
-		"message": "genegeerde mappen",
+		"message": "pastas ignoradas",
 		"description": "Options page label: 'ignored folders'"
 	},
 	"optionsHelpLink": {
-		"message": "help",
+		"message": "ajuda",
 		"description": "Options help link"
 	},
 	"optionSynchronize": {
-		"message": "synchroniseer opties",
+		"message": "sincronizar opções",
 		"description": "Options label: 'synchronize options'"
 	},
 	"optionSynchronizeError": {
-		"message": "De opties konden niet naar de gesynchroniseerde opslag worden gekopieerd. Ze blijven lokaal opgeslagen.",
+		"message": "Não foi possível copiar as opções para o armazenamento sincronizado, elas continuam salvas localmente.",
 		"description": "Options error: 'The options could not be copied to the synchronized storage, they are still stored locally.'"
 	},
 	"optionsResetButton": {
-		"message": "Reset",
+		"message": "Restaurar",
 		"description": "Options button: 'Reset'"
 	},
 	"optionsResetTooltip": {
-		"message": "Reset alle opties naar standaardwaarden",
+		"message": "Restaurar todas as opções para os valores padrão",
 		"description": "Options 'Reset' button tooltip"
 	},
 	"optionsResetConfirm": {
-		"message": "Bevestig reset van alle opties of het huidige profiel",
+		"message": "Confirmar restauração de todas as opções ou do perfil atual",
 		"description": "Popup text 'Confirm the reset of all options or the current profile' in the options page"
 	},
 	"optionsResetAllButton": {
-		"message": "Reset alle opties",
+		"message": "Resetar todas as opções",
 		"description": "Options confirm button: 'Reset all options'"
 	},
 	"optionsResetCurrentButton": {
-		"message": "Reset huidig profiel",
+		"message": "Resetar o perfil atual",
 		"description": "Options confirm button: 'Reset current profile'"
 	},
 	"optionsOKButton": {
@@ -1086,215 +1102,215 @@
 		"description": "Options confirm button: 'OK'"
 	},
 	"optionsCancelButton": {
-		"message": "Annuleer",
+		"message": "Cancelar",
 		"description": "Options confirm button: 'Cancel'"
 	},
 	"optionsExportButton": {
-		"message": "Exporteer",
+		"message": "Exportar",
 		"description": "Options button: 'Export'"
 	},
 	"optionsImportButton": {
-		"message": "Importeer",
+		"message": "Importar",
 		"description": "Options button: 'Import'"
 	},
 	"optionsImportError": {
-		"message": "De instellingen konden niet worden geïmporteerd. De huidige instellingen blijven ongewijzigd.",
+		"message": "Não foi possível importar as opções, as opções atuais permanecem inalteradas.",
 		"description": "Options error: 'The settings could not be imported, the current settings are unchanged.'"
 	},
 	"logPanelDeferredContent": {
-		"message": "Uitgestelde inhoud",
+		"message": "Conteúdo diferido",
 		"description": "Label 'Deferred content' in the log panel"
 	},
 	"logPanelFrameContents": {
-		"message": "Inhoud van frames",
+		"message": "Conteúdo do frame",
 		"description": "Label 'Frame contents' in the log panel"
 	},
 	"logPanelEmbeddedImage": {
-		"message": "Ingebedde afbeelding",
+		"message": "Imagem incorporada",
 		"description": "Label 'Embedded image' in the log panel"
 	},
 	"logPanelStep": {
-		"message": "Stap",
+		"message": "Passo",
 		"description": "Label 'Step' (for 'Step x / 4') in the log panel"
 	},
 	"logPanelWidth": {
-		"message": "147",
+		"message": "122",
 		"description": "Width of the log panel in pixels, it should be adjusted for the longest label beginning with 'log' (e.g. 'logPanelDeferredContent')"
 	},
 	"maskCancelButton": {
-		"message": "Annuleer (Esc)",
+		"message": "Cancelar (Esc)",
 		"description": "Button 'Cancel (Esc)' in the mask displayed while a page is being saved"
 	},
 	"promptFilename": {
-		"message": "Opslaan als",
+		"message": "Salvar como",
 		"description": "Text of the prompt asking to confirm the file name before a page is saved"
 	},
 	"promptFilenameConflict": {
-		"message": "Bestandsnaamconflict, voer een nieuwe bestandsnaam in",
+		"message": "Conflito de nome de arquivo, digite um novo nome de arquivo",
 		"description": "Text of the prompt asking for a new file name when a file with the same name exists"
 	},
 	"topPanelError": {
-		"message": "SingleFile fout: ",
+		"message": "Erro do SingleFile: ",
 		"description": "Label 'SingleFile error: ' in the top panel when displaying an error message"
 	},
 	"topPanelCopyDetailsButton": {
-		"message": "Details kopiëren",
+		"message": "Copiar detalhes",
 		"description": "Button label 'Copy details' in the top panel next to an error message"
 	},
 	"topPanelEmbeddedImageButton": {
-		"message": "Afbeelding openen...",
+		"message": "Abrir imagem...",
 		"description": "Top panel button 'Open image...' when embedding an image"
 	},
 	"topPanelSharePageButton": {
-		"message": "Pagina delen...",
+		"message": "Partilhar página...",
 		"description": "Top panel button 'Share page...' when sharing a page"
 	},
 	"topPanelShareSelectionButton": {
-		"message": "Selectie delen...",
+		"message": "Partilhar seleção...",
 		"description": "Top panel button 'Share selection...' when sharing selected content"
 	},
 	"profileDefaultSettings": {
-		"message": "Standaardinstellingen",
+		"message": "Configurações padrão",
 		"description": "Label 'Default settings' of the default settings in the options page"
 	},
 	"profileDisabled": {
-		"message": "Uitgeschakeld",
+		"message": "Desativado",
 		"description": "Label 'Disabled' of the disabled profile name in the options page"
 	},
 	"profileAddButtonTooltip": {
-		"message": "Nieuw profiel toevoegen",
+		"message": "Adicionar um novo perfil",
 		"description": "Tooltip 'Add a new profile' in the options page"
 	},
 	"profileRenameButtonTooltip": {
-		"message": "Profiel hernoemen",
+		"message": "Renomear o perfil",
 		"description": "Tooltip 'Rename the profile' in the options page"
 	},
 	"profileDeleteButtonTooltip": {
-		"message": "Profiel verwijderen",
+		"message": "Eliminar o perfil",
 		"description": "Tooltip 'Delete the profile' in the options page"
 	},
 	"profileAddPrompt": {
-		"message": "Voer een naam in voor dit nieuwe profiel",
+		"message": "Digite um nome para este novo perfil",
 		"description": "Popup text 'Enter a name for this new profile' in the options page"
 	},
 	"profileDeleteConfirm": {
-		"message": "Bevestig de verwijdering van het geselecteerde profiel",
+		"message": "Confirmar a eliminação do perfil selecionado",
 		"description": "Popup text 'Confirm the deletion of the selected profile' in the options page"
 	},
 	"profileRenamePrompt": {
-		"message": "Voer een nieuwe naam in voor het geselecteerde profiel",
+		"message": "Digite um novo nome para o perfil selecionado",
 		"description": "Popup text 'Enter a new name for the selected profile' in the options page"
 	},
 	"editorAddYellowNote": {
-		"message": "Gele notitie toevoegen",
+		"message": "Adicionar anotação amarela",
 		"description": "Title of the button 'Add a yellow note' in the editor"
 	},
 	"editorAddPinkNote": {
-		"message": "Roze notitie toevoegen",
+		"message": "Adicionar anotação rosa",
 		"description": "Title of the button 'Add a pink note' in the editor"
 	},
 	"editorAddBlueNote": {
-		"message": "Blauwe notitie toevoegen",
+		"message": "Adicionar anotação azul",
 		"description": "Title of the button 'Add a blue note' in the editor"
 	},
 	"editorAddGreenNote": {
-		"message": "Groene notitie toevoegen",
+		"message": "Adicionar anotação verde",
 		"description": "Title of the button 'Add a green note' in the editor"
 	},
 	"editorHighlightYellow": {
-		"message": "Markeer geselecteerde tekst in geel",
+		"message": "Destacar texto selecionado em amarelo",
 		"description": "Title of the button 'Highlight selected text in yellow' in the editor"
 	},
 	"editorHighlightPink": {
-		"message": "Markeer geselecteerde tekst in roze",
+		"message": "Destacar texto selecionado em cor-de-rosa",
 		"description": "Title of the button 'Highlight selected text in pink' in the editor"
 	},
 	"editorHighlightBlue": {
-		"message": "Markeer geselecteerde tekst in blauw",
+		"message": "Destacar texto selecionado em azul",
 		"description": "Title of the button 'Highlight selected text in blue' in the editor"
 	},
 	"editorHighlightGreen": {
-		"message": "Markeer geselecteerde tekst in groen",
+		"message": "Destacar texto selecionado em verde",
 		"description": "Title of the button 'Highlight selected text in green' in the editor"
 	},
 	"editorToggleNotes": {
-		"message": "Notities weergeven/verbergen",
+		"message": "Mostrar/esconder anotações",
 		"description": "Title of the button 'Display/hide notes' in the editor"
 	},
 	"editorToggleHighlights": {
-		"message": "Gemarkeerde tekst weergeven/verbergen",
+		"message": "Mostrar/esconder texto destacado",
 		"description": "Title of the button 'Display/hide the highlighted text' in the editor"
 	},
 	"editorRemoveHighlight": {
-		"message": "Verwijder de geselecteerde markering",
+		"message": "Remover o texto destacado selecionado",
 		"description": "Title of the button 'Remove the selected highlighted text' in the editor"
 	},
 	"editorEditPage": {
-		"message": "In-/uitschakelen alleen-lezen modus",
+		"message": "Ativar/desativar modo somente leitura",
 		"description": "Title of the button 'Enable/disable read-only' in the editor"
 	},
 	"editorFormatPage": {
-		"message": "Pagina formatteren voor betere leesbaarheid",
+		"message": "Formatar a página para melhor legibilidade",
 		"description": "Title of the button 'Format the page for better readability' in the editor"
 	},
 	"editorEditInfobar": {
-		"message": "Bericht van de infobalk bewerken",
+		"message": "Editar a mensagem do infobar",
 		"description": "Title of the button 'Edit the infobar message' in the editor, also the text of the prompt asking for the message"
 	},
 	"editorPasswordPrompt": {
-		"message": "Voer het wachtwoord in om de pagina te bekijken",
+		"message": "Digite a senha para visualizar a página",
 		"description": "Text of the prompt asking for the password of a protected page opened in the editor"
 	},
 	"editorCutInnerPage": {
-		"message": "Element onder de muis verwijderen (rode omlijning)",
+		"message": "Remover o elemento sob o mouse (contorno vermelho)",
 		"description": "Title of the button 'Remove the element under the mouse' in the editor"
 	},
 	"editorCutOuterPage": {
-		"message": "Element onder de muis behouden en al het andere verwijderen (groene omlijning)",
+		"message": "Manter o elemento sob o mouse e remover todo o resto (contorno verde)",
 		"description": "Title of the button 'Keep the element under the mouse and remove everything else' in the editor"
 	},
 	"editorUndoCutPage": {
-		"message": "Laatste verwijderde element herstellen",
+		"message": "Restaurar o último elemento removido",
 		"description": "Title of the button 'Restore last removed element' in the editor"
 	},
 	"editorUndoAllCutPage": {
-		"message": "Alle verwijderde elementen herstellen",
+		"message": "Restaurar todos os elementos removidos",
 		"description": "Title of the button 'Restore all removed elements' in the editor"
 	},
 	"editorRedoCutPage": {
-		"message": "Laatste herstelde element verwijderen",
+		"message": "Remover o último elemento restaurado",
 		"description": "Title of the button 'Remove last restored element' in the editor"
 	},
 	"editorSavePage": {
-		"message": "Pagina opslaan",
+		"message": "Salvar a página",
 		"description": "Title of the button 'Save the page' in the editor"
 	},
 	"editorPrintPage": {
-		"message": "Pagina afdrukken",
+		"message": "Imprimir a página",
 		"description": "Title of the button 'Print the page' in the editor"
 	},
 	"editorImportMht": {
-		"message": "Importeer MHTML-bestand",
+		"message": "Importar arquivo MHTML",
 		"description": "Title of the button 'Import MHTML file' in the editor"
 	},
 	"editorArchiveToc": {
-		"message": "Inhoudsopgave",
+		"message": "Sumário",
 		"description": "Title of the table of contents button displayed in the editor when viewing a multi-page archive"
 	},
 	"pendingsTitle": {
-		"message": "Opslaan in afwachting",
+		"message": "Conteúdo para ser salvo",
 		"description": "Title of the pending save page 'Pending saves' in the editor"
 	},
 	"pendingsCancelAllButton": {
-		"message": "Alles annuleren",
+		"message": "Cancelar tudo",
 		"description": "Pending saves button 'Cancel all'"
 	},
 	"pendingsPauseButton": {
-		"message": "Pauzeren",
+		"message": "Pausar",
 		"description": "Pending saves button 'Pause'"
 	},
 	"pendingsResumeButton": {
-		"message": "Hervatten",
+		"message": "Retomar",
 		"description": "Pending saves button 'Resume'"
 	},
 	"pendingsURLTitle": {
@@ -1302,35 +1318,35 @@
 		"description": "Title of the first column in the table of the pending saves 'URL'"
 	},
 	"pendingsTitleTitle": {
-		"message": "Titel",
+		"message": "Título",
 		"description": "Title of the first column in the table of the pending saves 'Title'"
 	},
 	"pendingsStatusTitle": {
-		"message": "status",
+		"message": "progresso",
 		"description": "Title of the second column in the table of the pending saves 'status'"
 	},
 	"pendingsPendingStatus": {
-		"message": "in afwachting",
+		"message": "pendente",
 		"description": "Value of 'status' for pending saves"
 	},
 	"pendingsProcessingStatus": {
-		"message": "verwerken",
+		"message": "processando",
 		"description": "Value of 'status' for current saves"
 	},
 	"pendingsCancellingStatus": {
-		"message": "annuleren",
+		"message": "cancelando",
 		"description": "Value of 'status' for cancelled saves"
 	},
 	"pendingsNoPendings": {
-		"message": "er zijn geen opslaan in afwachting",
+		"message": "Nenhum conteúdo pendente a ser salvo",
 		"description": "Label displayed when there are no pending saves"
 	},
 	"pendingsAddUrlsButton": {
-		"message": "URLs toevoegen",
+		"message": "Adicionar URLs",
 		"description": "button 'Add URLs'"
 	},
 	"pendingsAddUrls": {
-		"message": "Voer een lijst van URLs in, gescheiden door een nieuwe regel",
+		"message": "Digite uma lista de URLs, separadas por uma nova linha",
 		"description": "Label of the add URLs input"
 	},
 	"pendingsAddUrlsOKButton": {
@@ -1338,35 +1354,35 @@
 		"description": "Add URLs popup confirm button: 'OK'"
 	},
 	"pendingsAddUrlsCancelButton": {
-		"message": "Annuleren",
+		"message": "Cancelar",
 		"description": "Add URLs popup cancel button: 'Cancel'"
 	},
 	"batchSaveUrlsTitle": {
-		"message": "Batch-URLs opslaan",
+		"message": "Salvar URLs em lote",
 		"description": "Title of the 'batch save URLs' page"
 	},
 	"batchSaveUrlsNoURLs": {
-		"message": "Geen URLs",
+		"message": "Nenhuma URL",
 		"description": "Label displayed when there are no URLs"
 	},
 	"batchSaveUrlsAddUrlButton": {
-		"message": "URL toevoegen",
+		"message": "Adicionar URL",
 		"description": "label of the button 'Add URL'"
 	},
 	"batchSaveUrlsAddUrlsButton": {
-		"message": "URLs toevoegen...",
+		"message": "Adicionar URLs...",
 		"description": "label of the button 'Add URLs...'"
 	},
 	"batchSaveUrlsRemoveAllButton": {
-		"message": "Alles verwijderen",
+		"message": "Remover tudo",
 		"description": "label of the button 'Remove all'"
 	},
 	"batchSaveUrlsSavePagesButton": {
-		"message": "Pagina's opslaan",
+		"message": "Salvar as páginas",
 		"description": "label of the button 'Save pages'"
 	},
 	"batchSaveUrlsAddToArchiveButton": {
-		"message": "Toevoegen aan het archief in opbouw",
+		"message": "Adicionar ao arquivo em andamento",
 		"description": "Button label in the 'batch save URLs' page: 'Add to the archive in progress'"
 	},
 	"batchSaveUrlsURLTitle": {
@@ -1374,15 +1390,15 @@
 		"description": "Title of the column in the table of the URLs"
 	},
 	"batchSaveUrlsProfileAuto": {
-		"message": "Profiel volgens de regels en de huidige selectie",
+		"message": "Perfil conforme as regras e a seleção atual",
 		"description": "First entry of the profile dropdown of the 'batch save URLs' page: the profile of each URL comes from the rules and from the profile selected in the options page"
 	},
 	"batchSaveUrlsSkippedByRule": {
-		"message": "Overgeslagen: een regel koppelt deze pagina aan het uitgeschakelde profiel",
+		"message": "Ignorada: uma regra associa esta página ao perfil desativado",
 		"description": "Status displayed next to a URL the batch save skipped because its rule maps it to the disabled profile"
 	},
 	"optionSaveToRestFormApi": {
-		"message": "uploaden naar een REST Form API",
+		"message": "enviar para um API de formulário REST",
 		"description": "Options page label: 'upload to a REST Form API'"
 	},
 	"optionRestFormApiUrl": {
@@ -1390,51 +1406,51 @@
 		"description": "Options page label: 'URL'"
 	},
 	"optionRestFormApiToken": {
-		"message": "autorisatietoken",
+		"message": "token de autorização",
 		"description": "Options page label: 'authorization token'"
 	},
 	"optionRestFormApiFileFieldName": {
-		"message": "veldnaam voor archiefdata",
+		"message": "nome do campo de dados do arquivo",
 		"description": "Options page label: 'archive data field name'"
 	},
 	"optionRestFormApiUrlFieldName": {
-		"message": "veldnaam voor archief-URL",
+		"message": "nome do campo URL do arquivo",
 		"description": "Options page label: 'archive URL field name'"
 	},
 	"optionsEditorTitle": {
-		"message": "Opties editor",
+		"message": "Editor de opções",
 		"description": "Options title: 'Options editor'"
 	},
 	"optionsEditorSaveButton": {
-		"message": "Opslaan",
+		"message": "Salvar",
 		"description": "Options editor button: 'Save'"
 	},
 	"optionsEditorConfigSaved": {
-		"message": "Configuratie opgeslagen",
+		"message": "Configuração salva",
 		"description": "Options editor message: 'Configuration saved'"
 	},
 	"optionsEditorInvalidJSON": {
-		"message": "Ongeldige JSON",
+		"message": "JSON inválido",
 		"description": "Options editor error message: 'Invalid JSON'"
 	},
 	"optionsMenusSubTitle": {
-		"message": "Menu's",
+		"message": "Menus",
 		"description": "Options sub-title: 'Menus'"
 	},
 	"optionMenusEditor": {
-		"message": "kies welke items in de menu's worden weergegeven en in welke volgorde (gedeeld door alle profielen)",
+		"message": "escolher as entradas exibidas nos menus e a ordem delas (compartilhadas por todos os perfis)",
 		"description": "Options page label: 'choose the entries displayed in the menus and their order (shared by all profiles)'"
 	},
 	"optionMenusEditorLink": {
-		"message": "Open de menu-editor...",
+		"message": "Abrir o editor de menus...",
 		"description": "Options page link: 'Open the menu editor...'"
 	},
 	"optionMenusDefault": {
-		"message": "standaardmenu's",
+		"message": "menus padrão",
 		"description": "Options page state: 'default menus'"
 	},
 	"optionMenusCustomized": {
-		"message": "aangepaste menu's",
+		"message": "menus personalizados",
 		"description": "Options page state: 'customized menus'"
 	},
 	"menuSubmenu": {
@@ -1442,15 +1458,15 @@
 		"description": "Menu editor entry: 'Submenu'"
 	},
 	"menuSeparator": {
-		"message": "Scheidingslijn",
+		"message": "Separador",
 		"description": "Menu editor entry: 'Separator'"
 	},
 	"menusTitle": {
-		"message": "Menu-editor",
+		"message": "Editor de menus",
 		"description": "Menu editor title"
 	},
 	"menusSubTitle": {
-		"message": "Kies wat er in elk SingleFile-menu verschijnt en in welke volgorde. Deze instellingen worden gedeeld door alle profielen.",
+		"message": "Escolha o que aparece em cada menu do SingleFile e em que ordem. Essas configurações são compartilhadas por todos os perfis.",
 		"description": "Menu editor sub-title"
 	},
 	"menusSurfaceLabel": {
@@ -1458,35 +1474,35 @@
 		"description": "Menu editor label of the menu selector"
 	},
 	"menusSurfacePage": {
-		"message": "Contextmenu van de pagina",
+		"message": "Menu de contexto da página",
 		"description": "Menu editor menu name: 'Page context menu'"
 	},
 	"menusSurfaceButton": {
-		"message": "Knopmenu",
+		"message": "Menu do botão",
 		"description": "Menu editor menu name: 'Button menu'"
 	},
 	"menusSurfaceTab": {
-		"message": "Tabbladmenu",
+		"message": "Menu da aba",
 		"description": "Menu editor menu name: 'Tab menu'"
 	},
 	"menusUseForAllButton": {
-		"message": "Gebruik voor alle menu's",
+		"message": "Usar em todos os menus",
 		"description": "Menu editor button: 'Use for all menus'"
 	},
 	"menusUseForAllTooltip": {
-		"message": "Vervang de andere menu's door dit menu",
+		"message": "Substituir os outros menus por este",
 		"description": "Menu editor tooltip of the 'Use for all menus' button"
 	},
 	"menusUseForAllStatus": {
-		"message": "Alle menu's gebruiken nu deze items.",
+		"message": "Todos os menus agora usam estas entradas.",
 		"description": "Menu editor status after applying the entries of a menu to all the menus"
 	},
 	"menusContextPage": {
-		"message": "Pagina",
+		"message": "Página",
 		"description": "Menu editor context: 'Page'"
 	},
 	"menusContextSelection": {
-		"message": "Selectie",
+		"message": "Seleção",
 		"description": "Menu editor context: 'Selection'"
 	},
 	"menusContextFrame": {
@@ -1498,119 +1514,119 @@
 		"description": "Menu editor context: 'Link'"
 	},
 	"menusHintPage": {
-		"message": "Wordt getoond bij rechtsklikken op een pagina. Grijze items verschijnen niet in de geselecteerde context.",
+		"message": "Exibido ao clicar com o botão direito em uma página. As entradas em cinza não aparecem no contexto selecionado.",
 		"description": "Menu editor hint of the page context menu"
 	},
 	"menusHintButton": {
-		"message": "Wordt getoond bij rechtsklikken op de SingleFile-knop in de werkbalk.",
+		"message": "Exibido ao clicar com o botão direito no botão do SingleFile na barra de ferramentas.",
 		"description": "Menu editor hint of the button menu"
 	},
 	"menusHintTab": {
-		"message": "Wordt getoond bij rechtsklikken op een tabblad.",
+		"message": "Exibido ao clicar com o botão direito em uma aba.",
 		"description": "Menu editor hint of the tab menu"
 	},
 	"menusAddLabel": {
-		"message": "Toevoegen",
+		"message": "Adicionar",
 		"description": "Menu editor label of the entry selector"
 	},
 	"menusAddButton": {
-		"message": "Voeg toe",
+		"message": "Adicionar",
 		"description": "Menu editor button: 'Add'"
 	},
 	"menusEditHint": {
-		"message": "Nieuwe items komen na het geselecteerde item, of in een geselecteerd submenu. Sleep om de volgorde te wijzigen, laat los op een submenu om te nesten, dubbelklik op een label om het te hernoemen en druk op Delete om te verwijderen.",
+		"message": "As novas entradas são inseridas após a entrada selecionada, ou dentro de um submenu selecionado. Arraste para reordenar, solte sobre um submenu para aninhar, clique duas vezes em um rótulo para renomeá-lo e pressione Delete para remover.",
 		"description": "Menu editor hint about editing"
 	},
 	"menusDynamicBadge": {
-		"message": "dynamisch",
+		"message": "dinâmica",
 		"description": "Menu editor badge of the entries managed by SingleFile"
 	},
 	"menusRemoveTooltip": {
-		"message": "Verwijder uit dit menu",
+		"message": "Remover deste menu",
 		"description": "Menu editor tooltip of the remove button"
 	},
 	"menusActionLimitLine": {
-		"message": "Alleen de eerste $1 items worden getoond",
+		"message": "Somente as primeiras $1 entradas são exibidas",
 		"description": "Menu editor line marking the entries hidden by the browser in the button menu"
 	},
 	"menusActionLimitNote": {
-		"message": "De browser toont maximaal $1 items op het hoogste niveau in het knopmenu.",
+		"message": "O navegador exibe no máximo $1 entradas de primeiro nível no menu do botão.",
 		"description": "Menu editor note about the limit of top-level entries in the button menu"
 	},
 	"menusActionLimitLineWrapped": {
-		"message": "Firefox verplaatst de volgende items naar een submenu 'SingleFile'",
+		"message": "O Firefox move as entradas a seguir para um submenu 'SingleFile'",
 		"description": "Menu editor line marking the entries Firefox moves into an automatic submenu in the button menu"
 	},
 	"menusActionLimitNoteWrapped": {
-		"message": "Firefox houdt de eerste $1 items op het hoogste niveau in het knopmenu en verplaatst de rest naar een submenu 'SingleFile'.",
+		"message": "O Firefox mantém as primeiras $1 entradas de primeiro nível no menu do botão e move as demais para um submenu 'SingleFile'.",
 		"description": "Menu editor note about Firefox moving the extra top-level entries of the button menu into an automatic submenu"
 	},
 	"menusWrapButton": {
-		"message": "Zet de rest in een submenu",
+		"message": "Agrupar o restante em um submenu",
 		"description": "Menu editor button: 'Wrap the rest in a submenu'"
 	},
 	"menusMoreSubmenu": {
-		"message": "Meer...",
+		"message": "Mais...",
 		"description": "Menu editor default label of the submenu created to wrap the hidden entries"
 	},
 	"menusInspectorEmpty": {
-		"message": "Selecteer een item in het menu om het label te wijzigen, het aan een profiel te koppelen of te kiezen wanneer het verschijnt.",
+		"message": "Selecione uma entrada no menu para alterar o rótulo, vinculá-la a um perfil ou escolher quando ela aparece.",
 		"description": "Menu editor text when no entry is selected"
 	},
 	"menusInspectorSeparator": {
-		"message": "Scheidingslijn. Sleep om te verplaatsen, druk op Delete om te verwijderen.",
+		"message": "Separador. Arraste-o para movê-lo e pressione Delete para removê-lo.",
 		"description": "Menu editor text when a separator is selected"
 	},
 	"menusLabelField": {
-		"message": "Label",
+		"message": "Rótulo",
 		"description": "Menu editor field: 'Label'"
 	},
 	"menusLabelHelp": {
-		"message": "Laat leeg om het standaardlabel te gebruiken. Op Windows en Linux maakt een & voor een letter die letter de sneltoets.",
+		"message": "Deixe em branco para usar o rótulo padrão. No Windows e no Linux, um & antes de uma letra a define como tecla de atalho.",
 		"description": "Menu editor help of the 'Label' field"
 	},
 	"menusProfileField": {
-		"message": "Profiel",
+		"message": "Perfil",
 		"description": "Menu editor field: 'Profile'"
 	},
 	"menusProfileNone": {
-		"message": "Profiel dat voor de pagina wordt gebruikt",
+		"message": "Perfil em uso para a página",
 		"description": "Menu editor option when no profile is bound to the entry"
 	},
 	"menusProfileHelp": {
-		"message": "Koppel dit item aan een profiel om er met één klik mee op te slaan, ongeacht het huidige profiel.",
+		"message": "Vincule esta entrada a um perfil para salvar com ele em um clique, seja qual for o perfil atual.",
 		"description": "Menu editor help of the 'Profile' field"
 	},
 	"menusPresentationField": {
-		"message": "Weergave",
+		"message": "Apresentação",
 		"description": "Menu editor field: 'Presentation'"
 	},
 	"menusPresentationSubmenu": {
-		"message": "Eén submenu 'Sla pagina op met profiel'",
+		"message": "Um submenu 'Salvar página com perfil'",
 		"description": "Menu editor presentation option: submenu"
 	},
 	"menusPresentationInline": {
-		"message": "Eén item per profiel, direct in de lijst",
+		"message": "Uma entrada por perfil, listadas diretamente",
 		"description": "Menu editor presentation option: inline"
 	},
 	"menusPresentationHelp": {
-		"message": "De lijst volgt de profielen die in de opties zijn gedefinieerd. Wil je maar een paar profielen tonen, voeg dan in plaats daarvan 'Sla pagina op'-items toe die aan die profielen zijn gekoppeld.",
+		"message": "A lista segue os perfis definidos nas opções. Para mostrar apenas alguns perfis, adicione entradas 'Salvar página' vinculadas a eles.",
 		"description": "Menu editor help of the 'Presentation' field"
 	},
 	"menusContentsField": {
-		"message": "Inhoud",
+		"message": "Conteúdo",
 		"description": "Menu editor field: 'Contents'"
 	},
 	"menusContentsHelp": {
-		"message": "Dit item is een groep keuzerondjes waarvan de keuzes door SingleFile worden beheerd. Je kunt het verplaatsen of hernoemen, maar de keuzes niet bewerken.",
+		"message": "Esta entrada é um grupo de botões de opção cujas escolhas são gerenciadas pelo SingleFile. Você pode movê-la ou renomeá-la, mas não editar as escolhas.",
 		"description": "Menu editor help of the 'Contents' field"
 	},
 	"menusContextsField": {
-		"message": "Verschijnt bij rechtsklikken op",
+		"message": "Aparece ao clicar com o botão direito em",
 		"description": "Menu editor field: 'Appears when right-clicking'"
 	},
 	"menusAltLabelHelp": {
-		"message": "Zonder aangepast label toont het menu '$1' wanneer het op de pagina van toepassing is.",
+		"message": "Sem um rótulo personalizado, o menu mostra '$1' quando se aplica à página.",
 		"description": "Menu editor help about the alternative label of an entry"
 	},
 	"menusSubmenuField": {
@@ -1618,119 +1634,175 @@
 		"description": "Menu editor field: 'Submenu'"
 	},
 	"menusSubmenuHelp": {
-		"message": "$1 items. Laat items op deze rij los om ze toe te voegen.",
+		"message": "$1 entradas. Solte entradas sobre esta linha para adicioná-las.",
 		"description": "Menu editor help of the 'Submenu' field"
 	},
 	"menusRemoveButton": {
-		"message": "Verwijder uit dit menu",
+		"message": "Remover deste menu",
 		"description": "Menu editor button: 'Remove from this menu'"
 	},
 	"menusPageOnly": {
-		"message": "'$1' bestaat alleen in het contextmenu van de pagina.",
+		"message": "'$1' só existe no menu de contexto da página.",
 		"description": "Menu editor status when an entry is not allowed in a menu"
 	},
 	"menusJsonLabel": {
-		"message": "Menu's als JSON",
+		"message": "Menus em JSON",
 		"description": "Menu editor section: 'Menus as JSON'"
 	},
 	"menusJsonApplyButton": {
-		"message": "Pas toe",
+		"message": "Aplicar",
 		"description": "Menu editor button: 'Apply'"
 	},
 	"menusJsonInvalid": {
-		"message": "Ongeldige JSON",
+		"message": "JSON inválido",
 		"description": "Menu editor status: 'Invalid JSON'"
 	},
 	"menusJsonIgnored": {
-		"message": "Toegepast, maar $1 ongeldige items zijn genegeerd.",
+		"message": "Aplicado, mas $1 entradas inválidas foram ignoradas.",
 		"description": "Menu editor status after applying JSON that contained entries which are not valid (unknown action, wrong shape)"
 	},
 	"menusUnsupportedBadge": {
-		"message": "niet ondersteund",
+		"message": "não suportada",
 		"description": "Menu editor badge of the entries the current browser cannot show"
 	},
 	"menusUnsupportedActionHelp": {
-		"message": "Deze browser ondersteunt dit item niet, dus het wordt niet getoond.",
+		"message": "Este navegador não suporta esta entrada, por isso ela não é exibida.",
 		"description": "Menu editor note for an entry the current browser cannot show"
 	},
 	"menusProfileMissingHelp": {
-		"message": "Het profiel '$1' bestaat niet meer, dus dit item gebruikt het profiel dat voor de pagina wordt gebruikt.",
+		"message": "O perfil '$1' não existe mais, por isso esta entrada usa o perfil em uso para a página.",
 		"description": "Menu editor note for an entry bound to a deleted profile"
 	},
 	"menusEmptySubmenuHelp": {
-		"message": "Dit submenu heeft geen zichtbare items, dus het wordt niet getoond.",
+		"message": "Este submenu não tem entradas visíveis, por isso não é exibido.",
 		"description": "Menu editor note for a submenu whose entries are all skipped"
 	},
 	"menusResetButton": {
-		"message": "Reset naar standaard",
+		"message": "Restaurar o padrão",
 		"description": "Menu editor button: 'Reset to default'"
 	},
 	"menusResetConfirm": {
-		"message": "De standaardmenu's herstellen?",
+		"message": "Restaurar os menus padrão?",
 		"description": "Menu editor confirmation before restoring the default menus"
 	},
 	"menusSaveError": {
-		"message": "De menu's konden niet worden opgeslagen: $1",
+		"message": "Não foi possível salvar os menus: $1",
 		"description": "Menu editor status when saving the layout fails (for example the sync storage quota)"
 	},
 	"menusUnsupported": {
-		"message": "Deze browser ondersteunt geen extensiemenu's, dus er valt hier niets aan te passen.",
+		"message": "Este navegador não suporta menus de extensões, então não há nada para personalizar aqui.",
 		"description": "Menu editor message shown instead of the editor when the browser has no menus API (for example on Android)"
 	},
 	"menusProfilesBadge": {
-		"message": "vereist 2+ profielen",
+		"message": "requer 2+ perfis",
 		"description": "Menu editor badge of the entries that only appear when more than one profile exists"
 	},
 	"menusProfilesHelp": {
-		"message": "Dit item wordt alleen getoond wanneer je meer dan één profiel hebt.",
+		"message": "Esta entrada só é exibida quando você tem mais de um perfil.",
 		"description": "Menu editor note for the entries that only appear when more than one profile exists"
 	},
 	"menusContextHelp": {
-		"message": "Dit item wordt niet getoond in de geselecteerde context ($1).",
+		"message": "Esta entrada não é exibida no contexto selecionado ($1).",
 		"description": "Menu editor note for an entry whose contexts exclude the context selected above the list"
 	},
 	"archiveTitle": {
-		"message": "Archief in opbouw",
+		"message": "Arquivo em andamento",
 		"description": "Title of the 'Archive in progress' page, which lists the pages added to a multi-page archive before it is saved"
 	},
 	"archiveNoPages": {
-		"message": "Geen pagina's",
+		"message": "Nenhuma página",
 		"description": "Text displayed in the 'Archive in progress' page when no page has been added"
 	},
 	"archiveRemoveAllButton": {
-		"message": "Alles verwijderen",
+		"message": "Remover tudo",
 		"description": "Button label in the 'Archive in progress' page: 'Remove all'"
 	},
 	"archiveSaveButton": {
-		"message": "Archief opslaan",
+		"message": "Salvar o arquivo",
 		"description": "Button label in the 'Archive in progress' page: 'Save the archive'"
 	},
 	"archiveFilenameLabel": {
-		"message": "Bestandsnaam",
+		"message": "Nome de arquivo",
 		"description": "Label of the file name field in the 'Archive in progress' page"
 	},
 	"archiveProfileLabel": {
-		"message": "Profiel",
+		"message": "Perfil",
 		"description": "Label of the profile dropdown in the 'Archive in progress' page"
 	},
 	"archiveMoveUpButton": {
-		"message": "Omhoog verplaatsen",
+		"message": "Mover para cima",
 		"description": "Tooltip of the button moving a page up in the 'Archive in progress' page"
 	},
 	"archiveMoveDownButton": {
-		"message": "Omlaag verplaatsen",
+		"message": "Mover para baixo",
 		"description": "Tooltip of the button moving a page down in the 'Archive in progress' page"
 	},
 	"archiveRemoveButton": {
-		"message": "Verwijderen",
+		"message": "Remover",
 		"description": "Tooltip of the button removing a page in the 'Archive in progress' page"
 	},
 	"archiveNotSaved": {
-		"message": "niet opgeslagen",
+		"message": "não salva",
 		"description": "Status displayed in the 'Archive in progress' page for a page that could not be saved"
 	},
 	"archiveFailedPages": {
-		"message": "Niet-opgeslagen pagina's: $1",
+		"message": "Páginas não salvas: $1",
 		"description": "Text displayed in the 'Archive in progress' page with the number of pages that could not be saved"
+	},
+	"proofsTitle": {
+		"message": "Provas de existência",
+		"description": "Title of the 'Proofs of existence' page"
+	},
+	"proofsNoProofs": {
+		"message": "Nenhuma prova",
+		"description": "Text displayed in the 'Proofs of existence' page when it lists no proof"
+	},
+	"proofsStatePending": {
+		"message": "pendente",
+		"description": "State displayed in the 'Proofs of existence' page for a proof that is not in a Bitcoin block yet"
+	},
+	"proofsStateComplete": {
+		"message": "completa (bloco Bitcoin $1)",
+		"description": "State displayed in the 'Proofs of existence' page for a proof that is in a Bitcoin block, with the height of the block"
+	},
+	"proofsDownloadButton": {
+		"message": "Baixar a prova",
+		"description": "Tooltip of the button downloading a proof in the 'Proofs of existence' page"
+	},
+	"proofsRemoveButton": {
+		"message": "Remover",
+		"description": "Tooltip of the button removing a proof in the 'Proofs of existence' page"
+	},
+	"proofsCheckFileButton": {
+		"message": "Verificar um arquivo...",
+		"description": "Button label in the 'Proofs of existence' page: 'Check a file...'"
+	},
+	"proofsCheckButton": {
+		"message": "Verificar agora",
+		"description": "Button label in the 'Proofs of existence' page: 'Check now'"
+	},
+	"proofsExportButton": {
+		"message": "Exportar tudo",
+		"description": "Button label in the 'Proofs of existence' page: 'Export all'"
+	},
+	"proofsRemoveAllButton": {
+		"message": "Remover tudo",
+		"description": "Button label in the 'Proofs of existence' page: 'Remove all'"
+	},
+	"proofsRemoveAllConfirm": {
+		"message": "Remover todas as provas? Uma prova que não foi salva como arquivo será perdida.",
+		"description": "Confirmation displayed in the 'Proofs of existence' page before removing all the proofs"
+	},
+	"proofsFileMatch": {
+		"message": "O arquivo é o da prova criada em $1",
+		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches a proof, with the date of the proof"
+	},
+	"proofsFileNoMatch": {
+		"message": "Nenhuma prova corresponde a este arquivo",
+		"description": "Text displayed in the 'Proofs of existence' page when the checked file matches no proof"
+	},
+	"proofsCheckFailures": {
+		"message": "Não foi possível consultar alguns servidores: $1",
+		"description": "Text displayed in the 'Proofs of existence' page with the servers that failed"
 	}
 }
